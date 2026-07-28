@@ -21,6 +21,17 @@ import (
 	"or-sim/k8s-extension-go/internal/system"
 )
 
+// HTTP clients for node-agent, router and runtime calls.  Timeouts are upper
+// bounds for a single call; the callers keep their own overall deadlines.
+var (
+	// MIG geometry calls retry busy nvidia-smi operations (30 s each), so they
+	// get a generous bound.
+	nodeAgentMIGClient  = &http.Client{Timeout: 5 * time.Minute}
+	nodeAgentFastClient = &http.Client{Timeout: 2 * time.Minute}
+	routerClient        = &http.Client{Timeout: 30 * time.Second}
+	runtimeClient       = &http.Client{Timeout: 2 * time.Minute}
+)
+
 func main() {
 	ns := env("NAMESPACE", "or-sim")
 	router := env("ROUTER_URL", "http://runtime-router:8080")
@@ -101,6 +112,9 @@ func reconcile(client *kube.Client, router string) error {
 		if asString(spec["executor"]) != "go-transition-executor" || phase == "Executed" || phase == "Failed" {
 			continue
 		}
+		if !executionGateOpen(asString(spec["phaseGate"])) {
+			continue
+		}
 		trace := newExecutionTrace()
 		trace.Mark("executorStartedAt")
 		patchExecutionStatus(client, name, "Executing", "transition execution started", trace, nil)
@@ -109,37 +123,34 @@ func reconcile(client *kube.Client, router string) error {
 		} else {
 			trace.SetMetric("routerMonitor", snapshot)
 		}
-		runtimes := parseRuntimes(spec)
+		runtimes := parseExecutionRuntimes(spec)
 		actions := parseActionNodes(spec)
-		if len(actions) == 0 {
-			trace.Mark("executorFinishedAt")
-			closeRouterMonitor(trace, router, name)
-			_, err = client.PatchMerge(kube.NamespacedResourceName(client.Namespace(), "migactionplans", name)+"/status", map[string]any{
-				"status": map[string]any{"phase": "Executed", "message": "empty action DAG; no-op plan", "transitionExecution": trace.Status(nil)},
-			}, nil)
-			if err != nil {
-				return err
-			}
-			continue
-		}
 		sourceGpuCount := intNumber(asMap(spec["summary"])["sourceGpuCount"])
 		targetGpuCount := firstNonZeroInt(intNumber(asMap(spec["summary"])["targetGpuCount"]), intNumber(spec["targetGpuCount"]))
 		trace.SetMetric("gpuCountBaseline", map[string]any{"source": sourceGpuCount, "target": targetGpuCount})
-		verification, actionStatuses, err := executeActionDAG(client, router, nodes, runtimes, actions, name, sourceGpuCount, trace)
-		trace.Mark("executorFinishedAt")
-		closeRouterMonitor(trace, router, name)
-		if err != nil {
-			_, patchErr := client.PatchMerge(kube.NamespacedResourceName(client.Namespace(), "migactionplans", name)+"/status", map[string]any{
-				"status": map[string]any{"phase": "Failed", "message": err.Error(), "transitionExecution": trace.Status(verification), "actionStatuses": actionStatuses},
-			}, nil)
-			if patchErr != nil {
-				return patchErr
+		verification := map[string]any{}
+		actionStatuses := []map[string]any{}
+		if len(actions) > 0 {
+			verification, actionStatuses, err = executeActionDAG(client, router, nodes, runtimes, actions, name, sourceGpuCount, trace)
+			if err != nil {
+				trace.Mark("executorFinishedAt")
+				closeRouterMonitor(trace, router, name)
+				_, patchErr := client.PatchMerge(kube.NamespacedResourceName(client.Namespace(), "migactionplans", name)+"/status", map[string]any{
+					"status": map[string]any{"phase": "Failed", "message": err.Error(), "transitionExecution": trace.Status(verification), "actionStatuses": actionStatuses},
+				}, nil)
+				if patchErr != nil {
+					return patchErr
+				}
+				continue
 			}
-			continue
 		}
-		finalVerification, err := validateFinalTargetAllocation(client, spec)
+		trace.Mark("finalValidationStartedAt")
+		finalVerification, err := validateFinalTargetAllocation(client, router, spec)
+		trace.Mark("finalValidationFinishedAt")
 		trace.SetMetric("finalValidation", finalVerification)
 		if err != nil {
+			trace.Mark("executorFinishedAt")
+			closeRouterMonitor(trace, router, name)
 			_, patchErr := client.PatchMerge(kube.NamespacedResourceName(client.Namespace(), "migactionplans", name)+"/status", map[string]any{
 				"status": map[string]any{"phase": "Failed", "message": err.Error(), "transitionExecution": trace.Status(verification), "actionStatuses": actionStatuses},
 			}, nil)
@@ -149,6 +160,8 @@ func reconcile(client *kube.Client, router string) error {
 			continue
 		}
 		if err := persistFinalLogicalBindings(client, name, spec); err != nil {
+			trace.Mark("executorFinishedAt")
+			closeRouterMonitor(trace, router, name)
 			_, patchErr := client.PatchMerge(kube.NamespacedResourceName(client.Namespace(), "migactionplans", name)+"/status", map[string]any{
 				"status": map[string]any{"phase": "Failed", "message": err.Error(), "transitionExecution": trace.Status(verification), "actionStatuses": actionStatuses},
 			}, nil)
@@ -157,14 +170,30 @@ func reconcile(client *kube.Client, router string) error {
 			}
 			continue
 		}
+		trace.Mark("finalValidationPassedAt")
+		trace.Mark("executorFinishedAt")
+		closeRouterMonitor(trace, router, name)
+		message := "action DAG executed by Go transition executor"
+		if len(actions) == 0 {
+			message = "empty action DAG validated by Go transition executor"
+		}
 		_, err = client.PatchMerge(kube.NamespacedResourceName(client.Namespace(), "migactionplans", name)+"/status", map[string]any{
-			"status": map[string]any{"phase": "Executed", "message": "action DAG executed by Go transition executor", "transitionExecution": trace.Status(verification), "actionStatuses": actionStatuses},
+			"status": map[string]any{"phase": "Executed", "message": message, "transitionExecution": trace.Status(verification), "actionStatuses": actionStatuses},
 		}, nil)
 		if err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func executionGateOpen(gate string) bool {
+	switch gate {
+	case "", "auto", "approved":
+		return true
+	default:
+		return false
+	}
 }
 
 type executionTrace struct {
@@ -302,7 +331,7 @@ func closeRouterMonitor(trace *executionTrace, router, planName string) {
 
 func postRouterMonitor(router string, payload map[string]any) (map[string]any, error) {
 	raw, _ := json.Marshal(payload)
-	resp, err := http.Post(strings.TrimRight(router, "/")+"/control/monitor", "application/json", bytes.NewReader(raw))
+	resp, err := routerClient.Post(strings.TrimRight(router, "/")+"/control/monitor", "application/json", bytes.NewReader(raw))
 	if err != nil {
 		return nil, err
 	}
@@ -336,10 +365,21 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 	verified := map[string]any{}
 	var verifiedMu sync.Mutex
 	statuses := []map[string]any{}
+	if err := validatePhysicalAcquireLifecycle(actions); err != nil {
+		return verified, statuses, err
+	}
 	pending := map[string]actionNode{}
 	known := map[string]bool{}
 	completed := map[string]bool{}
 	blockedOrFailed := map[string]string{}
+	// The planner DAG already expresses ordering between dependent actions.  The
+	// scheduler additionally protects resources whose underlying Kubernetes/MIG
+	// operations are not safe to overlap.  Keep that protection at the narrowest
+	// useful scope: a geometry/lifecycle change owns its whole physical GPU, while
+	// instance and route work owns only its slot.  In particular, two independent
+	// slots on the same GPU must not be needlessly serialized.
+	runningClaims := map[string][]actionResourceClaim{}
+	acquiredPhysical := map[string]string{}
 	done := make(chan actionRunResult, len(actions))
 	running := 0
 	for _, node := range actions {
@@ -357,6 +397,22 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 	launchReady := func() bool {
 		progress := false
 		ready := readyActionIDs(pending)
+		// A GPU-exclusive action whose dependencies are done but that is held
+		// back by running actions reserves its GPU: no new action starts there
+		// until it runs, so it cannot be starved by a stream of slot actions.
+		reservedGPU := map[string]string{}
+		for _, id := range ready {
+			node := pending[id]
+			if !dependenciesCompleted(node, completed) {
+				continue
+			}
+			claims := actionResourceClaims(node)
+			if len(claims) == 1 && claims[0].kind == resourceGPUExclusive && resourceClaimsConflict(claims, runningClaims) {
+				if _, ok := reservedGPU[claims[0].physicalID]; !ok {
+					reservedGPU[claims[0].physicalID] = id
+				}
+			}
+		}
 		for _, id := range ready {
 			node := pending[id]
 			blockReason := blockedDependencyReason(node, known, completed, blockedOrFailed)
@@ -370,12 +426,32 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 			if !dependenciesCompleted(node, completed) {
 				continue
 			}
+			physicalID := physicalIDFromAction(node.Action)
+			claims := actionResourceClaims(node)
+			if resourceClaimsConflict(claims, runningClaims) {
+				continue
+			}
+			if claimsReservedGPU(claims, reservedGPU, id) {
+				continue
+			}
+			if node.Type == "allocate_gpu" && physicalID != "" {
+				if owner := acquiredPhysical[physicalID]; owner != "" {
+					reason := fmt.Sprintf("physical GPU %s is already acquired in this plan by %s", physicalID, owner)
+					statuses = append(statuses, actionStatus(node, "blocked", time.Time{}, time.Time{}, trace.start, runtimes, reason))
+					blockedOrFailed[id] = reason
+					delete(pending, id)
+					progress = true
+					continue
+				}
+			}
 			delete(pending, id)
+			runningClaims[node.ID] = claims
 			running++
 			progress = true
 			go func(node actionNode) {
 				start := time.Now()
-				err := executeAction(client, router, nodes, runtimes, node, verified, &verifiedMu, planName, trace)
+				actionTrace := newExecutionTrace()
+				err := executeAction(client, router, nodes, runtimes, node, verified, &verifiedMu, planName, actionTrace)
 				finished := time.Now()
 				status := "completed"
 				message := ""
@@ -383,9 +459,11 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 					status = "failed"
 					message = err.Error()
 				}
+				statusRow := actionStatus(node, status, start, finished, trace.start, runtimes, message)
+				addActionTraceStatus(statusRow, actionTrace)
 				done <- actionRunResult{
 					node:   node,
-					status: actionStatus(node, status, start, finished, trace.start, runtimes, message),
+					status: statusRow,
 					err:    err,
 				}
 			}(node)
@@ -417,6 +495,7 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 
 		result := <-done
 		running--
+		delete(runningClaims, result.node.ID)
 		statuses = append(statuses, result.status)
 		if result.err != nil {
 			blockedOrFailed[result.node.ID] = result.err.Error()
@@ -425,6 +504,14 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 			}
 		} else {
 			completed[result.node.ID] = true
+			if physicalID := physicalIDFromAction(result.node.Action); physicalID != "" {
+				switch result.node.Type {
+				case "allocate_gpu":
+					acquiredPhysical[physicalID] = result.node.ID
+				case "return_gpu":
+					delete(acquiredPhysical, physicalID)
+				}
+			}
 		}
 	}
 	sort.Slice(statuses, func(i, j int) bool {
@@ -448,6 +535,151 @@ func executeActionDAG(client *kube.Client, router string, nodes map[string]strin
 		return verified, statuses, firstErr
 	}
 	return verified, statuses, nil
+}
+
+func validatePhysicalAcquireLifecycle(actions []actionNode) error {
+	acquired := map[string]actionNode{}
+	for _, node := range actions {
+		physicalID := physicalIDFromAction(node.Action)
+		if physicalID == "" {
+			continue
+		}
+		switch node.Type {
+		case "allocate_gpu":
+			if owner, ok := acquired[physicalID]; ok {
+				return fmt.Errorf(
+					"action DAG has invalid physical GPU lifecycle: physical GPU %s is acquired by %s and then acquired again by %s before return_gpu",
+					physicalID,
+					owner.ID,
+					node.ID,
+				)
+			}
+			acquired[physicalID] = node
+		case "return_gpu":
+			delete(acquired, physicalID)
+		}
+	}
+	return nil
+}
+
+// actionResourceClaim identifies a resource that must not overlap another
+// action.  An exclusive GPU claim conflicts with every claim for that GPU;
+// slot claims conflict only when the logical MIG slot is the same.
+type actionResourceClaim struct {
+	physicalID string
+	kind       string
+	key        string
+}
+
+const (
+	resourceGPUExclusive = "gpu-exclusive"
+	resourceSlot         = "slot"
+	resourceTraffic      = "traffic"
+	resourceRuntime      = "runtime"
+	// resourceMIGDevices covers MIG device registration (CDI refresh, UUID
+	// resolution, allocatable wait).  It excludes MIG geometry changes and
+	// other registrations on the GPU, but not slot-scoped instance actions.
+	resourceMIGDevices = "mig-devices"
+	// resourceBinding covers logical-binding ledger updates that do not touch
+	// the device (allocate/bind).  It excludes geometry changes and other
+	// binding updates on the GPU, but not slot-scoped instance actions.
+	resourceBinding = "binding"
+)
+
+func actionResourceClaims(node actionNode) []actionResourceClaim {
+	physicalID := physicalIDFromAction(node.Action)
+	if physicalID == "" {
+		return nil
+	}
+	if serializesPhysicalGPU(node.Type) {
+		return []actionResourceClaim{{physicalID: physicalID, kind: resourceGPUExclusive}}
+	}
+	switch node.Type {
+	case "register_mig_devices", "refresh_slot_resources":
+		return []actionResourceClaim{{physicalID: physicalID, kind: resourceMIGDevices}}
+	case "allocate_gpu", "bind_target_gpu":
+		return []actionResourceClaim{{physicalID: physicalID, kind: resourceBinding}}
+	}
+
+	slot, ok := actionSlot(node.Action)
+	if !ok {
+		// Instance-oriented actions without an explicit slot cannot safely be
+		// scoped more narrowly than the GPU.
+		switch node.Type {
+		case "place_instance", "activate_instance_route", "deactivate_instance_route", "wait_instance_drain", "delete_instance", "patch_batch_config", "apply_batch", "verify_batch":
+			return []actionResourceClaim{{physicalID: physicalID, kind: resourceGPUExclusive}}
+		default:
+			return nil
+		}
+	}
+	slotKey := fmt.Sprintf("%d:%d:%s", slot.Start, slot.End, slot.Profile)
+	// All operations touching one slot share the slot claim.  The specialised
+	// traffic/runtime claims make the ownership model explicit and preserve a
+	// stable place to add endpoint-specific locks later; the common slot claim
+	// prevents an incomplete DAG from overlapping incompatible operations on one
+	// instance.
+	switch node.Type {
+	case "place_instance", "delete_instance":
+		return []actionResourceClaim{{physicalID: physicalID, kind: resourceSlot, key: slotKey}}
+	case "activate_instance_route", "deactivate_instance_route", "wait_instance_drain":
+		return []actionResourceClaim{
+			{physicalID: physicalID, kind: resourceSlot, key: slotKey},
+			{physicalID: physicalID, kind: resourceTraffic, key: slotKey},
+		}
+	case "patch_batch_config", "apply_batch", "verify_batch":
+		runtimeKey := modelFromAction(node.Action) + "|" + slotKey
+		return []actionResourceClaim{
+			{physicalID: physicalID, kind: resourceSlot, key: slotKey},
+			{physicalID: physicalID, kind: resourceRuntime, key: runtimeKey},
+		}
+	default:
+		return nil
+	}
+}
+
+// claimsReservedGPU reports whether claims touch a GPU reserved for a waiting
+// GPU-exclusive action other than id.
+func claimsReservedGPU(claims []actionResourceClaim, reserved map[string]string, id string) bool {
+	for _, claim := range claims {
+		if owner, ok := reserved[claim.physicalID]; ok && owner != id {
+			return true
+		}
+	}
+	return false
+}
+
+func resourceClaimsConflict(candidate []actionResourceClaim, running map[string][]actionResourceClaim) bool {
+	for _, active := range running {
+		for _, next := range candidate {
+			for _, held := range active {
+				if next.physicalID != held.physicalID {
+					continue
+				}
+				if next.kind == resourceGPUExclusive || held.kind == resourceGPUExclusive {
+					return true
+				}
+				if next.kind == held.kind && next.key == held.key {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// serializesPhysicalGPU lists actions that change MIG geometry or the GPU's
+// lifetime and therefore exclude every other action on that GPU.
+// clear_gpu_binding waits for all runtime pods on the GPU to disappear, so it
+// must not overlap slot actions that could start new pods there.
+func serializesPhysicalGPU(actionType string) bool {
+	switch actionType {
+	case "return_gpu",
+		"configure_full_template", "apply_slots", "configure_partial_profile", "patch_slots",
+		"clear_full_template", "clear_gpu", "clear_template", "clear_gpu_binding":
+		return true
+	default:
+		return false
+	}
 }
 
 func readyActionIDs(pending map[string]actionNode) []string {
@@ -540,6 +772,29 @@ func actionStatus(node actionNode, status string, startedAt, finishedAt, origin 
 		out["message"] = message
 	}
 	return out
+}
+
+func addActionTraceStatus(status map[string]any, trace *executionTrace) {
+	if trace == nil {
+		return
+	}
+	raw := trace.Status(nil)
+	for _, key := range []string{"timestamps", "durationsSeconds", "runtimeReadiness"} {
+		if value := nonEmptyMap(raw[key]); value != nil {
+			status[key] = value
+		}
+	}
+	if rawMetrics := nonEmptyMap(raw["metrics"]); rawMetrics != nil {
+		status["traceMetrics"] = rawMetrics
+	}
+}
+
+func nonEmptyMap(value any) map[string]any {
+	items, ok := value.(map[string]any)
+	if !ok || len(items) == 0 {
+		return nil
+	}
+	return items
 }
 
 func summarizeActionStatuses(statuses []map[string]any, initialActiveGPUCount int) map[string]any {
@@ -700,17 +955,27 @@ func executeAction(client *kube.Client, router string, nodes map[string]string, 
 		trace.Mark("drainWaitFinishedAt")
 		return err
 	case "delete_instance":
+		// Withdraw the route before deleting the runtime so the router never
+		// points at a replica whose pod is going away.  Stage 3 has already
+		// drained it (deactivate_instance_route + wait_instance_drain).
+		model := modelFromAction(action)
+		routedIDs := routeRuntimeIDsForAction(router, action)
+		if err := deleteRouteEndpoints(router, model, routedIDs); err != nil {
+			return err
+		}
 		runtimeIDs, err := deleteRuntimeDeploymentForAction(client, action)
 		if err != nil {
 			return err
 		}
 		if len(runtimeIDs) == 0 {
-			runtimeIDs = routeRuntimeIDsForAction(router, action)
+			runtimeIDs = routedIDs
 		}
 		if err := waitForRuntimeIDsGone(client, runtimeIDs, 120*time.Second); err != nil {
 			return err
 		}
-		return deleteRouteEndpoints(router, modelFromAction(action), runtimeIDs)
+		// Deployments found without a matching route (e.g. route already gone)
+		// may still have a stale route entry under their runtime id.
+		return deleteRouteEndpoints(router, model, missingIDs(runtimeIDs, routedIDs))
 	case "clear_full_template", "clear_gpu", "clear_template":
 		trace.Mark("clearStartedAt")
 		err := clearGPUs(nodes, map[string]bool{nodeNameFromPhysicalGPU(physicalID) + "|" + physicalID: true})
@@ -718,9 +983,12 @@ func executeAction(client *kube.Client, router string, nodes map[string]string, 
 		return err
 	case "clear_gpu_binding":
 		trace.Mark("gpuBindingClearStartedAt")
-		err := updateLogicalBinding(client, planName, action, "clearing")
+		// Do not publish a clearing ledger state until the precondition is
+		// true.  A timeout here used to strand pendingLogicalGpuId and block
+		// the registry even though the GPU still had runtime pods.
+		err := clearGPUBinding(client, router, physicalID, action)
 		if err == nil {
-			err = clearGPUBinding(client, router, physicalID, action)
+			err = updateLogicalBinding(client, planName, action, "clearing")
 		}
 		trace.Mark("gpuBindingClearFinishedAt")
 		return err
@@ -763,15 +1031,10 @@ func executeAction(client *kube.Client, router string, nodes map[string]string, 
 		trace.SetMetric("nodeAgentRegisteredTargetResources", transactionReady)
 		trace.SetMetric("nodeAgentRegisteredTargetMissing", transactionMissing)
 		trace.Mark("allocatableWaitStartedAt")
-		waitMetrics, err := waitForAllocatableTargets(client, targets, 2*time.Second, 1)
+		waitMetrics, err := waitForAllocatableTargets(client, targets, 30*time.Second, 2)
 		trace.Mark("allocatableWaitFinishedAt")
 		for key, value := range waitMetrics {
 			trace.SetMetric(key, value)
-		}
-		if err != nil && transactionReady {
-			trace.SetMetric("allocatableWaitBypassedAfterNodeAgentRegistration", true)
-			trace.SetMetric("allocatableWaitBypassReason", err.Error())
-			return nil
 		}
 		return err
 	case "place_instance":
@@ -783,6 +1046,12 @@ func executeAction(client *kube.Client, router string, nodes map[string]string, 
 		if err != nil {
 			return err
 		}
+		trace.Mark("cdiDeviceWaitStartedAt")
+		if err := waitForRuntimeCDIDevices(nodes, resolved, 45*time.Second); err != nil {
+			trace.Mark("cdiDeviceWaitFinishedAt")
+			return err
+		}
+		trace.Mark("cdiDeviceWaitFinishedAt")
 		trace.Mark("runtimeDeploymentCreateStartedAt")
 		err = syncRuntimes(client, resolved)
 		trace.Mark("runtimeDeploymentCreatedAt")
@@ -805,7 +1074,7 @@ func executeAction(client *kube.Client, router string, nodes map[string]string, 
 		if err != nil {
 			return err
 		}
-		perGPUVerification, readiness, err := waitForRuntimeReadyAndCUDA(client, nodes, resolved, trace.Timestamp("runtimeDeploymentCreatedAt"), 180*time.Second)
+		perGPUVerification, readiness, err := waitForRuntimeReadyAndCUDA(client, nodes, resolved, trace.Timestamp("runtimeDeploymentCreatedAt"), runtimeReadyTimeout())
 		if err != nil {
 			return err
 		}
@@ -845,7 +1114,13 @@ func executeAction(client *kube.Client, router string, nodes map[string]string, 
 		trace.Mark("batchVerifyStartedAt")
 		err = verifyBatch(router, action, target, 30*time.Second)
 		trace.Mark("batchVerifyFinishedAt")
-		return err
+		if err != nil {
+			return err
+		}
+		// Keep the router's batching policy aligned with the now-verified
+		// runtime value.  Updating it only after verification avoids routing a
+		// larger batch to a runtime that has not accepted the change yet.
+		return syncRouteBatchSize(router, action, target.BatchSize)
 	case "return_gpu":
 		trace.Mark("gpuReturnStartedAt")
 		err := verifyGPUReturned(client, nodes, physicalID, 60*time.Second)
@@ -910,11 +1185,18 @@ func physicalIDFromAction(action map[string]any) string {
 	return firstNonEmpty(asString(action["physical_gpu_id"]), asString(action["physicalGpuId"]), asString(action["gpu"]))
 }
 
+// logicalBindingLedgerMu serializes read-modify-write of the single ledger
+// ConfigMap.  Binding actions on different GPUs run concurrently; without it a
+// concurrent update could be lost.
+var logicalBindingLedgerMu sync.Mutex
+
 func updateLogicalBinding(client *kube.Client, planName string, action map[string]any, phase string) error {
 	physicalID := physicalIDFromAction(action)
 	if physicalID == "" {
 		return fmt.Errorf("%s binding action requires physical_gpu_id", phase)
 	}
+	logicalBindingLedgerMu.Lock()
+	defer logicalBindingLedgerMu.Unlock()
 	ledger := loadLogicalBindingLedger(client)
 	bindings := asMap(ledger["bindings"])
 	entry := asMap(bindings[physicalID])
@@ -985,10 +1267,15 @@ func persistFinalLogicalBindings(client *kube.Client, planName string, spec map[
 		return nil
 	}
 	now := time.Now().Format(time.RFC3339Nano)
+	logicalBindingLedgerMu.Lock()
+	defer logicalBindingLedgerMu.Unlock()
+	// physical_id_map also names GPUs the transition only borrowed (Stage 3
+	// temporary capacity) and has returned by now; only target GPUs stay bound.
+	inTarget := targetPhysicalIDs(asMap(asMap(asMap(spec["validationTargets"])["targetAllocationPlan"])["targetState"]))
 	ledger := loadLogicalBindingLedger(client)
 	bindings := map[string]any{}
 	for logicalID, physicalID := range physicalByLogical {
-		if physicalID == "" {
+		if physicalID == "" || (inTarget != nil && !inTarget[physicalID]) {
 			continue
 		}
 		bindings[physicalID] = map[string]any{
@@ -1010,6 +1297,36 @@ func persistFinalLogicalBindings(client *kube.Client, planName string, spec map[
 	return persistLogicalBindingLedger(client, ledger)
 }
 
+// targetPhysicalIDs returns the physical GPUs of the target state's GPUs, or
+// nil when the target state lists none.
+func targetPhysicalIDs(targetState map[string]any) map[string]bool {
+	gpus := asSlice(targetState["gpus"])
+	if len(gpus) == 0 {
+		return nil
+	}
+	metadata := asMap(targetState["metadata"])
+	physicalByLogical := stringMap(metadata, "physical_id_map")
+	displayIDs := stringMap(metadata, "display_id_map")
+	out := map[string]bool{}
+	for _, rawGPU := range gpus {
+		gpu := asMap(rawGPU)
+		logicalID := asString(gpu["gpuId"])
+		if logicalID == "" {
+			if id, ok := intString(gpu["gpuId"]); ok {
+				logicalID = id
+			}
+		}
+		physicalID := physicalByLogical[logicalID]
+		if physicalID == "" {
+			physicalID = physicalByLogical[displayIDs[logicalID]]
+		}
+		if physicalID != "" {
+			out[physicalID] = true
+		}
+	}
+	return out
+}
+
 func finalPhysicalIDMap(spec map[string]any) map[string]string {
 	targetState := asMap(asMap(asMap(spec["validationTargets"])["targetAllocationPlan"])["targetState"])
 	out := stringMap(asMap(targetState["metadata"]), "physical_id_map")
@@ -1020,12 +1337,12 @@ func finalPhysicalIDMap(spec map[string]any) map[string]string {
 	return stringMap(asMap(planningTrace["canonicalization"]), "canonicalPhysicalIds")
 }
 
-func validateFinalTargetAllocation(client *kube.Client, spec map[string]any) (map[string]any, error) {
+func validateFinalTargetAllocation(client *kube.Client, router string, spec map[string]any) (map[string]any, error) {
 	deadline := time.Now().Add(90 * time.Second)
 	var last map[string]any
 	var lastErr error
 	for {
-		out, err := validateFinalTargetAllocationOnce(client, spec)
+		out, err := validateFinalTargetAllocationOnce(client, router, spec)
 		if err == nil || asBool(out["skipped"]) {
 			return out, err
 		}
@@ -1042,7 +1359,7 @@ func validateFinalTargetAllocation(client *kube.Client, spec map[string]any) (ma
 	return last, lastErr
 }
 
-func validateFinalTargetAllocationOnce(client *kube.Client, spec map[string]any) (map[string]any, error) {
+func validateFinalTargetAllocationOnce(client *kube.Client, router string, spec map[string]any) (map[string]any, error) {
 	targetPlan := asMap(asMap(spec["validationTargets"])["targetAllocationPlan"])
 	targetState := asMap(targetPlan["targetState"])
 	if len(targetState) == 0 {
@@ -1093,7 +1410,7 @@ func validateFinalTargetAllocationOnce(client *kube.Client, spec map[string]any)
 			if model == "" || slotResource == "" {
 				continue
 			}
-			actualRuntimes[runtimeBindingKey(physicalID, slotResource, model)] = true
+			actualRuntimes[runtimeBindingKeyWithBatch(physicalID, slotResource, model, intNumber(rt["batchSize"]))] = true
 		}
 		if !expectedPhysical[physicalID] && (len(asSlice(gpu["migDevices"])) > 0 || len(asSlice(gpu["runtimeBindings"])) > 0) {
 			actualMIG["unexpected-gpu|"+physicalID] = true
@@ -1102,8 +1419,9 @@ func validateFinalTargetAllocationOnce(client *kube.Client, spec map[string]any)
 
 	missingMIG, extraMIG := diffStringSets(expectedMIG, actualMIG)
 	missingRuntime, extraRuntime := diffStringSets(expectedRuntimes, actualRuntimes)
+	liveBatchFailures := validateLiveRuntimeBatches(router, targetPlan)
 	out := map[string]any{
-		"ok":                     len(missingMIG) == 0 && len(extraMIG) == 0 && len(missingRuntime) == 0 && len(extraRuntime) == 0,
+		"ok":                     len(missingMIG) == 0 && len(extraMIG) == 0 && len(missingRuntime) == 0 && len(extraRuntime) == 0 && len(liveBatchFailures) == 0,
 		"expectedMigSlotCount":   len(expectedMIG),
 		"actualMigSlotCount":     len(actualMIG),
 		"expectedRuntimeCount":   len(expectedRuntimes),
@@ -1112,9 +1430,10 @@ func validateFinalTargetAllocationOnce(client *kube.Client, spec map[string]any)
 		"extraMigSlots":          extraMIG,
 		"missingRuntimeBindings": missingRuntime,
 		"extraRuntimeBindings":   extraRuntime,
+		"liveBatchFailures":      liveBatchFailures,
 	}
 	if !asBool(out["ok"]) {
-		return out, fmt.Errorf("final target validation failed: missingMig=%d extraMig=%d missingRuntime=%d extraRuntime=%d", len(missingMIG), len(extraMIG), len(missingRuntime), len(extraRuntime))
+		return out, fmt.Errorf("final target validation failed: missingMig=%d extraMig=%d missingRuntime=%d extraRuntime=%d liveBatch=%d", len(missingMIG), len(extraMIG), len(missingRuntime), len(extraRuntime), len(liveBatchFailures))
 	}
 	return out, nil
 }
@@ -1163,7 +1482,7 @@ func expectedRuntimeBindingsFromTargetPlan(targetPlan map[string]any) map[string
 		if model == "" || physicalID == "" || slotResource == "" {
 			continue
 		}
-		out[runtimeBindingKey(physicalID, slotResource, model)] = true
+		out[runtimeBindingKeyWithBatch(physicalID, slotResource, model, intNumber(rt["batchSize"]))] = true
 	}
 	return out
 }
@@ -1174,6 +1493,72 @@ func migSlotKey(physicalID string, start, end int, profile string) string {
 
 func runtimeBindingKey(physicalID, slotResource, model string) string {
 	return physicalID + "|" + slotResource + "|" + model
+}
+
+func runtimeBindingKeyWithBatch(physicalID, slotResource, model string, batch int) string {
+	return runtimeBindingKey(physicalID, slotResource, model) + "|batch=" + strconv.Itoa(batch)
+}
+
+// validateLiveRuntimeBatches verifies the running process directly.  Registry
+// observations are useful for planning, but can lag a just-completed batch
+// update and must not by themselves certify the final target state.
+func validateLiveRuntimeBatches(router string, targetPlan map[string]any) []map[string]any {
+	if strings.TrimSpace(router) == "" {
+		return []map[string]any{{"error": "router endpoint is empty"}}
+	}
+	routesPayload, err := getJSON(strings.TrimRight(router, "/") + "/routes")
+	if err != nil {
+		return []map[string]any{{"error": "could not read router routes: " + err.Error()}}
+	}
+	routes := asSlice(routesPayload["routes"])
+	failures := []map[string]any{}
+	for _, raw := range asSlice(targetPlan["desiredRuntimes"]) {
+		expected := asMap(raw)
+		expectedBatch := intNumber(expected["batchSize"])
+		if expectedBatch <= 0 {
+			failures = append(failures, map[string]any{"runtimeId": asString(expected["runtimeId"]), "error": "target batchSize is missing"})
+			continue
+		}
+		route := matchingRuntimeRoute(routes, expected)
+		if len(route) == 0 {
+			failures = append(failures, map[string]any{"runtimeId": asString(expected["runtimeId"]), "expectedBatchSize": expectedBatch, "error": "matching route is missing"})
+			continue
+		}
+		endpoint := strings.TrimRight(asString(route["endpoint"]), "/")
+		if endpoint == "" {
+			failures = append(failures, map[string]any{"runtimeId": asString(expected["runtimeId"]), "expectedBatchSize": expectedBatch, "error": "route endpoint is empty"})
+			continue
+		}
+		metrics, err := getJSON(endpoint + "/metrics")
+		if err != nil {
+			failures = append(failures, map[string]any{"runtimeId": asString(expected["runtimeId"]), "expectedBatchSize": expectedBatch, "endpoint": endpoint, "error": "could not read runtime metrics: " + err.Error()})
+			continue
+		}
+		observed := intNumber(metrics["batchSize"])
+		if observed != expectedBatch {
+			failures = append(failures, map[string]any{"runtimeId": asString(expected["runtimeId"]), "expectedBatchSize": expectedBatch, "observedBatchSize": observed, "endpoint": endpoint})
+		}
+	}
+	return failures
+}
+
+func matchingRuntimeRoute(routes []any, expected map[string]any) map[string]any {
+	expectedID := asString(expected["runtimeId"])
+	for _, raw := range routes {
+		route := asMap(raw)
+		if expectedID != "" && asString(route["runtimeId"]) == expectedID {
+			return route
+		}
+	}
+	for _, raw := range routes {
+		route := asMap(raw)
+		if asString(route["model"]) == asString(expected["model"]) &&
+			asString(route["gpu"]) == asString(expected["gpu"]) &&
+			asString(route["slotResource"]) == asString(expected["slotResource"]) {
+			return route
+		}
+	}
+	return nil
 }
 
 func placementProfileSize(profile string, fallback int) int {
@@ -1280,22 +1665,34 @@ func markRouteDrainingForAction(router string, action map[string]any) error {
 		}
 		return err
 	}
-	route["acceptingNew"] = false
-	route["draining"] = true
-	route["active"] = true
-	return postRouteEndpoint(router, route)
+	return patchRouteEndpoint(router, asString(route["model"]), asString(route["runtimeId"]), map[string]any{
+		"acceptingNew": false,
+		"draining":     true,
+		"active":       true,
+	})
 }
 
 func waitInstanceDrain(router string, action map[string]any, timeout time.Duration) error {
 	deadline := time.Now().Add(timeout)
+	record, err := routeEndpointForAction(router, action)
+	if err != nil {
+		if errors.Is(err, errRouteNotFound) {
+			return nil
+		}
+		return err
+	}
+	runtimeID := asString(record["runtimeId"])
 	for time.Now().Before(deadline) {
-		route, err := routeEndpointForAction(router, action)
+		// Poll only this replica's row so each check queries one runtime's
+		// metrics instead of every runtime behind the router.
+		rows, err := routeSnapshots(router, runtimeID)
 		if err != nil {
-			if errors.Is(err, errRouteNotFound) {
-				return nil
-			}
 			return err
 		}
+		if len(rows) == 0 {
+			return nil
+		}
+		route := rows[0]
 		inflight := intNumber(route["endpointInflight"])
 		if _, ok := route["endpointInflight"]; !ok {
 			inflight = intNumber(route["inflight"])
@@ -1323,7 +1720,7 @@ func routeEndpointForAction(router string, action map[string]any) (map[string]an
 	if _, ok := actionSlot(action); !ok {
 		return nil, fmt.Errorf("%s requires slot", asString(action["type"]))
 	}
-	routes, err := routeSnapshots(router)
+	routes, err := routeRecords(router)
 	if err != nil {
 		return nil, err
 	}
@@ -1343,6 +1740,61 @@ func routeEndpointForAction(router string, action map[string]any) (map[string]an
 }
 
 var errRouteNotFound = errors.New("route not found")
+
+// routeRecords returns the router's stored route records without querying
+// runtime metrics; it carries the identity fields matching needs.
+func routeRecords(router string) ([]map[string]any, error) {
+	payload, err := getJSON(strings.TrimRight(router, "/") + "/control/routes")
+	if err != nil {
+		return nil, err
+	}
+	out := []map[string]any{}
+	for _, raw := range asSlice(payload["routes"]) {
+		out = append(out, asMap(raw))
+	}
+	return out, nil
+}
+
+// patchRouteEndpoint changes only the given fields of one replica's route,
+// atomically in the router, so the rest of the stored route is preserved.
+func patchRouteEndpoint(router, model, runtimeID string, fields map[string]any) error {
+	if model == "" || runtimeID == "" {
+		return fmt.Errorf("route patch requires model and runtimeId (model=%q runtimeId=%q)", model, runtimeID)
+	}
+	body := map[string]any{"model": model, "runtimeId": runtimeID}
+	for key, value := range fields {
+		body[key] = value
+	}
+	raw, _ := json.Marshal(body)
+	req, err := http.NewRequest(http.MethodPatch, strings.TrimRight(router, "/")+"/control/routes", bytes.NewReader(raw))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("content-type", "application/json")
+	resp, err := routerClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("route patch for %s/%s returned %d", model, runtimeID, resp.StatusCode)
+	}
+	return nil
+}
+
+func missingIDs(ids, exclude []string) []string {
+	skip := map[string]bool{}
+	for _, id := range exclude {
+		skip[id] = true
+	}
+	out := []string{}
+	for _, id := range ids {
+		if id != "" && !skip[id] {
+			out = append(out, id)
+		}
+	}
+	return out
+}
 
 func routeRuntimeIDsForAction(router string, action map[string]any) []string {
 	route, err := routeEndpointForAction(router, action)
@@ -1431,12 +1883,19 @@ func targetRuntimeForAction(action map[string]any, runtimes []system.ModelRuntim
 		matches = append(matches, rt)
 	}
 	if len(matches) == 1 {
-		return matches[0], nil
+		return applyActionRuntimeOverrides(matches[0], action), nil
 	}
 	if len(matches) == 0 {
 		return system.ModelRuntimeSpec{}, fmt.Errorf("target runtime not found for action %s model=%q gpu=%q slot=%v", asString(action["type"]), model, physicalID, action["slot"])
 	}
 	return system.ModelRuntimeSpec{}, fmt.Errorf("target runtime ambiguous for action %s model=%q gpu=%q slot=%v: %d matches", asString(action["type"]), model, physicalID, action["slot"], len(matches))
+}
+
+func applyActionRuntimeOverrides(rt system.ModelRuntimeSpec, action map[string]any) system.ModelRuntimeSpec {
+	if batch := intNumber(firstNonNil(action["batch"], action["batchSize"], action["targetBatchSize"], action["newBatchSize"])); batch > 0 {
+		rt.BatchSize = batch
+	}
+	return rt
 }
 
 func actionSlot(action map[string]any) (slotRequest, bool) {
@@ -1488,7 +1947,7 @@ func applyBatch(router string, action map[string]any, target system.ModelRuntime
 		return err
 	}
 	raw, _ := json.Marshal(map[string]any{"batchSize": target.BatchSize})
-	resp, err := http.Post(endpoint+"/control/batch", "application/json", bytes.NewReader(raw))
+	resp, err := runtimeClient.Post(endpoint+"/control/batch", "application/json", bytes.NewReader(raw))
 	if err != nil {
 		return err
 	}
@@ -1515,6 +1974,17 @@ func verifyBatch(router string, action map[string]any, target system.ModelRuntim
 	return fmt.Errorf("timed out verifying batchSize=%d for %s", target.BatchSize, target.Model)
 }
 
+func syncRouteBatchSize(router string, action map[string]any, batch int) error {
+	if batch <= 0 {
+		return fmt.Errorf("cannot sync non-positive batchSize %d", batch)
+	}
+	route, err := routeEndpointForAction(router, action)
+	if err != nil {
+		return err
+	}
+	return patchRouteEndpoint(router, asString(route["model"]), asString(route["runtimeId"]), map[string]any{"batchSize": batch})
+}
+
 func routeEndpointForBatchAction(router string, action map[string]any) (string, error) {
 	route, err := routeEndpointForAction(router, action)
 	if err != nil {
@@ -1527,8 +1997,14 @@ func routeEndpointForBatchAction(router string, action map[string]any) (string, 
 	return endpoint, nil
 }
 
-func routeSnapshots(router string) ([]map[string]any, error) {
-	payload, err := getJSON(strings.TrimRight(router, "/") + "/routes")
+// routeSnapshots returns /routes rows (with runtime metrics).  A non-empty
+// runtimeID limits the rows and the metric queries to that replica.
+func routeSnapshots(router, runtimeID string) ([]map[string]any, error) {
+	endpoint := strings.TrimRight(router, "/") + "/routes"
+	if runtimeID != "" {
+		endpoint += "?runtimeId=" + url.QueryEscape(runtimeID)
+	}
+	payload, err := getJSON(endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -1681,14 +2157,14 @@ func applySlots(nodes map[string]string, physicalID, createSpec string) (map[str
 		return nil, err
 	}
 	raw, _ := json.Marshal(map[string]any{"create": createSpec})
-	resp, err := http.Post(fmt.Sprintf("http://%s:10684/apply-slots?gpuIndex=%d", ip, gpuIndex), "application/json", bytes.NewReader(raw))
+	resp, err := nodeAgentMIGClient.Post(fmt.Sprintf("http://%s:10684/apply-slots?gpuIndex=%d", ip, gpuIndex), "application/json", bytes.NewReader(raw))
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
 	body := decodeNodeAgentResponse(resp)
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return body, fmt.Errorf("apply slots on %s gpu%d returned %d", node, gpuIndex, resp.StatusCode)
+		return body, fmt.Errorf("apply slots on %s gpu%d returned %d%s", node, gpuIndex, resp.StatusCode, nodeAgentErrorDetail(body))
 	}
 	return body, nil
 }
@@ -1699,14 +2175,14 @@ func patchSlots(nodes map[string]string, physicalID, deleteSpec, createSpec, pre
 		return nil, err
 	}
 	raw, _ := json.Marshal(map[string]any{"delete": deleteSpec, "create": createSpec, "preserve": preserveSpec})
-	resp, err := http.Post(fmt.Sprintf("http://%s:10684/patch-slots?gpuIndex=%d", ip, gpuIndex), "application/json", bytes.NewReader(raw))
+	resp, err := nodeAgentMIGClient.Post(fmt.Sprintf("http://%s:10684/patch-slots?gpuIndex=%d", ip, gpuIndex), "application/json", bytes.NewReader(raw))
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
 	body := decodeNodeAgentResponse(resp)
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return body, fmt.Errorf("patch slots on %s gpu%d returned %d", node, gpuIndex, resp.StatusCode)
+		return body, fmt.Errorf("patch slots on %s gpu%d returned %d%s", node, gpuIndex, resp.StatusCode, nodeAgentErrorDetail(body))
 	}
 	return body, nil
 }
@@ -1716,14 +2192,14 @@ func refreshCDI(nodes map[string]string, physicalID string) (map[string]any, err
 	if err != nil {
 		return nil, err
 	}
-	resp, err := http.Post(fmt.Sprintf("http://%s:10684/refresh-cdi?gpuIndex=%d", ip, gpuIndex), "application/json", nil)
+	resp, err := nodeAgentFastClient.Post(fmt.Sprintf("http://%s:10684/refresh-cdi?gpuIndex=%d", ip, gpuIndex), "application/json", nil)
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
 	body := decodeNodeAgentResponse(resp)
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return body, fmt.Errorf("refresh CDI on %s gpu%d returned %d", node, gpuIndex, resp.StatusCode)
+		return body, fmt.Errorf("refresh CDI on %s gpu%d returned %d%s", node, gpuIndex, resp.StatusCode, nodeAgentErrorDetail(body))
 	}
 	return body, nil
 }
@@ -1736,6 +2212,22 @@ func decodeNodeAgentResponse(resp *http.Response) map[string]any {
 	return body
 }
 
+func nodeAgentErrorDetail(body map[string]any) string {
+	if body == nil {
+		return ""
+	}
+	if message := asString(body["message"]); message != "" {
+		return ": " + message
+	}
+	if err := asString(body["error"]); err != "" {
+		return ": " + err
+	}
+	if err := asString(body["decodeError"]); err != "" {
+		return ": " + err
+	}
+	return ""
+}
+
 func nodeAgentTransactionSummary(body map[string]any) map[string]any {
 	if body == nil {
 		return nil
@@ -1744,6 +2236,7 @@ func nodeAgentTransactionSummary(body map[string]any) map[string]any {
 		"success":           body["success"],
 		"command":           body["command"],
 		"gpuIndex":          body["gpuIndex"],
+		"message":           body["message"],
 		"createSeconds":     body["createSeconds"],
 		"deleteSeconds":     body["deleteSeconds"],
 		"expectedResources": body["expectedResources"],
@@ -1855,6 +2348,10 @@ func runtimeFromDeployment(dep map[string]any) system.ModelRuntimeSpec {
 	annotations := asMap(meta["annotations"])
 	rt := system.ModelRuntimeSpec{
 		Model:           asString(labels["migrant.io/model"]),
+		RuntimeModel:    asString(labels["migrant.io/runtime-model"]),
+		RequestClass:    asString(labels["migrant.io/request-class"]),
+		PromptLen:       intNumber(labels["migrant.io/prompt-len"]),
+		OutputTokens:    intNumber(labels["migrant.io/output-tokens"]),
 		RuntimeID:       asString(labels["migrant.io/runtime-id"]),
 		Node:            asString(asMap(podSpec["nodeSelector"])["kubernetes.io/hostname"]),
 		Profile:         asString(labels["migrant.io/profile"]),
@@ -1872,6 +2369,26 @@ func runtimeFromDeployment(dep map[string]any) system.ModelRuntimeSpec {
 			switch asString(e["name"]) {
 			case "BATCH_SIZE":
 				rt.BatchSize = intNumber(e["value"])
+			case "OR_SIM_WORKLOAD":
+				if value := asString(e["value"]); value != "" {
+					rt.Model = value
+				}
+			case "MODEL_NAME":
+				if value := asString(e["value"]); value != "" {
+					rt.RuntimeModel = value
+				}
+			case "OR_SIM_REQUEST_CLASS":
+				if value := asString(e["value"]); value != "" {
+					rt.RequestClass = value
+				}
+			case "PROMPT_LEN":
+				if rt.PromptLen == 0 {
+					rt.PromptLen = intNumber(e["value"])
+				}
+			case "OUTPUT_TOKENS":
+				if rt.OutputTokens == 0 {
+					rt.OutputTokens = intNumber(e["value"])
+				}
 			}
 		}
 		for _, port := range asSlice(c["ports"]) {
@@ -1883,7 +2400,9 @@ func runtimeFromDeployment(dep map[string]any) system.ModelRuntimeSpec {
 }
 
 func runtimeEquivalent(a, b system.ModelRuntimeSpec) bool {
-	return runtimeID(a) == runtimeID(b) && a.Model == b.Model && a.BatchSize == b.BatchSize && a.Node == b.Node &&
+	return runtimeID(a) == runtimeID(b) && a.Model == b.Model && runtimeModel(a) == runtimeModel(b) &&
+		a.RequestClass == b.RequestClass && a.PromptLen == b.PromptLen && a.OutputTokens == b.OutputTokens &&
+		a.BatchSize == b.BatchSize && a.Node == b.Node &&
 		a.HostPort == b.HostPort && a.Profile == b.Profile && a.GPU == b.GPU &&
 		a.SlotResource == b.SlotResource && a.DeviceResource == b.DeviceResource &&
 		a.ExpectedMIGUUID == b.ExpectedMIGUUID && floatEqual(routeWeight(a), routeWeight(b)) && floatEqual(a.Capacity, b.Capacity)
@@ -1996,11 +2515,24 @@ func gpuIndexFromID(gpuID string) (int, error) {
 }
 
 func syncRuntimes(client *kube.Client, runtimes []system.ModelRuntimeSpec) error {
+	nodeCPU := map[string]nodeCPUConfig{}
 	for _, rt := range runtimes {
 		if rt.DeviceResource == "" || rt.ExpectedMIGUUID == "" {
 			return fmt.Errorf("runtime %s missing resolved per-MIG UUID device binding for slot %s", rt.Model, rt.SlotResource)
 		}
-		body := deployment(client.Namespace(), rt)
+		cfg, ok := nodeCPU[rt.Node]
+		if !ok {
+			var err error
+			if cfg, err = runtimeNodeCPUConfig(client, rt.Node); err != nil {
+				return err
+			}
+			nodeCPU[rt.Node] = cfg
+		}
+		placement, err := runtimeCPUPlacementFor(cfg, rt)
+		if err != nil {
+			return err
+		}
+		body := deployment(client.Namespace(), rt, placement)
 		if err := client.Upsert(kube.Deployment(client.Namespace(), runtimeDeploymentName(rt)), body, nil); err != nil {
 			return err
 		}
@@ -2087,7 +2619,7 @@ func ensureSlotResources(client *kube.Client, nodes map[string]string, runtimes 
 		}
 		raw, _ := json.Marshal(map[string]any{"create": strings.Join(create, ",")})
 		url := fmt.Sprintf("http://%s:10684/apply-slots?gpuIndex=%d", ip, gpuIndex)
-		resp, err := http.Post(url, "application/json", bytes.NewReader(raw))
+		resp, err := nodeAgentMIGClient.Post(url, "application/json", bytes.NewReader(raw))
 		if err != nil {
 			return err
 		}
@@ -2096,7 +2628,7 @@ func ensureSlotResources(client *kube.Client, nodes map[string]string, runtimes 
 			return fmt.Errorf("apply slots on %s gpu%d returned %d", node, gpuIndex, resp.StatusCode)
 		}
 		refreshURL := fmt.Sprintf("http://%s:10684/refresh-cdi?gpuIndex=%d", ip, gpuIndex)
-		refreshResp, err := http.Post(refreshURL, "application/json", nil)
+		refreshResp, err := nodeAgentFastClient.Post(refreshURL, "application/json", nil)
 		if err != nil {
 			return err
 		}
@@ -2273,6 +2805,69 @@ func waitForAllocatableTargets(client *kube.Client, targets []allocatableTarget,
 	return metrics, fmt.Errorf("timed out waiting for allocatable resources: %s", strings.Join(lastMissing, ", "))
 }
 
+func waitForRuntimeCDIDevices(nodes map[string]string, runtimes []system.ModelRuntimeSpec, timeout time.Duration) error {
+	if len(runtimes) == 0 {
+		return nil
+	}
+	// Refresh CDI only for GPUs with an expected device missing from the
+	// node's CDI spec.  register_mig_devices normally refreshed it already,
+	// and a CDI refresh takes the node-wide lock, so refreshing
+	// unconditionally serializes every place_instance on the host.
+	refreshed := map[string]bool{}
+	for _, rt := range runtimes {
+		if rt.ExpectedMIGUUID == "" {
+			return fmt.Errorf("runtime %s missing expected MIG UUID for CDI readiness", rt.Model)
+		}
+		key := rt.Node + "|" + rt.GPU
+		if refreshed[key] {
+			continue
+		}
+		if ready, err := runtimeCDIDeviceReady(nodes, rt); err == nil && ready {
+			continue
+		}
+		if _, err := refreshCDI(nodes, rt.GPU); err != nil {
+			return err
+		}
+		refreshed[key] = true
+	}
+	deadline := time.Now().Add(timeout)
+	lastMissing := []string{}
+	for time.Now().Before(deadline) {
+		missing := []string{}
+		for _, rt := range runtimes {
+			ready, err := runtimeCDIDeviceReady(nodes, rt)
+			if err != nil || !ready {
+				detail := rt.Node + "/" + rt.ExpectedMIGUUID
+				if err != nil {
+					detail += ": " + err.Error()
+				}
+				missing = append(missing, detail)
+			}
+		}
+		if len(missing) == 0 {
+			return nil
+		}
+		lastMissing = missing
+		time.Sleep(500 * time.Millisecond)
+	}
+	return fmt.Errorf("timed out waiting for CDI devices: %s", strings.Join(lastMissing, ", "))
+}
+
+func runtimeCDIDeviceReady(nodes map[string]string, rt system.ModelRuntimeSpec) (bool, error) {
+	ip := nodes[rt.Node]
+	if ip == "" {
+		return false, fmt.Errorf("node IP not found for %s", rt.Node)
+	}
+	u := fmt.Sprintf("http://%s:10684/cdi-ready?migUuid=%s", ip, url.QueryEscape(rt.ExpectedMIGUUID))
+	client := http.Client{Timeout: 3 * time.Second}
+	resp, err := client.Get(u)
+	if err != nil {
+		return false, err
+	}
+	defer resp.Body.Close()
+	return resp.StatusCode >= 200 && resp.StatusCode < 300, nil
+}
+
 func nodeAgentRegisteredTargets(body map[string]any, targets []allocatableTarget) (bool, []string) {
 	if len(targets) == 0 {
 		return true, nil
@@ -2280,11 +2875,6 @@ func nodeAgentRegisteredTargets(body map[string]any, targets []allocatableTarget
 	registered := map[string]bool{}
 	for _, raw := range asSlice(asMap(body["devicePluginRefresh"])["registeredResources"]) {
 		registered[asString(raw)] = true
-	}
-	if len(registered) == 0 {
-		for _, raw := range asSlice(body["expectedResources"]) {
-			registered[asString(raw)] = true
-		}
 	}
 	missing := []string{}
 	for _, target := range targets {
@@ -2360,7 +2950,14 @@ func waitForOneRuntimeReadyAndCUDA(client *kube.Client, nodes map[string]string,
 	if health == nil || health["ok"] != true {
 		return nil, readiness, fmt.Errorf("runtime %s did not become healthy before timeout", rt.Model)
 	}
-	migUUID := asString(health["orSimMIGUUID"])
+	if loadTimings := asMap(health["loadTimings"]); len(loadTimings) > 0 {
+		readiness["loadTimings"] = loadTimings
+	}
+	readiness["healthModelId"] = asString(health["modelId"])
+	readiness["healthRuntimeMode"] = asString(health["runtimeMode"])
+	readiness["healthDevice"] = asString(health["device"])
+	readiness["healthLoaded"] = asBool(health["loaded"])
+	migUUID := asString(firstNonNil(health["orSimMIGUUID"], health["migUuid"], health["migUUID"]))
 	if migUUID == "" {
 		return nil, readiness, fmt.Errorf("runtime %s health did not report OR_SIM_MIG_UUID", rt.Model)
 	}
@@ -2368,6 +2965,25 @@ func waitForOneRuntimeReadyAndCUDA(client *kube.Client, nodes map[string]string,
 		return nil, readiness, fmt.Errorf("runtime %s got MIG UUID %s, expected %s", rt.Model, migUUID, rt.ExpectedMIGUUID)
 	}
 	parentGPUUUID, _ := parentGPUUUIDForRuntime(nodes[rt.Node], rt)
+	if runtimeContainerPredates(pod, deploymentCreatedAt) {
+		// The container was already running before this action (a batch
+		// change on a replica whose CUDA placement was verified when it was
+		// placed).  Health and the reported MIG UUID are checked above; the
+		// nvidia-smi process query (1.5-2.7 s per call under load) would only
+		// re-confirm the same process.
+		readiness["cudaVerification"] = "skipped: runtime container predates this action"
+		return map[string]any{
+			"node":                    rt.Node,
+			"gpu":                     rt.GPU,
+			"slotResource":            rt.SlotResource,
+			"deviceResource":          rt.DeviceResource,
+			"expectedMigUUID":         rt.ExpectedMIGUUID,
+			"migUUID":                 migUUID,
+			"parentGPUUUID":           parentGPUUUID,
+			"cudaVerificationSkipped": true,
+			"health":                  health,
+		}, readiness, nil
+	}
 	processes, foundAt, err := waitForCUDAProcess(nodes[rt.Node], migUUID, parentGPUUUID, deadline)
 	if err != nil {
 		return nil, readiness, fmt.Errorf("runtime %s CUDA verification failed: %w", rt.Model, err)
@@ -2384,6 +3000,26 @@ func waitForOneRuntimeReadyAndCUDA(client *kube.Client, nodes map[string]string,
 		"processes":       processes,
 		"health":          health,
 	}, readiness, nil
+}
+
+// runtimeContainerStartGrace allows for the whole-second resolution of the
+// container start time when deciding that a container predates an action.
+const runtimeContainerStartGrace = 5 * time.Second
+
+// runtimeContainerPredates reports whether the runtime container started
+// before `since` (by more than the grace) and has not restarted.
+func runtimeContainerPredates(pod map[string]any, since time.Time) bool {
+	started, err := time.Parse(time.RFC3339, runtimeContainerStartedAt(pod))
+	if err != nil || since.IsZero() {
+		return false
+	}
+	for _, raw := range asSlice(asMap(pod["status"])["containerStatuses"]) {
+		container := asMap(raw)
+		if asString(container["name"]) == "runtime" && fmt.Sprint(container["restartCount"]) != "0" {
+			return false
+		}
+	}
+	return started.Before(since.Add(-runtimeContainerStartGrace))
 }
 
 func waitForRuntimePod(client *kube.Client, rt system.ModelRuntimeSpec, deadline time.Time, readiness map[string]any, deploymentCreatedAt time.Time) (map[string]any, error) {
@@ -2615,6 +3251,10 @@ func upsertRoutes(router string, runtimes []system.ModelRuntimeSpec, nodes map[s
 		}
 		raw, _ := json.Marshal(map[string]any{
 			"model":           rt.Model,
+			"runtimeModel":    runtimeModel(rt),
+			"requestClass":    rt.RequestClass,
+			"promptLen":       rt.PromptLen,
+			"outputTokens":    rt.OutputTokens,
 			"runtimeId":       runtimeID(rt),
 			"endpoint":        "http://" + ip + ":" + strconv.Itoa(rt.HostPort),
 			"weight":          routeWeight(rt),
@@ -2641,7 +3281,7 @@ func postRouteEndpoint(router string, route map[string]any) error {
 }
 
 func postRouteRaw(router string, raw []byte, label string) error {
-	resp, err := http.Post(strings.TrimRight(router, "/")+"/control/routes", "application/json", bytes.NewReader(raw))
+	resp, err := routerClient.Post(strings.TrimRight(router, "/")+"/control/routes", "application/json", bytes.NewReader(raw))
 	if err != nil {
 		return err
 	}
@@ -2675,7 +3315,7 @@ func deleteRouteEndpoint(router, model, runtimeID string) error {
 	if err != nil {
 		return err
 	}
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := routerClient.Do(req)
 	if err != nil {
 		return err
 	}
@@ -2686,29 +3326,128 @@ func deleteRouteEndpoint(router, model, runtimeID string) error {
 	return nil
 }
 
-func deployment(ns string, rt system.ModelRuntimeSpec) map[string]any {
+const (
+	// runtimeCPUExcludeAnnotation lists host CPUs (e.g. "1,33") runtimes on
+	// that node must not run on; the runtime drops them from its affinity.
+	runtimeCPUExcludeAnnotation = "mig.or-sim.io/runtime-cpu-exclude"
+	// runtimeCPUPoolAnnotation lists dedicated per-runtime CPU sets separated
+	// by ";" (e.g. "2,58;4,60", one physical core each).  A runtime on GPU g
+	// with slot start s gets entry g*8+s; slots never overlap on a node, so
+	// runtimes never share a core.  Spreading one runtime over many cores
+	// makes GPU-launch-bound latency bimodal.
+	runtimeCPUPoolAnnotation = "mig.or-sim.io/runtime-cpu-pool"
+	// runtimeFrontendCPUAnnotation lists the host CPUs (e.g. "34,90,36,92")
+	// the runtimes' HTTP processes share; inference runs in a separate process
+	// on the runtime's pool core, so HTTP parsing never competes with kernel
+	// launches for that core or the interpreter lock.
+	runtimeFrontendCPUAnnotation = "mig.or-sim.io/runtime-frontend-cpus"
+	migSlotsPerGPU               = 8
+)
+
+type nodeCPUConfig struct {
+	Exclude  string
+	Pool     []string
+	Frontend string
+}
+
+type runtimeCPUPlacement struct {
+	Exclude  string
+	Set      string
+	Frontend string
+}
+
+func runtimeNodeCPUConfig(client *kube.Client, nodeName string) (nodeCPUConfig, error) {
+	var node map[string]any
+	if _, err := client.Get(kube.Node(nodeName), &node); err != nil {
+		return nodeCPUConfig{}, err
+	}
+	annotations := asMap(asMap(node["metadata"])["annotations"])
+	cfg := nodeCPUConfig{
+		Exclude:  strings.TrimSpace(asString(annotations[runtimeCPUExcludeAnnotation])),
+		Frontend: strings.TrimSpace(asString(annotations[runtimeFrontendCPUAnnotation])),
+	}
+	for _, entry := range strings.Split(asString(annotations[runtimeCPUPoolAnnotation]), ";") {
+		if entry = strings.TrimSpace(entry); entry != "" {
+			cfg.Pool = append(cfg.Pool, entry)
+		}
+	}
+	return cfg, nil
+}
+
+func runtimeCPUPlacementFor(cfg nodeCPUConfig, rt system.ModelRuntimeSpec) (runtimeCPUPlacement, error) {
+	placement := runtimeCPUPlacement{Exclude: cfg.Exclude, Frontend: cfg.Frontend}
+	if len(cfg.Pool) == 0 {
+		return placement, nil
+	}
+	slot, err := parseSlotRequest(rt)
+	if err != nil {
+		return placement, err
+	}
+	idx := slot.GPUIndex*migSlotsPerGPU + slot.Start
+	if idx < 0 || idx >= len(cfg.Pool) {
+		return placement, fmt.Errorf("%s on %s has %d entries, runtime %s needs entry %d (gpu%d slot %d)",
+			runtimeCPUPoolAnnotation, rt.Node, len(cfg.Pool), rt.Model, idx, slot.GPUIndex, slot.Start)
+	}
+	placement.Set = cfg.Pool[idx]
+	return placement, nil
+}
+
+func deployment(ns string, rt system.ModelRuntimeSpec, cpu runtimeCPUPlacement) map[string]any {
 	name := runtimeDeploymentName(rt)
 	rid := runtimeID(rt)
+	modelName := runtimeModel(rt)
+	modelLabel := labelValue(rt.Model)
+	runtimeModelLabel := labelValue(modelName)
+	requestClassLabel := labelValue(rt.RequestClass)
+	envVars := []map[string]any{
+		{"name": "MODEL_NAME", "value": modelName},
+		{"name": "OR_SIM_WORKLOAD", "value": rt.Model},
+		{"name": "OR_SIM_REQUEST_CLASS", "value": rt.RequestClass},
+		{"name": "PROMPT_LEN", "value": strconv.Itoa(rt.PromptLen)},
+		{"name": "OUTPUT_TOKENS", "value": strconv.Itoa(rt.OutputTokens)},
+		{"name": "RUNTIME_MODE", "value": runtimeMode(rt)},
+		{"name": "TORCHVISION_WEIGHTS", "value": env("TORCHVISION_WEIGHTS", "default")},
+		{"name": "TORCH_HOME", "value": env("MODEL_RUNTIME_TORCH_HOME", "/opt/torch-cache")},
+		{"name": "XDG_CACHE_HOME", "value": env("MODEL_RUNTIME_XDG_CACHE_HOME", "/opt/cache")},
+		{"name": "OR_SIM_RUNTIME_ID", "value": rid},
+		{"name": "BATCH_SIZE", "value": strconv.Itoa(rt.BatchSize)},
+		{"name": "OR_SIM_GPU", "value": rt.GPU},
+		{"name": "OR_SIM_PROFILE", "value": rt.Profile},
+		{"name": "OR_SIM_SLOT_RESOURCE", "value": rt.SlotResource},
+		{"name": "OR_SIM_DEVICE_RESOURCE", "value": rt.DeviceResource},
+		{"name": "OR_SIM_EXPECTED_MIG_UUID", "value": rt.ExpectedMIGUUID},
+	}
+	if cpu.Set != "" {
+		envVars = append(envVars, map[string]any{"name": "OR_SIM_CPU_SET", "value": cpu.Set})
+	}
+	if cpu.Exclude != "" {
+		envVars = append(envVars, map[string]any{"name": "OR_SIM_CPU_EXCLUDE", "value": cpu.Exclude})
+	}
+	if cpu.Frontend != "" {
+		envVars = append(envVars, map[string]any{"name": "OR_SIM_FRONTEND_CPU_SET", "value": cpu.Frontend})
+	}
+	if isLLMRuntime(rt) {
+		if modelID := llmModelID(rt); modelID != "" {
+			envVars = append(envVars, map[string]any{"name": "MODEL_ID", "value": modelID})
+		}
+		envVars = append(envVars,
+			map[string]any{"name": "HF_HOME", "value": env("MODEL_RUNTIME_HF_HOME", "/opt/hf-cache")},
+			map[string]any{"name": "HUGGINGFACE_HUB_CACHE", "value": env("MODEL_RUNTIME_HF_HUB_CACHE", "/opt/hf-cache/hub")},
+			map[string]any{"name": "TRANSFORMERS_CACHE", "value": env("MODEL_RUNTIME_TRANSFORMERS_CACHE", "/opt/hf-cache/hub")},
+			map[string]any{"name": "HF_TOKEN", "valueFrom": map[string]any{"secretKeyRef": map[string]any{
+				"name":     env("HF_TOKEN_SECRET_NAME", "hf-token"),
+				"key":      env("HF_TOKEN_SECRET_KEY", "HF_TOKEN"),
+				"optional": true,
+			}}},
+		)
+	}
 	container := map[string]any{
 		"name":            "runtime",
-		"image":           env("MODEL_RUNTIME_IMAGE", "localhost:10690/migrant-model-runtime:go"),
+		"image":           runtimeImage(rt),
 		"imagePullPolicy": "IfNotPresent",
 		"args":            []string{"--addr=:" + strconv.Itoa(rt.HostPort)},
-		"env": []map[string]any{
-			{"name": "MODEL_NAME", "value": rt.Model},
-			{"name": "RUNTIME_MODE", "value": env("MODEL_RUNTIME_MODE", "synthetic")},
-			{"name": "TORCHVISION_WEIGHTS", "value": env("TORCHVISION_WEIGHTS", "default")},
-			{"name": "TORCH_HOME", "value": env("MODEL_RUNTIME_TORCH_HOME", "/opt/torch-cache")},
-			{"name": "XDG_CACHE_HOME", "value": env("MODEL_RUNTIME_XDG_CACHE_HOME", "/opt/cache")},
-			{"name": "OR_SIM_RUNTIME_ID", "value": rid},
-			{"name": "BATCH_SIZE", "value": strconv.Itoa(rt.BatchSize)},
-			{"name": "OR_SIM_GPU", "value": rt.GPU},
-			{"name": "OR_SIM_PROFILE", "value": rt.Profile},
-			{"name": "OR_SIM_SLOT_RESOURCE", "value": rt.SlotResource},
-			{"name": "OR_SIM_DEVICE_RESOURCE", "value": rt.DeviceResource},
-			{"name": "OR_SIM_EXPECTED_MIG_UUID", "value": rt.ExpectedMIGUUID},
-		},
-		"ports": []map[string]any{{"containerPort": rt.HostPort}},
+		"env":             envVars,
+		"ports":           []map[string]any{{"containerPort": rt.HostPort}},
 		"readinessProbe": map[string]any{"httpGet": map[string]any{
 			"path": "/healthz", "port": rt.HostPort,
 		}, "periodSeconds": 1, "failureThreshold": 3, "timeoutSeconds": 1},
@@ -2726,28 +3465,40 @@ func deployment(ns string, rt system.ModelRuntimeSpec) map[string]any {
 			"name":      name,
 			"namespace": ns,
 			"labels": map[string]any{
-				"app.kubernetes.io/name": "migrant-model-runtime",
-				"migrant.io/model":       rt.Model,
-				"migrant.io/runtime-id":  rid,
-				"migrant.io/profile":     rt.Profile,
-				"migrant.io/gpu":         rt.GPU,
+				"app.kubernetes.io/name":   "migrant-model-runtime",
+				"migrant.io/model":         modelLabel,
+				"migrant.io/runtime-model": runtimeModelLabel,
+				"migrant.io/request-class": requestClassLabel,
+				"migrant.io/prompt-len":    strconv.Itoa(rt.PromptLen),
+				"migrant.io/output-tokens": strconv.Itoa(rt.OutputTokens),
+				"migrant.io/runtime-id":    rid,
+				"migrant.io/profile":       rt.Profile,
+				"migrant.io/gpu":           rt.GPU,
 			},
 		},
 		"spec": map[string]any{
 			"replicas": 1,
 			"strategy": map[string]any{"type": "Recreate"},
 			"selector": map[string]any{"matchLabels": map[string]any{
-				"app.kubernetes.io/name": "migrant-model-runtime",
-				"migrant.io/model":       rt.Model,
-				"migrant.io/runtime-id":  rid,
+				"app.kubernetes.io/name":   "migrant-model-runtime",
+				"migrant.io/model":         modelLabel,
+				"migrant.io/runtime-model": runtimeModelLabel,
+				"migrant.io/request-class": requestClassLabel,
+				"migrant.io/prompt-len":    strconv.Itoa(rt.PromptLen),
+				"migrant.io/output-tokens": strconv.Itoa(rt.OutputTokens),
+				"migrant.io/runtime-id":    rid,
 			}},
 			"template": map[string]any{
 				"metadata": map[string]any{"labels": map[string]any{
-					"app.kubernetes.io/name": "migrant-model-runtime",
-					"migrant.io/model":       rt.Model,
-					"migrant.io/runtime-id":  rid,
-					"migrant.io/profile":     rt.Profile,
-					"migrant.io/gpu":         rt.GPU,
+					"app.kubernetes.io/name":   "migrant-model-runtime",
+					"migrant.io/model":         modelLabel,
+					"migrant.io/runtime-model": runtimeModelLabel,
+					"migrant.io/request-class": requestClassLabel,
+					"migrant.io/prompt-len":    strconv.Itoa(rt.PromptLen),
+					"migrant.io/output-tokens": strconv.Itoa(rt.OutputTokens),
+					"migrant.io/runtime-id":    rid,
+					"migrant.io/profile":       rt.Profile,
+					"migrant.io/gpu":           rt.GPU,
 				}, "annotations": map[string]any{
 					"migrant.io/slot-resource":      rt.SlotResource,
 					"migrant.io/device-resource":    rt.DeviceResource,
@@ -2758,17 +3509,40 @@ func deployment(ns string, rt system.ModelRuntimeSpec) map[string]any {
 					"migrant.io/binding-layer":      "kubelet-device-plugin-allocate",
 					"migrant.io/long-term-identity": "logical-slot",
 				}},
-				"spec": map[string]any{
-					"nodeSelector":     map[string]any{"kubernetes.io/hostname": rt.Node},
-					"hostNetwork":      true,
-					"dnsPolicy":        "ClusterFirstWithHostNet",
-					"runtimeClassName": "nvidia",
-					"tolerations":      []map[string]any{{"operator": "Exists"}},
-					"containers":       []map[string]any{container},
-				},
+				"spec": runtimePodSpec(rt, container),
 			},
 		},
 	}
+}
+
+func runtimePodSpec(rt system.ModelRuntimeSpec, container map[string]any) map[string]any {
+	spec := map[string]any{
+		"nodeSelector":                  map[string]any{"kubernetes.io/hostname": rt.Node},
+		"hostNetwork":                   true,
+		"dnsPolicy":                     "ClusterFirstWithHostNet",
+		"runtimeClassName":              "nvidia",
+		"terminationGracePeriodSeconds": runtimeTerminationGraceSeconds(),
+		"tolerations":                   []map[string]any{{"operator": "Exists"}},
+		"containers":                    []map[string]any{container},
+	}
+	if !isLLMRuntime(rt) {
+		return spec
+	}
+	container["volumeMounts"] = []map[string]any{{"name": "hf-cache", "mountPath": env("MODEL_RUNTIME_HF_HOME", "/opt/hf-cache")}}
+	spec["volumes"] = []map[string]any{{"name": "hf-cache", "hostPath": map[string]any{
+		"path": env("MODEL_RUNTIME_HF_CACHE_HOST_PATH", "/var/lib/or-sim/hf-cache"),
+		"type": "DirectoryOrCreate",
+	}}}
+	spec["initContainers"] = []map[string]any{{
+		"name":    "prepare-hf-cache",
+		"image":   env("RUNTIME_INIT_IMAGE", "busybox:1.36"),
+		"command": []string{"sh", "-c", "mkdir -p /cache/hub && chown -R 65532:65532 /cache"},
+		"volumeMounts": []map[string]any{{
+			"name":      "hf-cache",
+			"mountPath": "/cache",
+		}},
+	}}
+	return spec
 }
 
 func nodeIPs(client *kube.Client) (map[string]string, error) {
@@ -2797,18 +3571,45 @@ func nodeIPs(client *kube.Client) (map[string]string, error) {
 }
 
 func parseRuntimes(spec map[string]any) []system.ModelRuntimeSpec {
-	items := asSlice(asMap(spec["summary"])["desiredRuntimes"])
+	items := asSlice(asMap(asMap(spec["validationTargets"])["targetAllocationPlan"])["desiredRuntimes"])
+	if len(items) == 0 {
+		items = asSlice(asMap(spec["summary"])["desiredRuntimes"])
+	}
 	if len(items) == 0 {
 		items = asSlice(asMap(spec["podLifecyclePreview"])["desiredRuntimes"])
 	}
-	if len(items) == 0 {
-		items = asSlice(asMap(asMap(spec["validationTargets"])["targetAllocationPlan"])["desiredRuntimes"])
+	return runtimeSpecsFromItems(items)
+}
+
+// parseExecutionRuntimes returns the runtimes actions may deploy: the target
+// runtimes plus those only the transition needs (Stage 3 temporary capacity),
+// which the planner lists in summary.executionRuntimes but not in the target.
+func parseExecutionRuntimes(spec map[string]any) []system.ModelRuntimeSpec {
+	out := parseRuntimes(spec)
+	seen := map[string]bool{}
+	for _, rt := range out {
+		seen[rt.Model+"|"+rt.GPU+"|"+rt.SlotResource] = true
 	}
+	for _, rt := range runtimeSpecsFromItems(asSlice(asMap(spec["summary"])["executionRuntimes"])) {
+		key := rt.Model + "|" + rt.GPU + "|" + rt.SlotResource
+		if !seen[key] {
+			seen[key] = true
+			out = append(out, rt)
+		}
+	}
+	return out
+}
+
+func runtimeSpecsFromItems(items []any) []system.ModelRuntimeSpec {
 	out := []system.ModelRuntimeSpec{}
 	for _, item := range items {
 		m := asMap(item)
 		out = append(out, system.ModelRuntimeSpec{
 			Model:           asString(m["model"]),
+			RuntimeModel:    asString(m["runtimeModel"]),
+			RequestClass:    asString(m["requestClass"]),
+			PromptLen:       intNumber(m["promptLen"]),
+			OutputTokens:    intNumber(m["outputTokens"]),
 			RuntimeID:       asString(m["runtimeId"]),
 			BatchSize:       intNumber(m["batchSize"]),
 			Node:            asString(m["node"]),
@@ -2871,6 +3672,34 @@ func env(key, fallback string) string {
 		return value
 	}
 	return fallback
+}
+
+func envDurationSeconds(key string, fallback time.Duration) time.Duration {
+	raw := strings.TrimSpace(os.Getenv(key))
+	if raw == "" {
+		return fallback
+	}
+	seconds, err := strconv.ParseFloat(raw, 64)
+	if err != nil || seconds <= 0 {
+		return fallback
+	}
+	return time.Duration(seconds * float64(time.Second))
+}
+
+func runtimeReadyTimeout() time.Duration {
+	return envDurationSeconds("RUNTIME_READY_TIMEOUT_SECONDS", 600*time.Second)
+}
+
+func runtimeTerminationGraceSeconds() int {
+	raw := strings.TrimSpace(os.Getenv("RUNTIME_TERMINATION_GRACE_SECONDS"))
+	if raw == "" {
+		return 30
+	}
+	seconds, err := strconv.Atoi(raw)
+	if err != nil || seconds < 0 {
+		return 30
+	}
+	return seconds
 }
 
 func asMap(v any) map[string]any {
@@ -2951,6 +3780,107 @@ func runtimeID(rt system.ModelRuntimeSpec) string {
 		return "runtime"
 	}
 	return raw
+}
+
+func labelValue(value string) string {
+	out := make([]rune, 0, len(value))
+	lastDash := false
+	for _, ch := range value {
+		ok := (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '-' || ch == '_' || ch == '.' || ch == '*'
+		if ok {
+			out = append(out, ch)
+			lastDash = false
+			continue
+		}
+		if !lastDash {
+			out = append(out, '-')
+			lastDash = true
+		}
+	}
+	label := strings.Trim(string(out), "-.*")
+	if label == "" {
+		return "x"
+	}
+	if len(label) > 63 {
+		label = strings.Trim(label[:63], "-.*")
+	}
+	if label == "" {
+		return "x"
+	}
+	return label
+}
+
+func runtimeModel(rt system.ModelRuntimeSpec) string {
+	model := strings.TrimSpace(rt.RuntimeModel)
+	if model == "" {
+		model = strings.TrimSpace(rt.Model)
+	}
+	lower := strings.ToLower(model)
+	switch {
+	case strings.HasPrefix(lower, "gpt2_"):
+		return "gpt2"
+	case strings.HasPrefix(lower, "llama_"):
+		return "llama"
+	case strings.HasSuffix(lower, "_image"):
+		return strings.TrimSuffix(lower, "_image")
+	default:
+		return model
+	}
+}
+
+func runtimeImage(rt system.ModelRuntimeSpec) string {
+	if isLLMRuntime(rt) {
+		model := strings.ToLower(runtimeModel(rt))
+		if strings.Contains(model, "gpt2") {
+			return env("GPT2_MODEL_RUNTIME_IMAGE", env("LLM_GPT2_MODEL_RUNTIME_IMAGE", env("LLM_MODEL_RUNTIME_IMAGE", "localhost:10690/migrant-model-runtime:llm-transformers")))
+		}
+		if strings.Contains(model, "llama") {
+			return env("LLAMA_MODEL_RUNTIME_IMAGE", env("LLM_LLAMA_MODEL_RUNTIME_IMAGE", env("LLM_MODEL_RUNTIME_IMAGE", "localhost:10690/migrant-model-runtime:llm-transformers")))
+		}
+		return env("LLM_MODEL_RUNTIME_IMAGE", "localhost:10690/migrant-model-runtime:llm-transformers")
+	}
+	if isVisionRuntime(rt) {
+		return env("VISION_MODEL_RUNTIME_IMAGE", env("MODEL_RUNTIME_IMAGE", "localhost:10690/migrant-model-runtime:torchvision"))
+	}
+	return env("MODEL_RUNTIME_IMAGE", "localhost:10690/migrant-model-runtime:go")
+}
+
+func llmModelID(rt system.ModelRuntimeSpec) string {
+	model := strings.ToLower(runtimeModel(rt))
+	if strings.Contains(model, "gpt2") {
+		return env("GPT2_MODEL_ID", env("LLM_GPT2_MODEL_ID", ""))
+	}
+	if strings.Contains(model, "llama") {
+		return env("LLAMA_MODEL_ID", env("LLM_LLAMA_MODEL_ID", ""))
+	}
+	return env("LLM_MODEL_ID", "")
+}
+
+func runtimeMode(rt system.ModelRuntimeSpec) string {
+	if isLLMRuntime(rt) {
+		return env("LLM_RUNTIME_MODE", "transformers")
+	}
+	if isVisionRuntime(rt) {
+		return env("VISION_RUNTIME_MODE", "torchvision")
+	}
+	return env("MODEL_RUNTIME_MODE", "synthetic")
+}
+
+func isLLMRuntime(rt system.ModelRuntimeSpec) bool {
+	model := strings.ToLower(strings.TrimSpace(runtimeModel(rt)))
+	workload := strings.ToLower(strings.TrimSpace(rt.Model))
+	return strings.HasPrefix(model, "gpt") || strings.HasPrefix(workload, "gpt") ||
+		strings.Contains(model, "llama") || strings.Contains(workload, "llama")
+}
+
+func isVisionRuntime(rt system.ModelRuntimeSpec) bool {
+	model := strings.ToLower(strings.TrimSpace(runtimeModel(rt)))
+	workload := strings.ToLower(strings.TrimSpace(rt.Model))
+	switch model {
+	case "resnet50", "resnet101", "vgg16", "vit_base", "vit_b_16", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny":
+		return true
+	}
+	return strings.HasSuffix(workload, "_image")
 }
 
 func runtimeDeploymentName(rt system.ModelRuntimeSpec) string {

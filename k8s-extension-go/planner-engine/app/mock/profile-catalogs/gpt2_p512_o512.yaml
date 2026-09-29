@@ -1,8 +1,7 @@
 metadata:
-  source: profile/newest_v3 (two-process runtime, C6 enabled on both hosts, vision
-    with two requests in flight; per-GPU median wall-clock completion rate, min over
+  source: profile/newest (worker-thread runtime; per-GPU median latency, min over
     3 GPUs)
-  generatedBy: profile/newest_v3/build_catalog_newest_v3.py
+  generatedBy: profile/newest/build_catalog_newest.py
   workload: gpt2_p512_o512
   modelMatch: gpt2
   runtimeModel: gpt2
@@ -26,7 +25,7 @@ options:
   family: llm
   batch: 1
   profile: 1g
-  mu: 0.175
+  mu: 0.176
   fit: true
   fitMem: true
   sourceCsv: gpt2m_streaming_bench.csv
@@ -34,7 +33,7 @@ options:
   ttftMsP95: 40.392414
   tpotMs: 11.63163
   tpotMsP95: 11.63163
-  serviceTimeMs: 5714.285714
+  serviceTimeMs: 5681.818182
   timeMsP95: 5995.787109
   peakMemMb: 910.56543
   fitSlo: true
@@ -44,7 +43,7 @@ options:
   family: llm
   batch: 1
   profile: 2g
-  mu: 0.184
+  mu: 0.183
   fit: true
   fitMem: true
   sourceCsv: gpt2m_streaming_bench.csv
@@ -52,7 +51,7 @@ options:
   ttftMsP95: 32.703297
   tpotMs: 11.352475
   tpotMsP95: 11.352475
-  serviceTimeMs: 5434.782609
+  serviceTimeMs: 5464.480874
   timeMsP95: 5833.003418
   peakMemMb: 910.56543
   fitSlo: true
@@ -62,7 +61,7 @@ options:
   family: llm
   batch: 1
   profile: 3g
-  mu: 0.181
+  mu: 0.183
   fit: true
   fitMem: true
   sourceCsv: gpt2m_streaming_bench.csv
@@ -70,7 +69,7 @@ options:
   ttftMsP95: 25.680193
   tpotMs: 10.708294
   tpotMsP95: 10.708294
-  serviceTimeMs: 5524.861878
+  serviceTimeMs: 5464.480874
   timeMsP95: 5508.32666
   peakMemMb: 910.56543
   fitSlo: true

@@ -1,8 +1,7 @@
 metadata:
-  source: profile/newest_v3 (two-process runtime, C6 enabled on both hosts, vision
-    with two requests in flight; per-GPU median wall-clock completion rate, min over
+  source: profile/newest (worker-thread runtime; per-GPU median latency, min over
     3 GPUs)
-  generatedBy: profile/newest_v3/build_catalog_newest_v3.py
+  generatedBy: profile/newest/build_catalog_newest.py
   workload: vit_base_image
   modelMatch: vit_base
   runtimeModel: vit_base
@@ -24,7 +23,7 @@ options:
   family: cv
   batch: 1
   profile: 1g
-  mu: 50.028
+  mu: 50.414
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -32,7 +31,7 @@ options:
   latencyMsP95: 20.514879
   e2eMs: 20.514879
   e2eMsP95: 20.514879
-  serviceTimeMs: 19.988806
+  serviceTimeMs: 19.83576
   timeMsP95: 20.514879
   peakMemMb: 0.0
   fitSlo: true
@@ -42,7 +41,7 @@ options:
   family: cv
   batch: 4
   profile: 1g
-  mu: 55.864
+  mu: 55.979
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -50,7 +49,7 @@ options:
   latencyMsP95: 71.9832
   e2eMs: 71.9832
   e2eMsP95: 71.9832
-  serviceTimeMs: 71.602463
+  serviceTimeMs: 71.455367
   timeMsP95: 71.9832
   peakMemMb: 0.0
   fitSlo: true
@@ -60,7 +59,7 @@ options:
   family: cv
   batch: 16
   profile: 1g
-  mu: 63.074
+  mu: 63.099
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -68,7 +67,7 @@ options:
   latencyMsP95: 254.01091
   e2eMs: 254.01091
   e2eMsP95: 254.01091
-  serviceTimeMs: 253.670292
+  serviceTimeMs: 253.569787
   timeMsP95: 254.01091
   peakMemMb: 0.0
   fitSlo: true
@@ -78,7 +77,7 @@ options:
   family: cv
   batch: 32
   profile: 1g
-  mu: 63.994
+  mu: 63.980595
   fit: false
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -86,7 +85,7 @@ options:
   latencyMsP95: 500.300201
   e2eMs: 500.300201
   e2eMsP95: 500.300201
-  serviceTimeMs: 500.046879
+  serviceTimeMs: 500.151649
   timeMsP95: 500.300201
   peakMemMb: 0.0
   fitSlo: false
@@ -96,7 +95,7 @@ options:
   family: cv
   batch: 64
   profile: 1g
-  mu: 65.144
+  mu: 65.165233
   fit: false
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -104,7 +103,7 @@ options:
   latencyMsP95: 982.230896
   e2eMs: 982.230896
   e2eMsP95: 982.230896
-  serviceTimeMs: 982.438905
+  serviceTimeMs: 982.118789
   timeMsP95: 982.230896
   peakMemMb: 0.0
   fitSlo: false
@@ -114,7 +113,7 @@ options:
   family: cv
   batch: 1
   profile: 2g
-  mu: 91.253
+  mu: 92.724
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -122,7 +121,7 @@ options:
   latencyMsP95: 11.33872
   e2eMs: 11.33872
   e2eMsP95: 11.33872
-  serviceTimeMs: 10.958544
+  serviceTimeMs: 10.784694
   timeMsP95: 11.33872
   peakMemMb: 0.0
   fitSlo: true
@@ -132,7 +131,7 @@ options:
   family: cv
   batch: 4
   profile: 2g
-  mu: 107.843
+  mu: 108.223
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -140,7 +139,7 @@ options:
   latencyMsP95: 37.3456
   e2eMs: 37.3456
   e2eMsP95: 37.3456
-  serviceTimeMs: 37.090956
+  serviceTimeMs: 36.96072
   timeMsP95: 37.3456
   peakMemMb: 0.0
   fitSlo: true
@@ -150,7 +149,7 @@ options:
   family: cv
   batch: 16
   profile: 2g
-  mu: 121.012
+  mu: 121.054
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -158,7 +157,7 @@ options:
   latencyMsP95: 132.0672
   e2eMs: 132.0672
   e2eMsP95: 132.0672
-  serviceTimeMs: 132.218292
+  serviceTimeMs: 132.172419
   timeMsP95: 132.0672
   peakMemMb: 0.0
   fitSlo: true
@@ -168,7 +167,7 @@ options:
   family: cv
   batch: 32
   profile: 2g
-  mu: 126.023
+  mu: 126.19
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -176,7 +175,7 @@ options:
   latencyMsP95: 253.448059
   e2eMs: 253.448059
   e2eMsP95: 253.448059
-  serviceTimeMs: 253.921903
+  serviceTimeMs: 253.585863
   timeMsP95: 253.448059
   peakMemMb: 0.0
   fitSlo: true
@@ -186,7 +185,7 @@ options:
   family: cv
   batch: 64
   profile: 2g
-  mu: 127.991
+  mu: 128.528005
   fit: false
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -194,7 +193,7 @@ options:
   latencyMsP95: 498.156189
   e2eMs: 498.156189
   e2eMsP95: 498.156189
-  serviceTimeMs: 500.035159
+  serviceTimeMs: 497.945953
   timeMsP95: 498.156189
   peakMemMb: 0.0
   fitSlo: false
@@ -204,7 +203,7 @@ options:
   family: cv
   batch: 1
   profile: 3g
-  mu: 128.936
+  mu: 131.835
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -212,7 +211,7 @@ options:
   latencyMsP95: 8.146176
   e2eMs: 8.146176
   e2eMsP95: 8.146176
-  serviceTimeMs: 7.755786
+  serviceTimeMs: 7.585239
   timeMsP95: 8.146176
   peakMemMb: 0.0
   fitSlo: true
@@ -222,7 +221,7 @@ options:
   family: cv
   batch: 4
   profile: 3g
-  mu: 156.0
+  mu: 156.978
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -230,7 +229,7 @@ options:
   latencyMsP95: 26.074848
   e2eMs: 26.074848
   e2eMsP95: 26.074848
-  serviceTimeMs: 25.641026
+  serviceTimeMs: 25.481278
   timeMsP95: 26.074848
   peakMemMb: 0.0
   fitSlo: true
@@ -240,7 +239,7 @@ options:
   family: cv
   batch: 16
   profile: 3g
-  mu: 184.64
+  mu: 185.376
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -248,7 +247,7 @@ options:
   latencyMsP95: 86.781151
   e2eMs: 86.781151
   e2eMsP95: 86.781151
-  serviceTimeMs: 86.655113
+  serviceTimeMs: 86.311065
   timeMsP95: 86.781151
   peakMemMb: 0.0
   fitSlo: true
@@ -258,7 +257,7 @@ options:
   family: cv
   batch: 32
   profile: 3g
-  mu: 189.329
+  mu: 190.351
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -266,7 +265,7 @@ options:
   latencyMsP95: 168.517761
   e2eMs: 168.517761
   e2eMsP95: 168.517761
-  serviceTimeMs: 169.017953
+  serviceTimeMs: 168.110491
   timeMsP95: 168.517761
   peakMemMb: 0.0
   fitSlo: true
@@ -276,7 +275,7 @@ options:
   family: cv
   batch: 64
   profile: 3g
-  mu: 193.63
+  mu: 194.388755
   fit: false
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -284,7 +283,7 @@ options:
   latencyMsP95: 329.273407
   e2eMs: 329.273407
   e2eMsP95: 329.273407
-  serviceTimeMs: 330.527294
+  serviceTimeMs: 329.237151
   timeMsP95: 329.273407
   peakMemMb: 0.0
   fitSlo: false
@@ -294,7 +293,7 @@ options:
   family: cv
   batch: 1
   profile: 4g
-  mu: 156.438
+  mu: 160.692
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -302,7 +301,7 @@ options:
   latencyMsP95: 6.719264
   e2eMs: 6.719264
   e2eMsP95: 6.719264
-  serviceTimeMs: 6.392309
+  serviceTimeMs: 6.223085
   timeMsP95: 6.719264
   peakMemMb: 0.0
   fitSlo: true
@@ -312,7 +311,7 @@ options:
   family: cv
   batch: 4
   profile: 4g
-  mu: 205.299
+  mu: 209.877
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -320,7 +319,7 @@ options:
   latencyMsP95: 19.749887
   e2eMs: 19.749887
   e2eMsP95: 19.749887
-  serviceTimeMs: 19.483777
+  serviceTimeMs: 19.058782
   timeMsP95: 19.749887
   peakMemMb: 0.0
   fitSlo: true
@@ -330,7 +329,7 @@ options:
   family: cv
   batch: 16
   profile: 4g
-  mu: 237.747
+  mu: 241.022
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -338,7 +337,7 @@ options:
   latencyMsP95: 66.420258
   e2eMs: 66.420258
   e2eMsP95: 66.420258
-  serviceTimeMs: 67.298431
+  serviceTimeMs: 66.383982
   timeMsP95: 66.420258
   peakMemMb: 0.0
   fitSlo: true
@@ -348,7 +347,7 @@ options:
   family: cv
   batch: 32
   profile: 4g
-  mu: 242.342
+  mu: 246.617
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -356,7 +355,7 @@ options:
   latencyMsP95: 128.576157
   e2eMs: 128.576157
   e2eMsP95: 128.576157
-  serviceTimeMs: 132.044796
+  serviceTimeMs: 129.755856
   timeMsP95: 128.576157
   peakMemMb: 0.0
   fitSlo: true
@@ -366,7 +365,7 @@ options:
   family: cv
   batch: 64
   profile: 4g
-  mu: 248.131
+  mu: 251.802
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -374,7 +373,7 @@ options:
   latencyMsP95: 253.5177
   e2eMs: 253.5177
   e2eMsP95: 253.5177
-  serviceTimeMs: 257.928272
+  serviceTimeMs: 254.167957
   timeMsP95: 253.5177
   peakMemMb: 0.0
   fitSlo: true
@@ -384,7 +383,7 @@ options:
   family: cv
   batch: 1
   profile: 7g
-  mu: 198.259
+  mu: 206.924
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -392,7 +391,7 @@ options:
   latencyMsP95: 5.481376
   e2eMs: 5.481376
   e2eMsP95: 5.481376
-  serviceTimeMs: 5.043907
+  serviceTimeMs: 4.832692
   timeMsP95: 5.481376
   peakMemMb: 0.0
   fitSlo: true
@@ -402,7 +401,7 @@ options:
   family: cv
   batch: 4
   profile: 7g
-  mu: 294.903
+  mu: 319.823
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -410,7 +409,7 @@ options:
   latencyMsP95: 13.104512
   e2eMs: 13.104512
   e2eMsP95: 13.104512
-  serviceTimeMs: 13.563782
+  serviceTimeMs: 12.506918
   timeMsP95: 13.104512
   peakMemMb: 0.0
   fitSlo: true
@@ -420,7 +419,7 @@ options:
   family: cv
   batch: 16
   profile: 7g
-  mu: 346.677
+  mu: 357.494
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -428,7 +427,7 @@ options:
   latencyMsP95: 44.36224
   e2eMs: 44.36224
   e2eMsP95: 44.36224
-  serviceTimeMs: 46.15247
+  serviceTimeMs: 44.755996
   timeMsP95: 44.36224
   peakMemMb: 0.0
   fitSlo: true
@@ -438,7 +437,7 @@ options:
   family: cv
   batch: 32
   profile: 7g
-  mu: 366.48
+  mu: 373.578
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -446,7 +445,7 @@ options:
   latencyMsP95: 83.851997
   e2eMs: 83.851997
   e2eMsP95: 83.851997
-  serviceTimeMs: 87.31718
+  serviceTimeMs: 85.658149
   timeMsP95: 83.851997
   peakMemMb: 0.0
   fitSlo: true
@@ -456,7 +455,7 @@ options:
   family: cv
   batch: 64
   profile: 7g
-  mu: 384.035
+  mu: 388.039
   fit: true
   fitMem: true
   sourceCsv: vit_base_bench.csv
@@ -464,7 +463,7 @@ options:
   latencyMsP95: 159.560608
   e2eMs: 159.560608
   e2eMsP95: 159.560608
-  serviceTimeMs: 166.651477
+  serviceTimeMs: 164.931875
   timeMsP95: 159.560608
   peakMemMb: 0.0
   fitSlo: true

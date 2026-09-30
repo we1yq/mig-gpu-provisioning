@@ -553,3 +553,64 @@ func TestMissingIDs(t *testing.T) {
 		t.Fatalf("missingIDs = %v", got)
 	}
 }
+
+func TestRuntimeContainerPredates(t *testing.T) {
+	pod := func(started string, restarts any) map[string]any {
+		return map[string]any{"status": map[string]any{"containerStatuses": []any{
+			map[string]any{"name": "runtime", "restartCount": restarts, "state": map[string]any{"running": map[string]any{"startedAt": started}}},
+		}}}
+	}
+	action := time.Unix(100, 0).UTC()
+	beforeGrace := time.Unix(9, 0).UTC().Format(time.RFC3339)
+	withinGrace := time.Unix(98, 0).UTC().Format(time.RFC3339)
+	if !runtimeContainerPredates(pod(beforeGrace, 0), action) {
+		t.Fatal("a container started 91 s before the action predates it")
+	}
+	if runtimeContainerPredates(pod(withinGrace, 0), action) {
+		t.Fatal("a container started within the grace must get the full CUDA check")
+	}
+	if runtimeContainerPredates(pod(beforeGrace, 1), action) {
+		t.Fatal("a restarted container must get the full CUDA check")
+	}
+	if runtimeContainerPredates(pod("", 0), action) || runtimeContainerPredates(pod(beforeGrace, 0), time.Time{}) {
+		t.Fatal("unknown start or action time must get the full CUDA check")
+	}
+}
+
+func TestTemporaryCapacityRuntimeResolvesFromExecutionRuntimes(t *testing.T) {
+	target := map[string]any{"model": "vgg16_image", "gpu": "ampere-gpu0", "slotResource": "or-sim.io/ampere-gpu0-s4-6-2g", "profile": "2g", "hostPort": 10685, "batchSize": 16}
+	temp := map[string]any{"model": "resnet50_image", "gpu": "rtx1-worker-gpu0", "slotResource": "or-sim.io/rtx1-worker-gpu0-s0-2-2g", "profile": "2g", "hostPort": 10681, "batchSize": 1}
+	spec := map[string]any{"summary": map[string]any{
+		"desiredRuntimes":   []any{target},
+		"executionRuntimes": []any{target, temp},
+	}}
+	action := map[string]any{"type": "place_instance", "workload": "resnet50_image", "physical_gpu_id": "rtx1-worker-gpu0", "slot": []any{0, 2, "2g"}}
+	if _, err := targetRuntimeForAction(action, parseRuntimes(spec)); err == nil {
+		t.Fatalf("temporary runtime should not be part of the target runtimes")
+	}
+	runtimes := parseExecutionRuntimes(spec)
+	if len(runtimes) != 2 {
+		t.Fatalf("expected target and temporary runtime once each, got %d", len(runtimes))
+	}
+	rt, err := targetRuntimeForAction(action, runtimes)
+	if err != nil {
+		t.Fatalf("temporary runtime not resolved: %v", err)
+	}
+	if rt.HostPort != 10681 || rt.GPU != "rtx1-worker-gpu0" {
+		t.Fatalf("unexpected runtime %+v", rt)
+	}
+}
+
+func TestTargetPhysicalIDsLeaveOutBorrowedGPUs(t *testing.T) {
+	targetState := map[string]any{
+		"gpus":     []any{map[string]any{"gpuId": 1, "instances": []any{}}},
+		"metadata": map[string]any{"physical_id_map": map[string]any{"1": "ampere-gpu1", "1001": "rtx1-worker-gpu0"}},
+	}
+	got := targetPhysicalIDs(targetState)
+	if !got["ampere-gpu1"] || got["rtx1-worker-gpu0"] || len(got) != 1 {
+		t.Fatalf("expected only the target GPU, got %v", got)
+	}
+	if targetPhysicalIDs(map[string]any{}) != nil {
+		t.Fatalf("no target GPUs should not filter")
+	}
+}

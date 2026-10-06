@@ -1,4 +1,4 @@
-# SliceWise public artifact
+# MIG GPU Provisioning Artifact
 
 This repository contains the release-ready implementation and the final data
 needed to inspect and reproduce the SliceWise results. It is a clean export of

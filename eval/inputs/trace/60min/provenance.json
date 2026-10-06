@@ -1,0 +1,95 @@
+{
+  "aggregation": "per-workload maximum of scaled one-minute request rates within each window",
+  "base_bin_seconds": 60,
+  "burstgpt": {
+    "classes": [
+      "p<=256,o<=128,total<=384",
+      "else p<=1024,o<=512,total<=1536",
+      "else p<=2048,o<=256",
+      "else"
+    ],
+    "day": 30,
+    "download": "https://github.com/HPMLL/BurstGPT/releases/download/v2.0/BurstGPT_without_fails_1.csv",
+    "file": "external:BurstGPT_without_fails_1.csv",
+    "mapping": [
+      "gpt2_p64_o64",
+      "gpt2_p512_o512",
+      "llama_p1024_o128",
+      "llama_p2048_o64"
+    ],
+    "note": "Length classes proxy fixed serving cases; original models/token lengths are not replayed.",
+    "selection": "chronological middle observed day, excluding first and last boundary days",
+    "sha256": "a4d068a7113ec0290e74063a1b3447dc6001a30e4298eb313581b71006dda1f4"
+  },
+  "demand_sha256": "2e5df9118f6742dd3b9628e4b8c7fd0d89b714e1c791d2bed595116f4b91cd09",
+  "epoch_seconds": 3600,
+  "huawei": {
+    "csv_parts": 200,
+    "day": 30,
+    "download": "https://drive.google.com/file/d/102AFIHkEQHuvG8-hZeWHVFqXeeI-a8xS/view",
+    "excluded_missing_frontend_timestamp": 5180,
+    "file": "external:huawei_region5_requests.zip",
+    "function_key": "funcName/userID/poolName",
+    "mapping": {
+      "resnet50_image": "296/224/pool22-300-128",
+      "vgg16_image": "415/224/pool22-300-128",
+      "vit_base_image": "83/346/pool23-400-256"
+    },
+    "region": 5,
+    "rows": 3443079,
+    "selection": "Keep original ResNet50/VGG16 top-count mapping; replace ViT by seeded random eligible function.",
+    "sha256": "5825f74443cf6e4f5df264f8c94d439fc9eae576399f9786a50ca4cb3316e60d",
+    "source": "https://github.com/sir-lab/data-release"
+  },
+  "known_window_peaks": true,
+  "mean_demand": {
+    "gpt2_p512_o512": 0.5,
+    "gpt2_p64_o64": 0.5,
+    "llama_p1024_o128": 0.5,
+    "llama_p2048_o64": 0.5,
+    "resnet50_image": 220.0,
+    "vgg16_image": 220.0,
+    "vit_base_image": 220.0
+  },
+  "minute_counts_sha256": "57be3072eea6a6ac59ed31c99a06bbbb12820eb814011e2ae4be39bceecf93b3",
+  "minute_scaled_rates_sha256": "71bd59c879a111d93b9d38b0f092e447cb36311320edaf42c7479636e52d564e",
+  "reference": "rounded group means of maximum SLO-qualified throughput at each workload's smallest feasible profile",
+  "rounds": 24,
+  "scale_factors": {
+    "gpt2_p512_o512": 25.592417061611375,
+    "gpt2_p64_o64": 69.6774193548387,
+    "llama_p1024_o128": 179.253112033195,
+    "llama_p2048_o64": 53.865336658354124,
+    "resnet50_image": 6.731509861938176,
+    "vgg16_image": 107.66355140186914,
+    "vit_base_image": 7356.037151702786
+  },
+  "scaling": "fixed factor per workload; vision means 220 req/s, language means 0.5 req/s",
+  "time_alignment": "relative-day offsets; not co-observed wall-clock traffic",
+  "type": "cross-dataset trace-derived offline window-peak experiment",
+  "vit_replacement": {
+    "candidate_count": 7,
+    "candidate_order": "lexicographic function key",
+    "cv_ddof": 0,
+    "cv_max": 1,
+    "cv_threshold": 0.1,
+    "max_peak_mean": 3,
+    "min_active_fraction": 0.9,
+    "new_function": "83/346/pool23-400-256",
+    "note": "Only ViT randomly sampled; do not describe all three mappings as random.",
+    "numpy_version": "2.4.4",
+    "old_function": "411/301/pool22-300-128",
+    "rng": "numpy.default_rng/PCG64",
+    "seed": 71,
+    "selected_stats": {
+      "active_fraction": 1.0,
+      "cv": 0.36667379730302124,
+      "eligible": true,
+      "peak_mean": 2.7120743034055725,
+      "requests": 2584.0,
+      "selected": true,
+      "zero_bins": 0
+    }
+  },
+  "zero_policy": "retain zeros; no floor, jitter or clipping"
+}

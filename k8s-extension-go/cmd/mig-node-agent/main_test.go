@@ -71,7 +71,7 @@ func TestValidateSlotPatchRejectsCreateOverPreserve(t *testing.T) {
 }
 
 func TestStaleOrSimResourceKeys(t *testing.T) {
-	now := time.Date(2026, 9, 28, 12, 0, 0, 0, time.UTC)
+	now := time.Unix(1_000_000, 0).UTC()
 	capacity := map[string]any{
 		"or-sim.io/mig-live":          "1",
 		"or-sim.io/mig-old":           "0",

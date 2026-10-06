@@ -1,4 +1,22 @@
 .DS_Store
 __pycache__/
 *.py[cod]
-eval/3gpu_test/results/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.matplotlib-cache/
+
+# Generated evaluation scratch output
+eval/results/
+
+# Local experiment output
+k8s-extension-go/experiments/three-gpu-live/cluster_results/
+k8s-extension-go/reports/
+profile/**/logs/
+
+# Local secrets and configuration
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*

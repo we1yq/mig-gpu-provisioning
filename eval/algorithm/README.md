@@ -19,8 +19,3 @@ depending on the older `4.2`, `4.3`, and `4.4` experiment folders.
   - `parvagpu.py`: ParvaGPU-MIG Python port used by our experiments.
   - `common.py`: shared allocation data structures and MIG configuration
     enumeration utilities.
-
-## Notes
-
-Use the post-cleanup code here for new evaluation work. Vendored upstream
-source trees are intentionally excluded from the public artifact.

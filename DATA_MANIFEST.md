@@ -1,7 +1,7 @@
-# Public data manifest
+# Experiment Data Manifest
 
-This export keeps final inputs and primary measurements while excluding data
-created only during development or as an intermediate processing step.
+This repository contains the final inputs and primary measurements used by the
+released experiments.
 
 ## Included
 
@@ -26,19 +26,3 @@ created only during development or as an intermediate processing step.
 - `eval/inputs/scalability/`: the final input and source allocation for every
   D1, D2, and D3 scalability case.
 - `eval/inputs/SHA256SUMS`: checksums for every released experiment input.
-
-## Excluded
-
-- `profile/newest`, `profile/newest_v2`, dated profiles, and legacy profiles.
-- Pre-v3 catalogs and exploratory catalog variants.
-- Full `cluster_results` directories, Kubernetes snapshots, request logs, and
-  generated reports.
-- Raw public trace archives and derived per-minute trace tables. Their source
-  URLs, hashes, selection rules, and scaling rules remain in the trace
-  provenance files.
-- The figure-reproduction bundle and vendored upstream algorithm source trees.
-- Generated result figures and derived experiment audit tables.
-- Python bytecode, caches, ZIP archives, backups, paper drafts, detailed
-  experiment notes, and office documents.
-
-The development repository remains the archival source for all excluded data.

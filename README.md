@@ -1,8 +1,7 @@
 # MIG GPU Provisioning Artifact
 
-This repository contains the release-ready implementation and the final data
-needed to inspect and reproduce the SliceWise results. It is a clean export of
-the development repository and starts with no private development history.
+This repository contains the release-ready implementation and final data
+needed to inspect and reproduce the SliceWise results.
 
 ## Repository layout
 
@@ -12,15 +11,9 @@ the development repository and starts with no private development history.
 - `profile/newest_v3/`: the final three-GPU profile used by the released
   catalogs. It contains the raw samples, deployment descriptions, runtimes,
   catalog report, and catalog-generation scripts.
-- `eval/algorithm/`: SliceWise and baseline evaluation implementations, without
-  vendored upstream source trees.
+- `eval/algorithm/`: SliceWise and baseline evaluation implementations.
 - `eval/inputs/`: compact inputs from the final `newest_v3` paper rerun,
   including the 30/60-minute traces, controlled cases, and scalability cases.
-
-The export intentionally omits historical profiles, intermediate catalogs,
-cluster snapshots, request-level cluster logs, intermediate figure data,
-caches, backups, paper drafts, and local documents. See `DATA_MANIFEST.md` for
-the exact selection policy.
 
 ## Go implementation
 

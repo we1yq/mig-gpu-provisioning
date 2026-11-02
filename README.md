@@ -47,3 +47,21 @@ compact CSV catalog used by the live experiment.
 No license has been selected for this release yet. Add a `LICENSE` file before
 announcing the repository if you want others to copy, modify, or redistribute
 the code.
+
+## GPU reconfiguration visibility: migctl
+
+Read exported CRDs without connecting to a cluster:
+
+```bash
+tools/migctl/migctl --file tools/migctl/examples/demo.json status
+tools/migctl/migctl --file tools/migctl/examples/demo.json history
+tools/migctl/migctl --file tools/migctl/examples/demo.json explain demo-plan-12
+```
+
+This personal concept feature includes a [one-page PRD](docs/migctl/PRD.md),
+[5-minute guide](docs/migctl/quickstart.md), and [CRD field mapping](docs/migctl/field-mapping.md).
+The sample is synthetic. Missing evidence stays unknown; target GPU reduction
+is not a measured resource or cost saving. Python 3.9+ is required; JSON uses
+only the standard library, while YAML optionally requires PyYAML.
+
+Run CLI tests with `python3 -m unittest discover -s tools/migctl/tests -v`.

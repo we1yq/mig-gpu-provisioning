@@ -1,0 +1,107 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "mig.or-sim.io/v1alpha1",
+      "kind": "PhysicalGpuRegistry",
+      "metadata": {
+        "name": "demo-registry"
+      },
+      "status": {
+        "currentAllocation": {
+          "gpus": {
+            "gpu-0": {
+              "node": "demo-node",
+              "state": "allocated",
+              "migDevices": [
+                {
+                  "profile": "4g"
+                },
+                {
+                  "profile": "2g"
+                },
+                {
+                  "profile": "1g"
+                }
+              ],
+              "runtimeBindings": [
+                {
+                  "model": "demo-model"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "mig.or-sim.io/v1alpha1",
+      "kind": "MigActionPlan",
+      "metadata": {
+        "name": "demo-plan-12",
+        "creationTimestamp": "2026-01-01T00:00:00Z"
+      },
+      "spec": {
+        "planningInput": {
+          "triggerReason": "demo demand decrease"
+        },
+        "summary": {
+          "sourceGpuCount": 3,
+          "targetGpuCount": 2
+        },
+        "targetAllocationPlan": {
+          "gpuLayouts": [
+            {
+              "node": "demo-node",
+              "gpu": "gpu-0",
+              "slots": [
+                {
+                  "profile": "4g"
+                },
+                {
+                  "profile": "2g"
+                },
+                {
+                  "profile": "1g"
+                }
+              ]
+            }
+          ]
+        },
+        "actionDag": {
+          "nodes": [
+            {
+              "id": "a1",
+              "type": "apply_layout"
+            },
+            {
+              "id": "a2",
+              "type": "return_gpu",
+              "dependsOn": [
+                "a1"
+              ]
+            }
+          ]
+        }
+      },
+      "status": {
+        "phase": "Executed",
+        "transitionExecution": {
+          "durationsSeconds": {
+            "total": 14.2
+          }
+        },
+        "actionStatuses": [
+          {
+            "id": "a1",
+            "status": "completed"
+          },
+          {
+            "id": "a2",
+            "status": "completed"
+          }
+        ]
+      }
+    }
+  ]
+}

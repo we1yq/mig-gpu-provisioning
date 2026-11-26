@@ -44,9 +44,7 @@ compact CSV catalog used by the live experiment.
 
 ## License
 
-No license has been selected for this release yet. Add a `LICENSE` file before
-announcing the repository if you want others to copy, modify, or redistribute
-the code.
+Licensed under the [Apache License, Version 2.0](LICENSE).
 
 ## GPU reconfiguration visibility: migctl
 

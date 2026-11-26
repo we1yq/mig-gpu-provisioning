@@ -14,6 +14,9 @@ needed to inspect and reproduce the SliceWise results.
 - `eval/algorithm/`: SliceWise and baseline evaluation implementations.
 - `eval/inputs/`: compact inputs from the final `newest_v3` paper rerun,
   including the 30/60-minute traces, controlled cases, and scalability cases.
+- `k8s-extension-go/experiments/kpi-2026/`: self-check scripts for the
+  year-2 performance indicators (KPI 3 concurrent training, KPI 9 placement
+  throughput).
 
 ## Go implementation
 

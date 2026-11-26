@@ -1,0 +1,1081 @@
+{
+ "gpt2-p64-o64-gpu-node-gpu0-s0-1-1g-runtime": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "labels": {
+    "app.kubernetes.io/name": "migrant-model-runtime",
+    "migrant.io/gpu": "gpu-node-gpu0",
+    "migrant.io/model": "gpt2_p64_o64",
+    "migrant.io/output-tokens": "0",
+    "migrant.io/profile": "1g",
+    "migrant.io/prompt-len": "0",
+    "migrant.io/request-class": "x",
+    "migrant.io/runtime-id": "gpt2-p64-o64-gpu-node-gpu0-s0-1-1g",
+    "migrant.io/runtime-model": "gpt2"
+   },
+   "name": "gpt2-p64-o64-gpu-node-gpu0-s0-1-1g-runtime",
+   "namespace": "or-sim-exp"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "migrant-model-runtime",
+     "migrant.io/model": "gpt2_p64_o64",
+     "migrant.io/output-tokens": "0",
+     "migrant.io/prompt-len": "0",
+     "migrant.io/request-class": "x",
+     "migrant.io/runtime-id": "gpt2-p64-o64-gpu-node-gpu0-s0-1-1g",
+     "migrant.io/runtime-model": "gpt2"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+      "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+      "migrant.io/capacity": "1.284",
+      "migrant.io/device-resource": "or-sim.io/mig-00000000-0000-0000-0000-000000000000",
+      "migrant.io/expected-mig-uuid": "MIG-00000000-0000-0000-0000-000000000000",
+      "migrant.io/long-term-identity": "logical-slot",
+      "migrant.io/route-weight": "1.284",
+      "migrant.io/slot-resource": "or-sim.io/gpu-node-gpu0-s0-1-1g"
+     },
+     "creationTimestamp": null,
+     "labels": {
+      "app.kubernetes.io/name": "migrant-model-runtime",
+      "migrant.io/gpu": "gpu-node-gpu0",
+      "migrant.io/model": "gpt2_p64_o64",
+      "migrant.io/output-tokens": "0",
+      "migrant.io/profile": "1g",
+      "migrant.io/prompt-len": "0",
+      "migrant.io/request-class": "x",
+      "migrant.io/runtime-id": "gpt2-p64-o64-gpu-node-gpu0-s0-1-1g",
+      "migrant.io/runtime-model": "gpt2"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--addr=:10681"
+       ],
+       "env": [
+        {
+         "name": "MODEL_NAME",
+         "value": "gpt2"
+        },
+        {
+         "name": "OR_SIM_WORKLOAD",
+         "value": "gpt2_p64_o64"
+        },
+        {
+         "name": "OR_SIM_REQUEST_CLASS"
+        },
+        {
+         "name": "PROMPT_LEN",
+         "value": "0"
+        },
+        {
+         "name": "OUTPUT_TOKENS",
+         "value": "0"
+        },
+        {
+         "name": "RUNTIME_MODE",
+         "value": "transformers"
+        },
+        {
+         "name": "TORCHVISION_WEIGHTS",
+         "value": "default"
+        },
+        {
+         "name": "TORCH_HOME",
+         "value": "/opt/torch-cache"
+        },
+        {
+         "name": "XDG_CACHE_HOME",
+         "value": "/opt/cache"
+        },
+        {
+         "name": "OR_SIM_RUNTIME_ID",
+         "value": "gpt2-p64-o64-gpu-node-gpu0-s0-1-1g"
+        },
+        {
+         "name": "BATCH_SIZE",
+         "value": "1"
+        },
+        {
+         "name": "OR_SIM_GPU",
+         "value": "gpu-node-gpu0"
+        },
+        {
+         "name": "OR_SIM_PROFILE",
+         "value": "1g"
+        },
+        {
+         "name": "OR_SIM_SLOT_RESOURCE",
+         "value": "or-sim.io/gpu-node-gpu0-s0-1-1g"
+        },
+        {
+         "name": "OR_SIM_DEVICE_RESOURCE",
+         "value": "or-sim.io/mig-00000000-0000-0000-0000-000000000000"
+        },
+        {
+         "name": "OR_SIM_EXPECTED_MIG_UUID",
+         "value": "MIG-00000000-0000-0000-0000-000000000000"
+        },
+        {
+         "name": "OR_SIM_CPU_SET",
+         "value": "2,58"
+        },
+        {
+         "name": "OR_SIM_FRONTEND_CPU_SET",
+         "value": "34,90,36,92"
+        },
+        {
+         "name": "MODEL_ID",
+         "value": "/opt/models/gpt2-medium"
+        },
+        {
+         "name": "HF_HOME",
+         "value": "/opt/hf-cache"
+        },
+        {
+         "name": "HUGGINGFACE_HUB_CACHE",
+         "value": "/opt/hf-cache/hub"
+        },
+        {
+         "name": "TRANSFORMERS_CACHE",
+         "value": "/opt/hf-cache/hub"
+        },
+        {
+         "name": "HF_TOKEN",
+         "valueFrom": {
+          "secretKeyRef": {
+           "key": "HF_TOKEN",
+           "name": "hf-token",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "image": "REGISTRY/migrant-model-runtime:gpt2-medium-fast3-20260930",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "runtime",
+       "ports": [
+        {
+         "containerPort": 10681,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 10681,
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 1,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000000": "1"
+        },
+        "requests": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000000": "1"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/opt/hf-cache",
+         "name": "hf-cache"
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "hostNetwork": true,
+     "initContainers": [
+      {
+       "command": [
+        "sh",
+        "-c",
+        "mkdir -p /cache/hub && chown -R 65532:65532 /cache"
+       ],
+       "image": "busybox:1.36",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "prepare-hf-cache",
+       "resources": {},
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/cache",
+         "name": "hf-cache"
+        }
+       ]
+      }
+     ],
+     "nodeSelector": {
+      "kubernetes.io/hostname": "gpu-node"
+     },
+     "restartPolicy": "Always",
+     "runtimeClassName": "nvidia",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 2,
+     "tolerations": [
+      {
+       "operator": "Exists"
+      }
+     ],
+     "volumes": [
+      {
+       "hostPath": {
+        "path": "/var/lib/or-sim/hf-cache",
+        "type": "DirectoryOrCreate"
+       },
+       "name": "hf-cache"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "llama-p1024-o128-gpu-node-gpu0-s4-7-3g-runtime": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "labels": {
+    "app.kubernetes.io/name": "migrant-model-runtime",
+    "migrant.io/gpu": "gpu-node-gpu0",
+    "migrant.io/model": "llama_p1024_o128",
+    "migrant.io/output-tokens": "0",
+    "migrant.io/profile": "3g",
+    "migrant.io/prompt-len": "0",
+    "migrant.io/request-class": "x",
+    "migrant.io/runtime-id": "llama-p1024-o128-gpu-node-gpu0-s4-7-3g",
+    "migrant.io/runtime-model": "llama"
+   },
+   "name": "llama-p1024-o128-gpu-node-gpu0-s4-7-3g-runtime",
+   "namespace": "or-sim-exp"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "migrant-model-runtime",
+     "migrant.io/model": "llama_p1024_o128",
+     "migrant.io/output-tokens": "0",
+     "migrant.io/prompt-len": "0",
+     "migrant.io/request-class": "x",
+     "migrant.io/runtime-id": "llama-p1024-o128-gpu-node-gpu0-s4-7-3g",
+     "migrant.io/runtime-model": "llama"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+      "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+      "migrant.io/capacity": "0.317",
+      "migrant.io/device-resource": "or-sim.io/mig-00000000-0000-0000-0000-000000000004",
+      "migrant.io/expected-mig-uuid": "MIG-00000000-0000-0000-0000-000000000004",
+      "migrant.io/long-term-identity": "logical-slot",
+      "migrant.io/route-weight": "0.317",
+      "migrant.io/slot-resource": "or-sim.io/gpu-node-gpu0-s4-8-3g"
+     },
+     "creationTimestamp": null,
+     "labels": {
+      "app.kubernetes.io/name": "migrant-model-runtime",
+      "migrant.io/gpu": "gpu-node-gpu0",
+      "migrant.io/model": "llama_p1024_o128",
+      "migrant.io/output-tokens": "0",
+      "migrant.io/profile": "3g",
+      "migrant.io/prompt-len": "0",
+      "migrant.io/request-class": "x",
+      "migrant.io/runtime-id": "llama-p1024-o128-gpu-node-gpu0-s4-7-3g",
+      "migrant.io/runtime-model": "llama"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--addr=:10686"
+       ],
+       "env": [
+        {
+         "name": "MODEL_NAME",
+         "value": "llama"
+        },
+        {
+         "name": "OR_SIM_WORKLOAD",
+         "value": "llama_p1024_o128"
+        },
+        {
+         "name": "OR_SIM_REQUEST_CLASS"
+        },
+        {
+         "name": "PROMPT_LEN",
+         "value": "0"
+        },
+        {
+         "name": "OUTPUT_TOKENS",
+         "value": "0"
+        },
+        {
+         "name": "RUNTIME_MODE",
+         "value": "transformers"
+        },
+        {
+         "name": "TORCHVISION_WEIGHTS",
+         "value": "default"
+        },
+        {
+         "name": "TORCH_HOME",
+         "value": "/opt/torch-cache"
+        },
+        {
+         "name": "XDG_CACHE_HOME",
+         "value": "/opt/cache"
+        },
+        {
+         "name": "OR_SIM_RUNTIME_ID",
+         "value": "llama-p1024-o128-gpu-node-gpu0-s4-7-3g"
+        },
+        {
+         "name": "BATCH_SIZE",
+         "value": "1"
+        },
+        {
+         "name": "OR_SIM_GPU",
+         "value": "gpu-node-gpu0"
+        },
+        {
+         "name": "OR_SIM_PROFILE",
+         "value": "3g"
+        },
+        {
+         "name": "OR_SIM_SLOT_RESOURCE",
+         "value": "or-sim.io/gpu-node-gpu0-s4-8-3g"
+        },
+        {
+         "name": "OR_SIM_DEVICE_RESOURCE",
+         "value": "or-sim.io/mig-00000000-0000-0000-0000-000000000004"
+        },
+        {
+         "name": "OR_SIM_EXPECTED_MIG_UUID",
+         "value": "MIG-00000000-0000-0000-0000-000000000004"
+        },
+        {
+         "name": "OR_SIM_CPU_SET",
+         "value": "10,66"
+        },
+        {
+         "name": "OR_SIM_FRONTEND_CPU_SET",
+         "value": "34,90,36,92"
+        },
+        {
+         "name": "MODEL_ID",
+         "value": "/opt/models/llama32-3b"
+        },
+        {
+         "name": "HF_HOME",
+         "value": "/opt/hf-cache"
+        },
+        {
+         "name": "HUGGINGFACE_HUB_CACHE",
+         "value": "/opt/hf-cache/hub"
+        },
+        {
+         "name": "TRANSFORMERS_CACHE",
+         "value": "/opt/hf-cache/hub"
+        },
+        {
+         "name": "HF_TOKEN",
+         "valueFrom": {
+          "secretKeyRef": {
+           "key": "HF_TOKEN",
+           "name": "hf-token",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "image": "REGISTRY/migrant-model-runtime:llama32-3b-fast3-20260930",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "runtime",
+       "ports": [
+        {
+         "containerPort": 10686,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 10686,
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 1,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000004": "1"
+        },
+        "requests": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000004": "1"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/opt/hf-cache",
+         "name": "hf-cache"
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "hostNetwork": true,
+     "initContainers": [
+      {
+       "command": [
+        "sh",
+        "-c",
+        "mkdir -p /cache/hub && chown -R 65532:65532 /cache"
+       ],
+       "image": "busybox:1.36",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "prepare-hf-cache",
+       "resources": {},
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/cache",
+         "name": "hf-cache"
+        }
+       ]
+      }
+     ],
+     "nodeSelector": {
+      "kubernetes.io/hostname": "gpu-node"
+     },
+     "restartPolicy": "Always",
+     "runtimeClassName": "nvidia",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 2,
+     "tolerations": [
+      {
+       "operator": "Exists"
+      }
+     ],
+     "volumes": [
+      {
+       "hostPath": {
+        "path": "/var/lib/or-sim/hf-cache",
+        "type": "DirectoryOrCreate"
+       },
+       "name": "hf-cache"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "resnet50-image-gpu-node-gpu0-s1-2-1g-runtime": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "labels": {
+    "app.kubernetes.io/name": "migrant-model-runtime",
+    "migrant.io/gpu": "gpu-node-gpu0",
+    "migrant.io/model": "resnet50_image",
+    "migrant.io/output-tokens": "0",
+    "migrant.io/profile": "1g",
+    "migrant.io/prompt-len": "0",
+    "migrant.io/request-class": "x",
+    "migrant.io/runtime-id": "resnet50-image-gpu-node-gpu0-s1-2-1g",
+    "migrant.io/runtime-model": "resnet50"
+   },
+   "name": "resnet50-image-gpu-node-gpu0-s1-2-1g-runtime",
+   "namespace": "or-sim-exp"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "migrant-model-runtime",
+     "migrant.io/model": "resnet50_image",
+     "migrant.io/output-tokens": "0",
+     "migrant.io/prompt-len": "0",
+     "migrant.io/request-class": "x",
+     "migrant.io/runtime-id": "resnet50-image-gpu-node-gpu0-s1-2-1g",
+     "migrant.io/runtime-model": "resnet50"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+      "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+      "migrant.io/capacity": "171.169",
+      "migrant.io/device-resource": "or-sim.io/mig-00000000-0000-0000-0000-000000000002",
+      "migrant.io/expected-mig-uuid": "MIG-00000000-0000-0000-0000-000000000002",
+      "migrant.io/long-term-identity": "logical-slot",
+      "migrant.io/route-weight": "171.169",
+      "migrant.io/slot-resource": "or-sim.io/gpu-node-gpu0-s1-2-1g"
+     },
+     "creationTimestamp": null,
+     "labels": {
+      "app.kubernetes.io/name": "migrant-model-runtime",
+      "migrant.io/gpu": "gpu-node-gpu0",
+      "migrant.io/model": "resnet50_image",
+      "migrant.io/output-tokens": "0",
+      "migrant.io/profile": "1g",
+      "migrant.io/prompt-len": "0",
+      "migrant.io/request-class": "x",
+      "migrant.io/runtime-id": "resnet50-image-gpu-node-gpu0-s1-2-1g",
+      "migrant.io/runtime-model": "resnet50"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--addr=:10682"
+       ],
+       "env": [
+        {
+         "name": "MODEL_NAME",
+         "value": "resnet50"
+        },
+        {
+         "name": "OR_SIM_WORKLOAD",
+         "value": "resnet50_image"
+        },
+        {
+         "name": "OR_SIM_REQUEST_CLASS"
+        },
+        {
+         "name": "PROMPT_LEN",
+         "value": "0"
+        },
+        {
+         "name": "OUTPUT_TOKENS",
+         "value": "0"
+        },
+        {
+         "name": "RUNTIME_MODE",
+         "value": "torchvision"
+        },
+        {
+         "name": "TORCHVISION_WEIGHTS",
+         "value": "default"
+        },
+        {
+         "name": "TORCH_HOME",
+         "value": "/opt/torch-cache"
+        },
+        {
+         "name": "XDG_CACHE_HOME",
+         "value": "/opt/cache"
+        },
+        {
+         "name": "OR_SIM_RUNTIME_ID",
+         "value": "resnet50-image-gpu-node-gpu0-s1-2-1g"
+        },
+        {
+         "name": "BATCH_SIZE",
+         "value": "1"
+        },
+        {
+         "name": "OR_SIM_GPU",
+         "value": "gpu-node-gpu0"
+        },
+        {
+         "name": "OR_SIM_PROFILE",
+         "value": "1g"
+        },
+        {
+         "name": "OR_SIM_SLOT_RESOURCE",
+         "value": "or-sim.io/gpu-node-gpu0-s1-2-1g"
+        },
+        {
+         "name": "OR_SIM_DEVICE_RESOURCE",
+         "value": "or-sim.io/mig-00000000-0000-0000-0000-000000000002"
+        },
+        {
+         "name": "OR_SIM_EXPECTED_MIG_UUID",
+         "value": "MIG-00000000-0000-0000-0000-000000000002"
+        },
+        {
+         "name": "OR_SIM_CPU_SET",
+         "value": "4"
+        },
+        {
+         "name": "OR_SIM_FRONTEND_CPU_SET",
+         "value": "34,90,36,92"
+        }
+       ],
+       "image": "REGISTRY/migrant-model-runtime:torchvision-fast3-20260930",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "runtime",
+       "ports": [
+        {
+         "containerPort": 10682,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 10682,
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 1,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000002": "1"
+        },
+        "requests": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000002": "1"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "hostNetwork": true,
+     "nodeSelector": {
+      "kubernetes.io/hostname": "gpu-node"
+     },
+     "restartPolicy": "Always",
+     "runtimeClassName": "nvidia",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 2,
+     "tolerations": [
+      {
+       "operator": "Exists"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "vgg16-image-gpu-node-gpu0-s2-3-1g-runtime": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "labels": {
+    "app.kubernetes.io/name": "migrant-model-runtime",
+    "migrant.io/gpu": "gpu-node-gpu0",
+    "migrant.io/model": "vgg16_image",
+    "migrant.io/output-tokens": "0",
+    "migrant.io/profile": "1g",
+    "migrant.io/prompt-len": "0",
+    "migrant.io/request-class": "x",
+    "migrant.io/runtime-id": "vgg16-image-gpu-node-gpu0-s2-3-1g",
+    "migrant.io/runtime-model": "vgg16"
+   },
+   "name": "vgg16-image-gpu-node-gpu0-s2-3-1g-runtime",
+   "namespace": "or-sim-exp"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "migrant-model-runtime",
+     "migrant.io/model": "vgg16_image",
+     "migrant.io/output-tokens": "0",
+     "migrant.io/prompt-len": "0",
+     "migrant.io/request-class": "x",
+     "migrant.io/runtime-id": "vgg16-image-gpu-node-gpu0-s2-3-1g",
+     "migrant.io/runtime-model": "vgg16"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+      "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+      "migrant.io/capacity": "108.01",
+      "migrant.io/device-resource": "or-sim.io/mig-00000000-0000-0000-0000-000000000001",
+      "migrant.io/expected-mig-uuid": "MIG-00000000-0000-0000-0000-000000000001",
+      "migrant.io/long-term-identity": "logical-slot",
+      "migrant.io/route-weight": "108.01",
+      "migrant.io/slot-resource": "or-sim.io/gpu-node-gpu0-s2-3-1g"
+     },
+     "creationTimestamp": null,
+     "labels": {
+      "app.kubernetes.io/name": "migrant-model-runtime",
+      "migrant.io/gpu": "gpu-node-gpu0",
+      "migrant.io/model": "vgg16_image",
+      "migrant.io/output-tokens": "0",
+      "migrant.io/profile": "1g",
+      "migrant.io/prompt-len": "0",
+      "migrant.io/request-class": "x",
+      "migrant.io/runtime-id": "vgg16-image-gpu-node-gpu0-s2-3-1g",
+      "migrant.io/runtime-model": "vgg16"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--addr=:10683"
+       ],
+       "env": [
+        {
+         "name": "MODEL_NAME",
+         "value": "vgg16"
+        },
+        {
+         "name": "OR_SIM_WORKLOAD",
+         "value": "vgg16_image"
+        },
+        {
+         "name": "OR_SIM_REQUEST_CLASS"
+        },
+        {
+         "name": "PROMPT_LEN",
+         "value": "0"
+        },
+        {
+         "name": "OUTPUT_TOKENS",
+         "value": "0"
+        },
+        {
+         "name": "RUNTIME_MODE",
+         "value": "torchvision"
+        },
+        {
+         "name": "TORCHVISION_WEIGHTS",
+         "value": "default"
+        },
+        {
+         "name": "TORCH_HOME",
+         "value": "/opt/torch-cache"
+        },
+        {
+         "name": "XDG_CACHE_HOME",
+         "value": "/opt/cache"
+        },
+        {
+         "name": "OR_SIM_RUNTIME_ID",
+         "value": "vgg16-image-gpu-node-gpu0-s2-3-1g"
+        },
+        {
+         "name": "BATCH_SIZE",
+         "value": "1"
+        },
+        {
+         "name": "OR_SIM_GPU",
+         "value": "gpu-node-gpu0"
+        },
+        {
+         "name": "OR_SIM_PROFILE",
+         "value": "1g"
+        },
+        {
+         "name": "OR_SIM_SLOT_RESOURCE",
+         "value": "or-sim.io/gpu-node-gpu0-s2-3-1g"
+        },
+        {
+         "name": "OR_SIM_DEVICE_RESOURCE",
+         "value": "or-sim.io/mig-00000000-0000-0000-0000-000000000001"
+        },
+        {
+         "name": "OR_SIM_EXPECTED_MIG_UUID",
+         "value": "MIG-00000000-0000-0000-0000-000000000001"
+        },
+        {
+         "name": "OR_SIM_CPU_SET",
+         "value": "6"
+        },
+        {
+         "name": "OR_SIM_FRONTEND_CPU_SET",
+         "value": "34,90,36,92"
+        }
+       ],
+       "image": "REGISTRY/migrant-model-runtime:torchvision-fast3-20260930",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "runtime",
+       "ports": [
+        {
+         "containerPort": 10683,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 10683,
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 1,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000001": "1"
+        },
+        "requests": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000001": "1"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "hostNetwork": true,
+     "nodeSelector": {
+      "kubernetes.io/hostname": "gpu-node"
+     },
+     "restartPolicy": "Always",
+     "runtimeClassName": "nvidia",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 2,
+     "tolerations": [
+      {
+       "operator": "Exists"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "vit-base-image-gpu-node-gpu0-s3-4-1g-runtime": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "labels": {
+    "app.kubernetes.io/name": "migrant-model-runtime",
+    "migrant.io/gpu": "gpu-node-gpu0",
+    "migrant.io/model": "vit_base_image",
+    "migrant.io/output-tokens": "0",
+    "migrant.io/profile": "1g",
+    "migrant.io/prompt-len": "0",
+    "migrant.io/request-class": "x",
+    "migrant.io/runtime-id": "vit-base-image-gpu-node-gpu0-s3-4-1g",
+    "migrant.io/runtime-model": "vit_base"
+   },
+   "name": "vit-base-image-gpu-node-gpu0-s3-4-1g-runtime",
+   "namespace": "or-sim-exp"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "migrant-model-runtime",
+     "migrant.io/model": "vit_base_image",
+     "migrant.io/output-tokens": "0",
+     "migrant.io/prompt-len": "0",
+     "migrant.io/request-class": "x",
+     "migrant.io/runtime-id": "vit-base-image-gpu-node-gpu0-s3-4-1g",
+     "migrant.io/runtime-model": "vit_base"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+      "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+      "migrant.io/capacity": "45.025",
+      "migrant.io/device-resource": "or-sim.io/mig-00000000-0000-0000-0000-000000000003",
+      "migrant.io/expected-mig-uuid": "MIG-00000000-0000-0000-0000-000000000003",
+      "migrant.io/long-term-identity": "logical-slot",
+      "migrant.io/route-weight": "45.025",
+      "migrant.io/slot-resource": "or-sim.io/gpu-node-gpu0-s3-4-1g"
+     },
+     "creationTimestamp": null,
+     "labels": {
+      "app.kubernetes.io/name": "migrant-model-runtime",
+      "migrant.io/gpu": "gpu-node-gpu0",
+      "migrant.io/model": "vit_base_image",
+      "migrant.io/output-tokens": "0",
+      "migrant.io/profile": "1g",
+      "migrant.io/prompt-len": "0",
+      "migrant.io/request-class": "x",
+      "migrant.io/runtime-id": "vit-base-image-gpu-node-gpu0-s3-4-1g",
+      "migrant.io/runtime-model": "vit_base"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--addr=:10685"
+       ],
+       "env": [
+        {
+         "name": "MODEL_NAME",
+         "value": "vit_base"
+        },
+        {
+         "name": "OR_SIM_WORKLOAD",
+         "value": "vit_base_image"
+        },
+        {
+         "name": "OR_SIM_REQUEST_CLASS"
+        },
+        {
+         "name": "PROMPT_LEN",
+         "value": "0"
+        },
+        {
+         "name": "OUTPUT_TOKENS",
+         "value": "0"
+        },
+        {
+         "name": "RUNTIME_MODE",
+         "value": "torchvision"
+        },
+        {
+         "name": "TORCHVISION_WEIGHTS",
+         "value": "default"
+        },
+        {
+         "name": "TORCH_HOME",
+         "value": "/opt/torch-cache"
+        },
+        {
+         "name": "XDG_CACHE_HOME",
+         "value": "/opt/cache"
+        },
+        {
+         "name": "OR_SIM_RUNTIME_ID",
+         "value": "vit-base-image-gpu-node-gpu0-s3-4-1g"
+        },
+        {
+         "name": "BATCH_SIZE",
+         "value": "1"
+        },
+        {
+         "name": "OR_SIM_GPU",
+         "value": "gpu-node-gpu0"
+        },
+        {
+         "name": "OR_SIM_PROFILE",
+         "value": "1g"
+        },
+        {
+         "name": "OR_SIM_SLOT_RESOURCE",
+         "value": "or-sim.io/gpu-node-gpu0-s3-4-1g"
+        },
+        {
+         "name": "OR_SIM_DEVICE_RESOURCE",
+         "value": "or-sim.io/mig-00000000-0000-0000-0000-000000000003"
+        },
+        {
+         "name": "OR_SIM_EXPECTED_MIG_UUID",
+         "value": "MIG-00000000-0000-0000-0000-000000000003"
+        },
+        {
+         "name": "OR_SIM_CPU_SET",
+         "value": "8"
+        },
+        {
+         "name": "OR_SIM_FRONTEND_CPU_SET",
+         "value": "34,90,36,92"
+        }
+       ],
+       "image": "REGISTRY/migrant-model-runtime:torchvision-fast3-20260930",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "runtime",
+       "ports": [
+        {
+         "containerPort": 10685,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 10685,
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 1,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000003": "1"
+        },
+        "requests": {
+         "or-sim.io/mig-00000000-0000-0000-0000-000000000003": "1"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "hostNetwork": true,
+     "nodeSelector": {
+      "kubernetes.io/hostname": "gpu-node"
+     },
+     "restartPolicy": "Always",
+     "runtimeClassName": "nvidia",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 2,
+     "tolerations": [
+      {
+       "operator": "Exists"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

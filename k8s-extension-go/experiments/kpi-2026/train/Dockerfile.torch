@@ -1,0 +1,5 @@
+ARG BASE_IMAGE=localhost:5000/migrant-model-runtime:torchvision-fast3-20260930
+FROM ${BASE_IMAGE}
+COPY data/cifar-10-batches-py /data/cifar-10-batches-py
+COPY train_torch.py /opt/kpi/train_torch.py
+ENTRYPOINT ["python3", "/opt/kpi/train_torch.py"]

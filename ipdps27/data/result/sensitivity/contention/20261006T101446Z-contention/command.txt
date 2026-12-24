@@ -1,0 +1,1 @@
+contention_harness.py --parts catalogcheck --node node1 --gpus 0,1 --reps 2

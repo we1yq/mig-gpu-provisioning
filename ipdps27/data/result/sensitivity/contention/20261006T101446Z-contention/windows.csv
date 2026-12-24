@@ -1,0 +1,25 @@
+window,part,condition,layout,clock_lock,target,target_batch,driven,rep,t0,t1,extra
+w001,catalogcheck,pin=core,node1-gpu0 1g@0,,ctn-g0-s0-1g-resnet50,1,ctn-g0-s0-1g-resnet50,1,1791281711.300,1791281756.300,"cpu=2,58 load=saturated"
+w002,catalogcheck,pin=single,node1-gpu0 1g@0,,ctn-g0-s0-1g-resnet50,1,ctn-g0-s0-1g-resnet50,1,1791281773.721,1791281818.722,cpu=2 load=saturated
+w003,catalogcheck,pin=core,node1-gpu0 1g@0,,ctn-g0-s0-1g-resnet50,1,ctn-g0-s0-1g-resnet50,2,1791281835.792,1791281880.793,"cpu=2,58 load=saturated"
+w004,catalogcheck,pin=single,node1-gpu0 1g@0,,ctn-g0-s0-1g-resnet50,1,ctn-g0-s0-1g-resnet50,2,1791281896.406,1791281941.407,cpu=2 load=saturated
+w005,catalogcheck,pin=core,node1-gpu0 1g@0,,ctn-g0-s0-1g-vit,1,ctn-g0-s0-1g-vit,1,1791281959.567,1791282004.568,"cpu=2,58 load=saturated"
+w006,catalogcheck,pin=single,node1-gpu0 1g@0,,ctn-g0-s0-1g-vit,1,ctn-g0-s0-1g-vit,1,1791282021.934,1791282066.935,cpu=2 load=saturated
+w007,catalogcheck,pin=core,node1-gpu0 1g@0,,ctn-g0-s0-1g-vit,1,ctn-g0-s0-1g-vit,2,1791282084.028,1791282129.029,"cpu=2,58 load=saturated"
+w008,catalogcheck,pin=single,node1-gpu0 1g@0,,ctn-g0-s0-1g-vit,1,ctn-g0-s0-1g-vit,2,1791282146.429,1791282191.430,cpu=2 load=saturated
+w009,catalogcheck,pin=core,node1-gpu0 1g@0,,ctn-g0-s0-1g-vgg16,1,ctn-g0-s0-1g-vgg16,1,1791282209.427,1791282254.427,"cpu=2,58 load=saturated"
+w010,catalogcheck,pin=single,node1-gpu0 1g@0,,ctn-g0-s0-1g-vgg16,1,ctn-g0-s0-1g-vgg16,1,1791282271.859,1791282316.860,cpu=2 load=saturated
+w011,catalogcheck,pin=core,node1-gpu0 1g@0,,ctn-g0-s0-1g-vgg16,1,ctn-g0-s0-1g-vgg16,2,1791282344.593,1791282389.594,"cpu=2,58 load=saturated"
+w012,catalogcheck,pin=single,node1-gpu0 1g@0,,ctn-g0-s0-1g-vgg16,1,ctn-g0-s0-1g-vgg16,2,1791282406.616,1791282451.617,cpu=2 load=saturated
+w013,catalogcheck,pin=core,node1-gpu1 1g@0,,ctn-g1-s0-1g-resnet50,1,ctn-g1-s0-1g-resnet50,1,1791282475.775,1791282520.776,"cpu=18,74 load=saturated"
+w014,catalogcheck,pin=single,node1-gpu1 1g@0,,ctn-g1-s0-1g-resnet50,1,ctn-g1-s0-1g-resnet50,1,1791282538.084,1791282583.085,cpu=18 load=saturated
+w015,catalogcheck,pin=core,node1-gpu1 1g@0,,ctn-g1-s0-1g-resnet50,1,ctn-g1-s0-1g-resnet50,2,1791282600.255,1791282645.257,"cpu=18,74 load=saturated"
+w016,catalogcheck,pin=single,node1-gpu1 1g@0,,ctn-g1-s0-1g-resnet50,1,ctn-g1-s0-1g-resnet50,2,1791282662.673,1791282707.674,cpu=18 load=saturated
+w017,catalogcheck,pin=core,node1-gpu1 1g@0,,ctn-g1-s0-1g-vit,1,ctn-g1-s0-1g-vit,1,1791282726.075,1791282771.076,"cpu=18,74 load=saturated"
+w018,catalogcheck,pin=single,node1-gpu1 1g@0,,ctn-g1-s0-1g-vit,1,ctn-g1-s0-1g-vit,1,1791282788.286,1791282833.287,cpu=18 load=saturated
+w019,catalogcheck,pin=core,node1-gpu1 1g@0,,ctn-g1-s0-1g-vit,1,ctn-g1-s0-1g-vit,2,1791282850.631,1791282895.632,"cpu=18,74 load=saturated"
+w020,catalogcheck,pin=single,node1-gpu1 1g@0,,ctn-g1-s0-1g-vit,1,ctn-g1-s0-1g-vit,2,1791282912.620,1791282957.621,cpu=18 load=saturated
+w021,catalogcheck,pin=core,node1-gpu1 1g@0,,ctn-g1-s0-1g-vgg16,1,ctn-g1-s0-1g-vgg16,1,1791282986.339,1791283031.340,"cpu=18,74 load=saturated"
+w022,catalogcheck,pin=single,node1-gpu1 1g@0,,ctn-g1-s0-1g-vgg16,1,ctn-g1-s0-1g-vgg16,1,1791283058.953,1791283103.954,cpu=18 load=saturated
+w023,catalogcheck,pin=core,node1-gpu1 1g@0,,ctn-g1-s0-1g-vgg16,1,ctn-g1-s0-1g-vgg16,2,1791283121.283,1791283166.284,"cpu=18,74 load=saturated"
+w024,catalogcheck,pin=single,node1-gpu1 1g@0,,ctn-g1-s0-1g-vgg16,1,ctn-g1-s0-1g-vgg16,2,1791283183.280,1791283228.281,cpu=18 load=saturated

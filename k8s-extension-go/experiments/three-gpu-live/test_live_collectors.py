@@ -110,7 +110,7 @@ class LiveCollectorsTest(unittest.TestCase):
             "spec": {"actionDag": {"nodes": [{
                 "id": "a", "type": "activate_instance_route",
                 "action": {"type": "activate_instance_route", "workload": "gpt2_p64_o64",
-                           "physical_gpu_id": "ampere-gpu0", "slot": [0, 1, "1g"]},
+                           "physical_gpu_id": "node1-gpu0", "slot": [0, 1, "1g"]},
             }]}},
             "status": {"actionStatuses": [{
                 "id": "a", "status": "completed",
@@ -118,7 +118,7 @@ class LiveCollectorsTest(unittest.TestCase):
             }]},
         }
         action = collectors.flatten_action_plan(plan)[0]
-        self.assertEqual(action["runtime_id"], "gpt2-p64-o64-ampere-gpu0-s0-1-1g")
+        self.assertEqual(action["runtime_id"], "gpt2-p64-o64-node1-gpu0-s0-1-1g")
         rows = collectors.build_replica_lifecycle_rows(
             [{"runtimeId": action["runtime_id"], "workload": "gpt2_p64_o64"}],
             [action],

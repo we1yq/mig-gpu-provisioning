@@ -1,0 +1,33 @@
+[
+  {
+    "action": "a0083_deactivate_instance_route_DELETE-gpu25",
+    "workload": "llama_p2048_o64",
+    "minimum_prefix_capacity": 0.0,
+    "required": 0.13015984346700757,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu19-0-4-4g",
+      "a0001_apply_batch_SLOT-gpu19-0-4-4g",
+      "a0004_deactivate_instance_route_DELETE-gpu23",
+      "a0006_deactivate_instance_route_DELETE-gpu23",
+      "a0008_deactivate_instance_route_DELETE-gpu23",
+      "a0010_deactivate_instance_route_DELETE-gpu23",
+      "a0012_deactivate_instance_route_DELETE-gpu23",
+      "a0013_wait_instance_drain_DELETE-gpu23",
+      "a0018_delete_instance_DELETE-gpu23",
+      "a0022_deactivate_instance_route_DELETE-gpu25",
+      "a0024_deactivate_instance_route_DELETE-gpu25",
+      "a0026_deactivate_instance_route_DELETE-gpu25",
+      "a0028_deactivate_instance_route_DELETE-gpu25",
+      "a0034_deactivate_instance_route_DELETE-gpu26",
+      "a0043_deactivate_instance_route_DELETE-gpu27",
+      "a0045_deactivate_instance_route_DELETE-gpu27",
+      "a0047_deactivate_instance_route_DELETE-gpu27",
+      "a0049_deactivate_instance_route_DELETE-gpu27",
+      "a0058_deactivate_instance_route_DELETE-gpu28",
+      "a0060_deactivate_instance_route_DELETE-gpu28",
+      "a0062_deactivate_instance_route_DELETE-gpu28",
+      "a0064_deactivate_instance_route_DELETE-gpu28",
+      "a0083_deactivate_instance_route_DELETE-gpu25"
+    ]
+  }
+]

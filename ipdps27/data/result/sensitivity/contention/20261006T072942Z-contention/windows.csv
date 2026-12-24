@@ -1,0 +1,121 @@
+window,part,condition,layout,clock_lock,target,target_batch,driven,rep,t0,t1,extra
+w001,lock,alone@default,1g@6,default,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791271804.646,1791271849.647,
+w002,lock,alone@default,1g@6,default,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791271853.107,1791271898.108,
+w003,lock,alone@1365,1g@6,1365,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791271902.404,1791271947.416,
+w004,lock,alone@1365,1g@6,1365,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791271950.838,1791271995.839,
+w005,lock,alone@1335,1g@6,1335,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791272000.162,1791272045.163,
+w006,lock,alone@1335,1g@6,1335,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791272048.645,1791272093.645,
+w007,lock,alone@1305,1g@6,1305,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791272098.062,1791272143.063,
+w008,lock,alone@1305,1g@6,1305,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791272146.456,1791272191.457,
+w009,lock,alone@default,1g@6,default,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791272195.740,1791272240.741,
+w010,lock,alone@default,1g@6,default,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791272244.153,1791272289.153,
+w011,lock,alone@1365,1g@6,1365,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791272293.463,1791272338.464,
+w012,lock,alone@1365,1g@6,1365,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791272341.914,1791272386.914,
+w013,lock,alone@1335,1g@6,1335,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791272391.280,1791272436.281,
+w014,lock,alone@1335,1g@6,1335,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791272439.763,1791272484.764,
+w015,lock,alone@1305,1g@6,1305,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791272489.136,1791272534.137,
+w016,lock,alone@1305,1g@6,1305,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791272537.531,1791272582.532,
+w017,lock,alone@default,1g@6,default,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791272586.841,1791272631.842,
+w018,lock,alone@default,1g@6,default,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791272635.248,1791272680.248,
+w019,lock,alone@1365,1g@6,1365,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791272684.513,1791272729.514,
+w020,lock,alone@1365,1g@6,1365,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791272732.924,1791272777.925,
+w021,lock,alone@1335,1g@6,1335,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791272782.272,1791272827.273,
+w022,lock,alone@1335,1g@6,1335,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791272830.753,1791272875.753,
+w023,lock,alone@1305,1g@6,1305,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791272880.047,1791272925.048,
+w024,lock,alone@1305,1g@6,1305,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791272928.446,1791272973.446,
+w025,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791273007.809,1791273052.811,"neighbours=vision deployed, not driven"
+w026,neighbor,vision,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vit,1,1791273056.129,1791273101.133,
+w027,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791273104.658,1791273149.658,"neighbours=vision deployed, not driven"
+w028,neighbor,vision,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vit,1,1791273152.699,1791273197.703,
+w029,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791273201.190,1791273246.191,"neighbours=vision deployed, not driven"
+w030,neighbor,vision,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vit,2,1791273249.466,1791273294.470,
+w031,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791273297.978,1791273342.978,"neighbours=vision deployed, not driven"
+w032,neighbor,vision,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vit,2,1791273346.028,1791273391.032,
+w033,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791273394.605,1791273439.606,"neighbours=vision deployed, not driven"
+w034,neighbor,vision,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vit,3,1791273443.106,1791273488.110,
+w035,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791273491.674,1791273536.675,"neighbours=vision deployed, not driven"
+w036,neighbor,vision,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vit,3,1791273539.726,1791273584.730,
+w037,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791273612.716,1791273657.716,"neighbours=llm deployed, not driven"
+w038,neighbor,llm,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-gpt2;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-gpt2;ctn-g1-s4-2g-llama,1,1791273661.204,1791273706.206,
+w039,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791273712.431,1791273757.432,"neighbours=llm deployed, not driven"
+w040,neighbor,llm,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-gpt2;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-gpt2;ctn-g1-s4-2g-llama,1,1791273760.488,1791273805.490,
+w041,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791273811.722,1791273856.723,"neighbours=llm deployed, not driven"
+w042,neighbor,llm,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-gpt2;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-gpt2;ctn-g1-s4-2g-llama,2,1791273860.022,1791273905.025,
+w043,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791273911.268,1791273956.269,"neighbours=llm deployed, not driven"
+w044,neighbor,llm,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-gpt2;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-gpt2;ctn-g1-s4-2g-llama,2,1791273959.324,1791274004.326,
+w045,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791274010.537,1791274055.538,"neighbours=llm deployed, not driven"
+w046,neighbor,llm,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-gpt2;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-gpt2;ctn-g1-s4-2g-llama,3,1791274058.842,1791274103.844,
+w047,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791274110.061,1791274155.062,"neighbours=llm deployed, not driven"
+w048,neighbor,llm,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-gpt2;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-gpt2;ctn-g1-s4-2g-llama,3,1791274158.107,1791274203.109,
+w049,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791274231.324,1791274276.324,"neighbours=mix deployed, not driven"
+w050,neighbor,mix,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791274279.811,1791274324.813,
+w051,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791274331.902,1791274376.903,"neighbours=mix deployed, not driven"
+w052,neighbor,mix,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791274379.956,1791274424.960,
+w053,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791274431.904,1791274476.905,"neighbours=mix deployed, not driven"
+w054,neighbor,mix,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791274480.397,1791274525.400,
+w055,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791274532.333,1791274577.334,"neighbours=mix deployed, not driven"
+w056,neighbor,mix,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791274580.375,1791274625.378,
+w057,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791274632.303,1791274677.304,"neighbours=mix deployed, not driven"
+w058,neighbor,mix,2g+1gx5,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,3,1791274680.751,1791274725.754,
+w059,neighbor,idle,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791274732.690,1791274777.691,"neighbours=mix deployed, not driven"
+w060,neighbor,mix,2g+1gx5,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,3,1791274780.742,1791274825.746,
+w061,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,1,1791274851.057,1791274896.057,"cpu=14,70 load=poisson80 gpu1_background=idle"
+w062,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,1,1791274899.100,1791274944.100,"cpu=14,70 load=poisson120 gpu1_background=idle"
+w063,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,1,1791274947.164,1791274992.165,"cpu=14,70 load=saturated gpu1_background=idle"
+w064,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791274995.228,1791275040.230,"cpu=14,70 load=poisson80 gpu1_background=driven"
+w065,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791275047.178,1791275092.181,"cpu=14,70 load=poisson120 gpu1_background=driven"
+w066,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791275099.185,1791275144.188,"cpu=14,70 load=saturated gpu1_background=driven"
+w067,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,1,1791275176.221,1791275221.222,cpu=14 load=poisson80 gpu1_background=idle
+w068,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,1,1791275224.259,1791275269.259,cpu=14 load=poisson120 gpu1_background=idle
+w069,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,1,1791275272.308,1791275317.309,cpu=14 load=saturated gpu1_background=idle
+w070,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791275320.378,1791275365.381,cpu=14 load=poisson80 gpu1_background=driven
+w071,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791275372.312,1791275417.315,cpu=14 load=poisson120 gpu1_background=driven
+w072,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,1,1791275424.236,1791275469.239,cpu=14 load=saturated gpu1_background=driven
+w073,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,2,1791275502.459,1791275547.461,"cpu=14,70 load=poisson80 gpu1_background=idle"
+w074,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,2,1791275550.507,1791275595.508,"cpu=14,70 load=poisson120 gpu1_background=idle"
+w075,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,2,1791275598.562,1791275643.563,"cpu=14,70 load=saturated gpu1_background=idle"
+w076,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791275646.628,1791275691.631,"cpu=14,70 load=poisson80 gpu1_background=driven"
+w077,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791275698.573,1791275743.577,"cpu=14,70 load=poisson120 gpu1_background=driven"
+w078,resnet,pin=core,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791275750.514,1791275795.516,"cpu=14,70 load=saturated gpu1_background=driven"
+w079,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,2,1791275829.391,1791275874.391,cpu=14 load=poisson80 gpu1_background=idle
+w080,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,2,1791275877.446,1791275922.446,cpu=14 load=poisson120 gpu1_background=idle
+w081,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50,2,1791275925.494,1791275970.495,cpu=14 load=saturated gpu1_background=idle
+w082,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791275973.559,1791276018.561,cpu=14 load=poisson80 gpu1_background=driven
+w083,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791276025.496,1791276070.500,cpu=14 load=poisson120 gpu1_background=driven
+w084,resnet,pin=single,gpu0 1g@6,,ctn-g0-s6-1g-resnet50,1,ctn-g0-s6-1g-resnet50;ctn-g1-s0-1g-gpt2;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-gpt2;ctn-g1-s3-1g-vit;ctn-g1-s4-2g-vgg16,2,1791276077.401,1791276122.404,cpu=14 load=saturated gpu1_background=driven
+w085,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791276160.157,1791276205.158,"neighbours=vision deployed, not driven"
+w086,layout,vision,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-1g-vit;ctn-g1-s5-1g-vit,1,1791276208.486,1791276253.491,
+w087,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791276257.042,1791276302.042,"neighbours=vision deployed, not driven"
+w088,layout,vision,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-1g-vit;ctn-g1-s5-1g-vit,1,1791276305.097,1791276350.102,
+w089,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791276353.638,1791276398.638,"neighbours=vision deployed, not driven"
+w090,layout,vision,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-1g-vit;ctn-g1-s5-1g-vit,2,1791276402.141,1791276447.145,
+w091,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791276450.699,1791276495.699,"neighbours=vision deployed, not driven"
+w092,layout,vision,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-1g-vit;ctn-g1-s5-1g-vit,2,1791276498.759,1791276543.763,
+w093,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791276547.333,1791276592.333,"neighbours=vision deployed, not driven"
+w094,layout,vision,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-1g-vit;ctn-g1-s5-1g-vit,3,1791276595.789,1791276640.793,
+w095,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791276644.314,1791276689.315,"neighbours=vision deployed, not driven"
+w096,layout,vision,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vit;ctn-g1-s1-1g-vit;ctn-g1-s2-1g-vit;ctn-g1-s3-1g-vit;ctn-g1-s4-1g-vit;ctn-g1-s5-1g-vit,3,1791276692.363,1791276737.368,
+w097,layout,idle,2gx3+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791276761.732,1791276806.733,"neighbours=vision deployed, not driven"
+w098,layout,vision,2gx3+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-2g-vit;ctn-g1-s2-2g-vit;ctn-g1-s4-2g-vit,1,1791276810.167,1791276855.170,
+w099,layout,idle,2gx3+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791276858.486,1791276903.487,"neighbours=vision deployed, not driven"
+w100,layout,vision,2gx3+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-2g-vit;ctn-g1-s2-2g-vit;ctn-g1-s4-2g-vit,1,1791276906.534,1791276951.536,
+w101,layout,idle,2gx3+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791276954.807,1791276999.808,"neighbours=vision deployed, not driven"
+w102,layout,vision,2gx3+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-2g-vit;ctn-g1-s2-2g-vit;ctn-g1-s4-2g-vit,2,1791277003.170,1791277048.172,
+w103,layout,idle,2gx3+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791277051.524,1791277096.525,"neighbours=vision deployed, not driven"
+w104,layout,vision,2gx3+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-2g-vit;ctn-g1-s2-2g-vit;ctn-g1-s4-2g-vit,2,1791277099.568,1791277144.571,
+w105,layout,idle,2gx3+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791277147.880,1791277192.881,"neighbours=vision deployed, not driven"
+w106,layout,vision,2gx3+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-2g-vit;ctn-g1-s2-2g-vit;ctn-g1-s4-2g-vit,3,1791277196.146,1791277241.149,
+w107,layout,idle,2gx3+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791277244.488,1791277289.489,"neighbours=vision deployed, not driven"
+w108,layout,vision,2gx3+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-2g-vit;ctn-g1-s2-2g-vit;ctn-g1-s4-2g-vit,3,1791277292.549,1791277337.551,
+w109,layout,idle,4g+2g+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791277363.617,1791277408.618,"neighbours=vision deployed, not driven"
+w110,layout,vision,4g+2g+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-4g-vit;ctn-g1-s4-2g-vit,1,1791277411.896,1791277456.897,
+w111,layout,idle,4g+2g+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791277460.370,1791277505.370,"neighbours=vision deployed, not driven"
+w112,layout,vision,4g+2g+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-4g-vit;ctn-g1-s4-2g-vit,1,1791277508.412,1791277553.414,
+w113,layout,idle,4g+2g+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791277556.713,1791277601.714,"neighbours=vision deployed, not driven"
+w114,layout,vision,4g+2g+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-4g-vit;ctn-g1-s4-2g-vit,2,1791277605.000,1791277650.002,
+w115,layout,idle,4g+2g+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791277653.543,1791277698.544,"neighbours=vision deployed, not driven"
+w116,layout,vision,4g+2g+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-4g-vit;ctn-g1-s4-2g-vit,2,1791277701.594,1791277746.596,
+w117,layout,idle,4g+2g+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791277749.860,1791277794.861,"neighbours=vision deployed, not driven"
+w118,layout,vision,4g+2g+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-4g-vit;ctn-g1-s4-2g-vit,3,1791277798.184,1791277843.186,
+w119,layout,idle,4g+2g+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791277846.714,1791277891.715,"neighbours=vision deployed, not driven"
+w120,layout,vision,4g+2g+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-4g-vit;ctn-g1-s4-2g-vit,3,1791277894.764,1791277939.767,

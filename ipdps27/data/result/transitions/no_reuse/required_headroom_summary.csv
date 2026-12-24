@@ -1,0 +1,5 @@
+method,fraction_changed,cases,found_by_upper_bound,required_extra_gpus_mean,required_extra_gpus_max,failed_at_N,failed_at_upper_bound,upper_bound_extra_gpus
+Bridge-only-Reuse,0.25,20,20,4.0,4,20,0,16
+Bridge-only-Reuse,0.5,20,20,8.0,8,20,0,16
+Bridge-only-Reuse,0.75,20,20,12.0,12,20,0,16
+Bridge-only-Reuse,1.0,20,20,16.0,16,20,0,16

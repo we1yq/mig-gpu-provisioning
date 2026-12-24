@@ -1,0 +1,9 @@
+action,samples,median_seconds
+Configure MIG,8,2.266374
+Register MIG devices,8,7.1789629999999995
+Activate new (vision),10,8.03621
+Activate new (GPT-2),4,9.2051815
+Activate new (Llama),11,14.654275
+Batch update,13,1.042929
+Delete instance,17,4.04507
+Clear MIG,3,1.563657

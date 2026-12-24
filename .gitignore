@@ -12,7 +12,9 @@ eval/results/
 # Local experiment output
 k8s-extension-go/experiments/three-gpu-live/cluster_results/
 k8s-extension-go/reports/
-profile/**/logs/
+profiling/**/logs/
+ipdps27/outputs/*
+!ipdps27/outputs/.gitkeep
 
 # Local secrets and configuration
 .env
@@ -20,3 +22,6 @@ profile/**/logs/
 *.pem
 *.key
 kubeconfig*
+
+# Confidential national-project materials: local only, never commit
+korean-national-project-local/

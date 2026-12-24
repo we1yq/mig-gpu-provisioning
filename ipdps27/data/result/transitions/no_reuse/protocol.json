@@ -1,0 +1,68 @@
+{
+  "planner_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "planner_module": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/algorithm/ours/planner_engine/migrant_core/transition_planner/effect_aware_dag.py",
+  "planner_sha256": "715f40ad86bd1c2e41ae5cb7d54e0ff6f5bf5217ef3daff832cae68f4860f8e2",
+  "source_protocol": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/e2/protocol.json",
+  "source_protocol_sha256": "31f429fadaeadfef50d9727c0881c3a363c88e82586ca15fa516a98a77b9cb72",
+  "construction": {
+    "gpu_count": 16,
+    "hard_gpu_count": 2,
+    "fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "method": "Bridge-only-Reuse",
+    "reconfiguration_policy": "bridge_only",
+    "reuse_released_devices": false,
+    "source_target": "unchanged from run_e2_stage3_saturation.py"
+  },
+  "headroom_sweep": {
+    "base_cap": "N=max(source GPUs,target GPUs)=16",
+    "extra_caps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "upper_bound": "N+16",
+    "safe_success": "reached_target and peak_physical_gpu <= cap and capacity_guard_violations == 0",
+    "required_extra_gpus": "first extra cap with safe_success; N successes are recorded as 0"
+  }
+}

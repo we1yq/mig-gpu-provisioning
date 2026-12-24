@@ -1,0 +1,5 @@
+section,method,samples,reached,safe
+4.2,affinity_first_parvagpu,18,18,18
+4.2,jormungandr,18,18,18
+4.2,ours,18,18,18
+4.2,parvagpu_mig,18,18,18

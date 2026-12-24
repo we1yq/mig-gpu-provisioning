@@ -1,0 +1,70 @@
+[
+  {
+    "action": "a0034_deactivate_instance_route_DELETE-gpu107",
+    "workload": "gpt2_p512_o512",
+    "minimum_prefix_capacity": 2.799999999999999,
+    "required": 2.985781990521327,
+    "witness_prefix": [
+      "a0000_deactivate_instance_route_DELETE-gpu97",
+      "a0002_deactivate_instance_route_DELETE-gpu97",
+      "a0004_deactivate_instance_route_DELETE-gpu97",
+      "a0009_deactivate_instance_route_DELETE-gpu107",
+      "a0011_deactivate_instance_route_DELETE-gpu107",
+      "a0013_deactivate_instance_route_DELETE-gpu107",
+      "a0018_deactivate_instance_route_DELETE-gpu108",
+      "a0020_deactivate_instance_route_DELETE-gpu108",
+      "a0022_deactivate_instance_route_DELETE-gpu108",
+      "a0034_deactivate_instance_route_DELETE-gpu107",
+      "a0042_deactivate_instance_route_PARTIAL-RECONF-gpu103",
+      "a0043_wait_instance_drain_PARTIAL-RECONF-gpu103",
+      "a0044_delete_instance_PARTIAL-RECONF-gpu103",
+      "a0049_deactivate_instance_route_DELETE-gpu108",
+      "a0050_wait_instance_drain_DELETE-gpu108",
+      "a0051_delete_instance_DELETE-gpu108",
+      "a0057_deactivate_instance_route_DELETE-gpu97",
+      "a0058_wait_instance_drain_DELETE-gpu97"
+    ]
+  },
+  {
+    "action": "a0049_deactivate_instance_route_DELETE-gpu108",
+    "workload": "gpt2_p512_o512",
+    "minimum_prefix_capacity": 2.799999999999999,
+    "required": 2.985781990521327,
+    "witness_prefix": [
+      "a0000_deactivate_instance_route_DELETE-gpu97",
+      "a0002_deactivate_instance_route_DELETE-gpu97",
+      "a0004_deactivate_instance_route_DELETE-gpu97",
+      "a0009_deactivate_instance_route_DELETE-gpu107",
+      "a0011_deactivate_instance_route_DELETE-gpu107",
+      "a0013_deactivate_instance_route_DELETE-gpu107",
+      "a0018_deactivate_instance_route_DELETE-gpu108",
+      "a0020_deactivate_instance_route_DELETE-gpu108",
+      "a0022_deactivate_instance_route_DELETE-gpu108",
+      "a0027_deactivate_instance_route_PARTIAL-RECONF-gpu33",
+      "a0034_deactivate_instance_route_DELETE-gpu107",
+      "a0049_deactivate_instance_route_DELETE-gpu108",
+      "a0057_deactivate_instance_route_DELETE-gpu97",
+      "a0058_wait_instance_drain_DELETE-gpu97"
+    ]
+  },
+  {
+    "action": "a0057_deactivate_instance_route_DELETE-gpu97",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 305.416,
+    "required": 367.8018575851393,
+    "witness_prefix": [
+      "a0000_deactivate_instance_route_DELETE-gpu97",
+      "a0002_deactivate_instance_route_DELETE-gpu97",
+      "a0004_deactivate_instance_route_DELETE-gpu97",
+      "a0009_deactivate_instance_route_DELETE-gpu107",
+      "a0011_deactivate_instance_route_DELETE-gpu107",
+      "a0013_deactivate_instance_route_DELETE-gpu107",
+      "a0018_deactivate_instance_route_DELETE-gpu108",
+      "a0020_deactivate_instance_route_DELETE-gpu108",
+      "a0022_deactivate_instance_route_DELETE-gpu108",
+      "a0027_deactivate_instance_route_PARTIAL-RECONF-gpu33",
+      "a0034_deactivate_instance_route_DELETE-gpu107",
+      "a0057_deactivate_instance_route_DELETE-gpu97"
+    ]
+  }
+]

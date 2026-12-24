@@ -1,0 +1,20 @@
+{
+  "finishedAt": "2026-10-06T12:45:06.516Z",
+  "purpose": "e1-warmup-excluded-from-measurement",
+  "runId": "20261006T124428.605054Z",
+  "startedAt": "2026-10-06T12:44:30.248Z",
+  "steps": [
+    {
+      "actionCount": 36,
+      "label": "up",
+      "makespanSeconds": 0.10935558751225471,
+      "plan": "plan-live-v2-20261006t124428605054z-r90-warmup"
+    },
+    {
+      "actionCount": 45,
+      "label": "down",
+      "makespanSeconds": 0.0509362556040287,
+      "plan": "plan-live-v2-20261006t124428605054z-r91-warmup"
+    }
+  ]
+}

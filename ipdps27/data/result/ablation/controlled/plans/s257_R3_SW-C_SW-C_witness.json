@@ -1,0 +1,22 @@
+[
+  {
+    "action": "a0034_deactivate_instance_route_BRIDGE-RECONF-gpu2",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 294.903,
+    "required": 650.0,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu1-0-7-7g",
+      "a0001_apply_batch_SLOT-gpu1-0-7-7g",
+      "a0004_allocate_gpu_BRIDGE-RECONF-gpu2",
+      "a0005_configure_full_template_BRIDGE-RECONF-gpu2",
+      "a0006_bind_target_gpu_BRIDGE-RECONF-gpu2",
+      "a0014_allocate_gpu_CREATE-gpu3",
+      "a0015_configure_full_template_CREATE-gpu3",
+      "a0016_bind_target_gpu_CREATE-gpu3",
+      "a0024_allocate_gpu_CREATE-gpu4",
+      "a0025_configure_full_template_CREATE-gpu4",
+      "a0026_bind_target_gpu_CREATE-gpu4",
+      "a0034_deactivate_instance_route_BRIDGE-RECONF-gpu2"
+    ]
+  }
+]

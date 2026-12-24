@@ -1,0 +1,32 @@
+{
+ "agent_pods": {
+  "node1": "mig-node1gent-gdsbq",
+  "node2": "mig-node1gent-p56jg"
+ },
+ "images": {
+  "vision": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+  "gpt2": "localhost:10690/migrant-model-runtime:gpt2-medium-fast3-20260930",
+  "llama": "localhost:10690/migrant-model-runtime:llama32-3b-fast3-20260930"
+ },
+ "window_s": 45.0,
+ "skip_s": 10.0,
+ "vision_in_flight": 2,
+ "clock_locks": [
+  null,
+  1365,
+  1335,
+  1305
+ ],
+ "target_slot": 6,
+ "resnet_rates": [
+  80.0,
+  120.0,
+  null
+ ],
+ "host_time": {
+  "node1": "1791281689.501676269",
+  "node2": "1791281689.633763130"
+ },
+ "local_time": 1791281689.6388524,
+ "nvidia_smi": "index, uuid, pci.bus_id, power.limit [W], clocks.max.sm [MHz], driver_version\n0, GPU-03ca4983-f693-39d2-d7e0-25090fe07b2f, 00000000:3B:00.0, 250.00 W, 1410 MHz, 550.163.01\n1, GPU-21058121-c040-c847-712d-da7a5cf48e4b, 00000000:5E:00.0, 280.00 W, 2100 MHz, 550.163.01\n2, GPU-edc7db6f-0fec-bc09-9cbe-5a8d2598a62e, 00000000:B1:00.0, 280.00 W, 2100 MHz, 550.163.01\n3, GPU-1e09b62e-bae8-23dd-a55d-03b34ee00182, 00000000:D9:00.0, 350.00 W, 2100 MHz, 550.163.01\n"
+}

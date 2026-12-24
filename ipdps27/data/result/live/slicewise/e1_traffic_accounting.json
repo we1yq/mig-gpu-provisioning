@@ -1,0 +1,42 @@
+{
+  "actual_sends": 610578,
+  "attempts": 610578,
+  "by_workload": {
+    "gpt2_p512_o512": {
+      "pending": 0,
+      "scheduled": 62
+    },
+    "gpt2_p64_o64": {
+      "pending": 0,
+      "scheduled": 101
+    },
+    "llama_p1024_o128": {
+      "pending": 0,
+      "scheduled": 145
+    },
+    "llama_p2048_o64": {
+      "pending": 0,
+      "scheduled": 94
+    },
+    "resnet50_image": {
+      "pending": 0,
+      "scheduled": 117436
+    },
+    "vgg16_image": {
+      "pending": 0,
+      "scheduled": 397545
+    },
+    "vit_base_image": {
+      "pending": 0,
+      "scheduled": 95195
+    }
+  },
+  "cancelled": 0,
+  "failures": 0,
+  "measurement_invalid": true,
+  "pending": 0,
+  "rejected": 96,
+  "scheduled": 610578,
+  "successes": 610578,
+  "timeouts": 0
+}

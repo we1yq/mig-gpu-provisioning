@@ -1,0 +1,14 @@
+[
+  {
+    "action": "a0005_apply_batch_SLOT-gpu30-0-2-2g",
+    "workload": "vgg16_image",
+    "minimum_prefix_capacity": 2372.017,
+    "required": 2390.130841121495,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu24-4-7-3g",
+      "a0001_apply_batch_SLOT-gpu24-4-7-3g",
+      "a0004_patch_batch_config_SLOT-gpu30-0-2-2g",
+      "a0005_apply_batch_SLOT-gpu30-0-2-2g"
+    ]
+  }
+]

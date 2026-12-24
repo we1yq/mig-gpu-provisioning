@@ -1,0 +1,6 @@
+scope,attempted,found,failed
+controlled T0-T5 x3,18,18,0
+30-min chained R1-R48,48,48,0
+60-min chained R1-R24,24,24,0
+scalability D1-D3 x3,63,63,0
+three-GPU testbed R1-R12,12,12,0

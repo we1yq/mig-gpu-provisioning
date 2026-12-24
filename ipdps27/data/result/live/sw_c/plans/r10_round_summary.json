@@ -1,0 +1,53 @@
+{
+  "action_counts": {
+    "by_category": {
+      "delete_instance": 1,
+      "drain": 1,
+      "gpu_release": 1,
+      "instance_update": 9,
+      "reconfiguration": 2,
+      "routing": 4
+    },
+    "by_status": {
+      "completed": 18
+    },
+    "by_type": {
+      "activate_instance_route": 3,
+      "apply_batch": 3,
+      "clear_gpu_binding": 1,
+      "clear_template": 1,
+      "deactivate_instance_route": 1,
+      "delete_instance": 1,
+      "patch_batch_config": 3,
+      "return_gpu": 1,
+      "verify_batch": 3,
+      "wait_instance_drain": 1
+    },
+    "total": 18
+  },
+  "capacity_uncertain_events": 1,
+  "finalValidation": {
+    "actualMigSlotCount": 6,
+    "actualRuntimeCount": 6,
+    "expectedMigSlotCount": 6,
+    "expectedRuntimeCount": 6,
+    "extraMigSlots": [],
+    "extraRuntimeBindings": [],
+    "liveBatchFailures": [],
+    "missingMigSlots": [],
+    "missingRuntimeBindings": [],
+    "ok": true
+  },
+  "finalValidationOk": true,
+  "gpu_capacity": 3,
+  "headroom": 1.0,
+  "live_round": 10,
+  "makespan_reason": null,
+  "makespan_seconds": 7.921857,
+  "peak_active_gpu_count": 2.0,
+  "phase": "R10",
+  "planner_makespan_seconds": 0.05628747493028641,
+  "reached_target": true,
+  "run_id": "20261006T122915.793242Z",
+  "trace_round": 13
+}

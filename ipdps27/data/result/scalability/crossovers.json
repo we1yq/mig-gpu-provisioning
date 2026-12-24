@@ -1,0 +1,1766 @@
+[
+  {
+    "point": "D1_balanced_8",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 8,
+    "elapsed_sec": 0.02923654206097126,
+    "target_min_capacity_ratio": 1.05137569881751
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 8,
+    "elapsed_sec": 0.8152397079393268,
+    "initial_lower_bound": 7,
+    "current_gpu_level": 8,
+    "template_multisets_examined": 153388,
+    "unique_capacities": 11372,
+    "feasibility_states": 33063,
+    "templates": [
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "3+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_8",
+    "repeat": 0
+  },
+  {
+    "point": "D1_balanced_8",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 8,
+    "elapsed_sec": 0.02894695778377354,
+    "target_min_capacity_ratio": 1.05137569881751
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 8,
+    "elapsed_sec": 0.7967152078635991,
+    "initial_lower_bound": 7,
+    "current_gpu_level": 8,
+    "template_multisets_examined": 153388,
+    "unique_capacities": 11372,
+    "feasibility_states": 33063,
+    "templates": [
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "3+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_8",
+    "repeat": 1
+  },
+  {
+    "point": "D1_balanced_8",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 8,
+    "elapsed_sec": 0.02881379215978086,
+    "target_min_capacity_ratio": 1.05137569881751
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 8,
+    "elapsed_sec": 0.8088499589357525,
+    "initial_lower_bound": 7,
+    "current_gpu_level": 8,
+    "template_multisets_examined": 153388,
+    "unique_capacities": 11372,
+    "feasibility_states": 33063,
+    "templates": [
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "3+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_8",
+    "repeat": 2
+  },
+  {
+    "point": "D1_balanced_16",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 16,
+    "elapsed_sec": 0.08954762504436076,
+    "target_min_capacity_ratio": 1.0088200157701344
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 16,
+    "elapsed_sec": 184.8173184171319,
+    "initial_lower_bound": 15,
+    "current_gpu_level": 16,
+    "template_multisets_examined": 42631674,
+    "unique_capacities": 207383,
+    "feasibility_states": 200000,
+    "templates": [
+      "7",
+      "7",
+      "7",
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        31
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_16",
+    "repeat": 0
+  },
+  {
+    "point": "D1_balanced_16",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 16,
+    "elapsed_sec": 0.08472520904615521,
+    "target_min_capacity_ratio": 1.0088200157701344
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 16,
+    "elapsed_sec": 186.50985433300957,
+    "initial_lower_bound": 15,
+    "current_gpu_level": 16,
+    "template_multisets_examined": 42631674,
+    "unique_capacities": 207383,
+    "feasibility_states": 200000,
+    "templates": [
+      "7",
+      "7",
+      "7",
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        31
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_16",
+    "repeat": 1
+  },
+  {
+    "point": "D1_balanced_16",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 16,
+    "elapsed_sec": 0.09385479195043445,
+    "target_min_capacity_ratio": 1.0088200157701344
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 16,
+    "elapsed_sec": 185.82593966717832,
+    "initial_lower_bound": 15,
+    "current_gpu_level": 16,
+    "template_multisets_examined": 42631674,
+    "unique_capacities": 207383,
+    "feasibility_states": 200000,
+    "templates": [
+      "7",
+      "7",
+      "7",
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1",
+      "1+1+1+1+1+1+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        31
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_16",
+    "repeat": 2
+  },
+  {
+    "point": "D1_balanced_32",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 32,
+    "elapsed_sec": 0.3219915002118796,
+    "target_min_capacity_ratio": 1.002084827994594
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "TIME_LIMIT",
+    "gpu_count": null,
+    "elapsed_sec": 300.00006758398376,
+    "initial_lower_bound": 31,
+    "current_gpu_level": 31,
+    "template_multisets_examined": 51360885,
+    "unique_capacities": 185341,
+    "feasibility_states": 200000,
+    "templates": null,
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": null,
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_32",
+    "repeat": 0
+  },
+  {
+    "point": "D1_balanced_32",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 32,
+    "elapsed_sec": 0.3382388751488179,
+    "target_min_capacity_ratio": 1.002084827994594
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "TIME_LIMIT",
+    "gpu_count": null,
+    "elapsed_sec": 300.0000662091188,
+    "initial_lower_bound": 31,
+    "current_gpu_level": 31,
+    "template_multisets_examined": 49893367,
+    "unique_capacities": 185014,
+    "feasibility_states": 200000,
+    "templates": null,
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": null,
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_32",
+    "repeat": 1
+  },
+  {
+    "point": "D1_balanced_32",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 32,
+    "elapsed_sec": 0.32832270790822804,
+    "target_min_capacity_ratio": 1.002084827994594
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "TIME_LIMIT",
+    "gpu_count": null,
+    "elapsed_sec": 300.00004799989983,
+    "initial_lower_bound": 31,
+    "current_gpu_level": 31,
+    "template_multisets_examined": 53178767,
+    "unique_capacities": 185593,
+    "feasibility_states": 200000,
+    "templates": null,
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": null,
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_balanced_32",
+    "repeat": 2
+  },
+  {
+    "point": "D1_balanced_64",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 64,
+    "elapsed_sec": 1.2194303749129176,
+    "target_min_capacity_ratio": 1.0008177417159057
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_64",
+    "repeat": 0
+  },
+  {
+    "point": "D1_balanced_64",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 64,
+    "elapsed_sec": 1.2116525410674512,
+    "target_min_capacity_ratio": 1.0008177417159057
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_64",
+    "repeat": 1
+  },
+  {
+    "point": "D1_balanced_64",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 64,
+    "elapsed_sec": 1.214227167190984,
+    "target_min_capacity_ratio": 1.0008177417159057
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_64",
+    "repeat": 2
+  },
+  {
+    "point": "D1_balanced_128",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 129,
+    "elapsed_sec": 4.84847562504001,
+    "target_min_capacity_ratio": 1.0023597461233251
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_128",
+    "repeat": 0
+  },
+  {
+    "point": "D1_balanced_128",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 129,
+    "elapsed_sec": 5.001949500059709,
+    "target_min_capacity_ratio": 1.0023597461233251
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_128",
+    "repeat": 1
+  },
+  {
+    "point": "D1_balanced_128",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 129,
+    "elapsed_sec": 5.099369958974421,
+    "target_min_capacity_ratio": 1.0023597461233251
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_128",
+    "repeat": 2
+  },
+  {
+    "point": "D1_balanced_256",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 259,
+    "elapsed_sec": 18.990378166083246,
+    "target_min_capacity_ratio": 1.0012092508228476
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_256",
+    "repeat": 0
+  },
+  {
+    "point": "D1_balanced_256",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 259,
+    "elapsed_sec": 19.043417625129223,
+    "target_min_capacity_ratio": 1.0012092508228476
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_256",
+    "repeat": 1
+  },
+  {
+    "point": "D1_balanced_256",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 259,
+    "elapsed_sec": 19.127869124989957,
+    "target_min_capacity_ratio": 1.0012092508228476
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_balanced_256",
+    "repeat": 2
+  },
+  {
+    "point": "D1_flexible_to_constrained_8",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 10,
+    "elapsed_sec": 0.02679658285342157,
+    "target_min_capacity_ratio": 1.0444115635029272
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 8,
+    "elapsed_sec": 0.2307453330140561,
+    "initial_lower_bound": 8,
+    "current_gpu_level": 8,
+    "template_multisets_examined": 76211,
+    "unique_capacities": 5666,
+    "feasibility_states": 16191,
+    "templates": [
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_8",
+    "repeat": 0
+  },
+  {
+    "point": "D1_flexible_to_constrained_8",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 10,
+    "elapsed_sec": 0.019470082828775048,
+    "target_min_capacity_ratio": 1.0444115635029272
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 8,
+    "elapsed_sec": 0.2285183749627322,
+    "initial_lower_bound": 8,
+    "current_gpu_level": 8,
+    "template_multisets_examined": 76211,
+    "unique_capacities": 5666,
+    "feasibility_states": 16191,
+    "templates": [
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_8",
+    "repeat": 1
+  },
+  {
+    "point": "D1_flexible_to_constrained_8",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 10,
+    "elapsed_sec": 0.019492708845064044,
+    "target_min_capacity_ratio": 1.0444115635029272
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 8,
+    "elapsed_sec": 0.2291329160798341,
+    "initial_lower_bound": 8,
+    "current_gpu_level": 8,
+    "template_multisets_examined": 76211,
+    "unique_capacities": 5666,
+    "feasibility_states": 16191,
+    "templates": [
+      "7",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_8",
+    "repeat": 2
+  },
+  {
+    "point": "D1_flexible_to_constrained_16",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 18,
+    "elapsed_sec": 0.05126354098320007,
+    "target_min_capacity_ratio": 1.00296666018932
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 16,
+    "elapsed_sec": 192.77235583309084,
+    "initial_lower_bound": 16,
+    "current_gpu_level": 16,
+    "template_multisets_examined": 54779479,
+    "unique_capacities": 191264,
+    "feasibility_states": 200000,
+    "templates": [
+      "4+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_16",
+    "repeat": 0
+  },
+  {
+    "point": "D1_flexible_to_constrained_16",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 18,
+    "elapsed_sec": 0.0530862498562783,
+    "target_min_capacity_ratio": 1.00296666018932
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 16,
+    "elapsed_sec": 197.09370770887472,
+    "initial_lower_bound": 16,
+    "current_gpu_level": 16,
+    "template_multisets_examined": 54779479,
+    "unique_capacities": 191264,
+    "feasibility_states": 200000,
+    "templates": [
+      "4+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_16",
+    "repeat": 1
+  },
+  {
+    "point": "D1_flexible_to_constrained_16",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 18,
+    "elapsed_sec": 0.05661866697482765,
+    "target_min_capacity_ratio": 1.00296666018932
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "OPTIMAL",
+    "gpu_count": 16,
+    "elapsed_sec": 194.34071987494826,
+    "initial_lower_bound": 16,
+    "current_gpu_level": 16,
+    "template_multisets_examined": 54779479,
+    "unique_capacities": 191264,
+    "feasibility_states": 200000,
+    "templates": [
+      "4+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+3",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1",
+      "2+2+2+1"
+    ],
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_16",
+    "repeat": 2
+  },
+  {
+    "point": "D1_flexible_to_constrained_32",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 37,
+    "elapsed_sec": 0.15666641690768301,
+    "target_min_capacity_ratio": 1.0029666601893201
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "TIME_LIMIT",
+    "gpu_count": null,
+    "elapsed_sec": 300.0000716249924,
+    "initial_lower_bound": 31,
+    "current_gpu_level": 31,
+    "template_multisets_examined": 51647311,
+    "unique_capacities": 185542,
+    "feasibility_states": 200000,
+    "templates": null,
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": null,
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_32",
+    "repeat": 0
+  },
+  {
+    "point": "D1_flexible_to_constrained_32",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 37,
+    "elapsed_sec": 0.15947262500412762,
+    "target_min_capacity_ratio": 1.0029666601893201
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "TIME_LIMIT",
+    "gpu_count": null,
+    "elapsed_sec": 300.0000645420514,
+    "initial_lower_bound": 31,
+    "current_gpu_level": 31,
+    "template_multisets_examined": 51536584,
+    "unique_capacities": 185445,
+    "feasibility_states": 200000,
+    "templates": null,
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": null,
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_32",
+    "repeat": 1
+  },
+  {
+    "point": "D1_flexible_to_constrained_32",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 37,
+    "elapsed_sec": 0.16134837502613664,
+    "target_min_capacity_ratio": 1.0029666601893201
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "TIME_LIMIT",
+    "gpu_count": null,
+    "elapsed_sec": 300.0010866250377,
+    "initial_lower_bound": 31,
+    "current_gpu_level": 31,
+    "template_multisets_examined": 50625556,
+    "unique_capacities": 185039,
+    "feasibility_states": 200000,
+    "templates": null,
+    "workload_order": [
+      "llama_p2048_o64",
+      "llama_p1024_o128",
+      "gpt2_p512_o512",
+      "gpt2_p64_o64",
+      "vit_base_image",
+      "vgg16_image",
+      "resnet50_image"
+    ],
+    "profile_order": [
+      "7g",
+      "4g",
+      "3g",
+      "2g",
+      "1g"
+    ],
+    "solution_profile_counts": null,
+    "scope": "Exact Stage-1 GPU objective only; no continuity objective or physical placement",
+    "point": "D1_flexible_to_constrained_32",
+    "repeat": 2
+  },
+  {
+    "point": "D1_flexible_to_constrained_64",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 73,
+    "elapsed_sec": 0.6595210409723222,
+    "target_min_capacity_ratio": 1.0048274517666658
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_64",
+    "repeat": 0
+  },
+  {
+    "point": "D1_flexible_to_constrained_64",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 73,
+    "elapsed_sec": 0.7649367081467062,
+    "target_min_capacity_ratio": 1.0048274517666658
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_64",
+    "repeat": 1
+  },
+  {
+    "point": "D1_flexible_to_constrained_64",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 73,
+    "elapsed_sec": 0.5679856659844518,
+    "target_min_capacity_ratio": 1.0048274517666658
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_64",
+    "repeat": 2
+  },
+  {
+    "point": "D1_flexible_to_constrained_128",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 147,
+    "elapsed_sec": 2.166213042102754,
+    "target_min_capacity_ratio": 1.001152786558292
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_128",
+    "repeat": 0
+  },
+  {
+    "point": "D1_flexible_to_constrained_128",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 147,
+    "elapsed_sec": 2.229562875116244,
+    "target_min_capacity_ratio": 1.001152786558292
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_128",
+    "repeat": 1
+  },
+  {
+    "point": "D1_flexible_to_constrained_128",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 147,
+    "elapsed_sec": 2.2522521251812577,
+    "target_min_capacity_ratio": 1.001152786558292
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_128",
+    "repeat": 2
+  },
+  {
+    "point": "D1_flexible_to_constrained_256",
+    "repeat": 0,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 292,
+    "elapsed_sec": 8.511202541878447,
+    "target_min_capacity_ratio": 1.0003232727039844
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_256",
+    "repeat": 0
+  },
+  {
+    "point": "D1_flexible_to_constrained_256",
+    "repeat": 1,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 292,
+    "elapsed_sec": 8.16572479205206,
+    "target_min_capacity_ratio": 1.0003232727039844
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_256",
+    "repeat": 1
+  },
+  {
+    "point": "D1_flexible_to_constrained_256",
+    "repeat": 2,
+    "method": "Affinity-first",
+    "status": "COMPLETED",
+    "gpu_count": 292,
+    "elapsed_sec": 8.33934116596356,
+    "target_min_capacity_ratio": 1.0003232727039844
+  },
+  {
+    "method": "Logical exhaustive",
+    "status": "NOT_RUN_AFTER_TIMEOUT",
+    "point": "D1_flexible_to_constrained_256",
+    "repeat": 2
+  }
+]

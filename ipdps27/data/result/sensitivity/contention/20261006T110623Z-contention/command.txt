@@ -1,0 +1,1 @@
+contention_harness.py --parts catalogcheck --node node1 --gpus 0 --reps 2 --workloads gpt2_p64_o64:1g,llama_p1024_o128:2g

@@ -51,9 +51,9 @@ func DefaultStages() []StageSpec {
 				"llama": 0.05, "gpt2": 0.20, "resnet50": 0.30,
 			},
 			Models: []ModelRuntimeSpec{
-				{Model: "llama", BatchSize: 2, Node: "ampere", HostPort: 10681, Profile: "3g", GPU: "ampere-gpu0"},
-				{Model: "gpt2", BatchSize: 4, Node: "ampere", HostPort: 10682, Profile: "2g", GPU: "ampere-gpu1"},
-				{Model: "resnet50", BatchSize: 8, Node: "rtx1-worker", HostPort: 10683, Profile: "1g", GPU: "rtx1-worker-gpu0"},
+				{Model: "llama", BatchSize: 2, Node: "node1", HostPort: 10681, Profile: "3g", GPU: "node1-gpu0"},
+				{Model: "gpt2", BatchSize: 4, Node: "node1", HostPort: 10682, Profile: "2g", GPU: "node1-gpu1"},
+				{Model: "resnet50", BatchSize: 8, Node: "node2", HostPort: 10683, Profile: "1g", GPU: "node2-gpu0"},
 			},
 		},
 		{
@@ -62,9 +62,9 @@ func DefaultStages() []StageSpec {
 				"llama": 0.08, "gpt2": 0.30, "resnet50": 0.45,
 			},
 			Models: []ModelRuntimeSpec{
-				{Model: "llama", BatchSize: 2, Node: "ampere", HostPort: 10681, Profile: "4g", GPU: "ampere-gpu0"},
-				{Model: "gpt2", BatchSize: 4, Node: "ampere", HostPort: 10682, Profile: "2g", GPU: "ampere-gpu1"},
-				{Model: "resnet50", BatchSize: 8, Node: "rtx1-worker", HostPort: 10683, Profile: "1g", GPU: "rtx1-worker-gpu0"},
+				{Model: "llama", BatchSize: 2, Node: "node1", HostPort: 10681, Profile: "4g", GPU: "node1-gpu0"},
+				{Model: "gpt2", BatchSize: 4, Node: "node1", HostPort: 10682, Profile: "2g", GPU: "node1-gpu1"},
+				{Model: "resnet50", BatchSize: 8, Node: "node2", HostPort: 10683, Profile: "1g", GPU: "node2-gpu0"},
 			},
 		},
 		{
@@ -73,8 +73,8 @@ func DefaultStages() []StageSpec {
 				"llama": 0.04, "gpt2": 0.16, "resnet50": 0.18,
 			},
 			Models: []ModelRuntimeSpec{
-				{Model: "llama", BatchSize: 2, Node: "ampere", HostPort: 10681, Profile: "3g", GPU: "ampere-gpu0"},
-				{Model: "gpt2", BatchSize: 4, Node: "ampere", HostPort: 10682, Profile: "1g", GPU: "ampere-gpu1"},
+				{Model: "llama", BatchSize: 2, Node: "node1", HostPort: 10681, Profile: "3g", GPU: "node1-gpu0"},
+				{Model: "gpt2", BatchSize: 4, Node: "node1", HostPort: 10682, Profile: "1g", GPU: "node1-gpu1"},
 			},
 		},
 		{
@@ -83,9 +83,9 @@ func DefaultStages() []StageSpec {
 				"llama": 0.07, "gpt2": 0.25, "resnet50": 0.35,
 			},
 			Models: []ModelRuntimeSpec{
-				{Model: "llama", BatchSize: 2, Node: "ampere", HostPort: 10681, Profile: "3g", GPU: "ampere-gpu0"},
-				{Model: "gpt2", BatchSize: 4, Node: "ampere", HostPort: 10682, Profile: "2g", GPU: "ampere-gpu1"},
-				{Model: "resnet50", BatchSize: 8, Node: "rtx1-worker", HostPort: 10683, Profile: "1g", GPU: "rtx1-worker-gpu0"},
+				{Model: "llama", BatchSize: 2, Node: "node1", HostPort: 10681, Profile: "3g", GPU: "node1-gpu0"},
+				{Model: "gpt2", BatchSize: 4, Node: "node1", HostPort: 10682, Profile: "2g", GPU: "node1-gpu1"},
+				{Model: "resnet50", BatchSize: 8, Node: "node2", HostPort: 10683, Profile: "1g", GPU: "node2-gpu0"},
 			},
 		},
 	}

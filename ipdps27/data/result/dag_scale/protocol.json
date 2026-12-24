@@ -1,0 +1,19 @@
+{
+  "saved_plan_planner_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "analysis_commit": "85bfcbb31f4145f6a1550e95c0624692f9430792",
+  "saved_plan_directory": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/4.7",
+  "source_results_sha256": "61221aa098b0d551cb97226cfbd2ac02d93f797bcf7d5c9facdccd2274eb444e",
+  "plans_analyzed": 36,
+  "repeats_per_point": 3,
+  "dag_width": "maximum number of primitive actions assigned to one dependency phase",
+  "concurrent_reconfigured_gpus": "maximum distinct physical GPU IDs in one phase among configure_full_template, configure_partial_profile, clear_template, and register_mig_devices actions",
+  "estimated_makespan": "weighted DAG critical path using the median duration of each primitive action type measured on the three-GPU testbed; excludes executor scheduling delay",
+  "duration_logs": [
+    "/Users/weiyiqin/Downloads/OR_sim_planner/k8s-extension-go/experiments/three-gpu-live-20260926/cluster_results/20261006T113814.016358Z/actions.jsonl"
+  ],
+  "duration_log_sha256": {
+    "actions.jsonl": "d565a96cc6d92d5c5c510ed85a83035422d42d0b1af58b2afe549fa414149f7c"
+  },
+  "drain_duration_log": null,
+  "drain_duration_log_sha256": null
+}

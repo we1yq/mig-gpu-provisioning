@@ -1,0 +1,50 @@
+{
+  "action_counts": {
+    "by_category": {
+      "create_instance": 4,
+      "delete_instance": 3,
+      "drain": 3,
+      "other": 1,
+      "reconfiguration": 1,
+      "routing": 7
+    },
+    "by_status": {
+      "completed": 19
+    },
+    "by_type": {
+      "activate_instance_route": 4,
+      "configure_partial_profile": 1,
+      "deactivate_instance_route": 3,
+      "delete_instance": 3,
+      "place_instance": 4,
+      "register_mig_devices": 1,
+      "wait_instance_drain": 3
+    },
+    "total": 19
+  },
+  "capacity_uncertain_events": 3,
+  "finalValidation": {
+    "actualMigSlotCount": 8,
+    "actualRuntimeCount": 8,
+    "expectedMigSlotCount": 8,
+    "expectedRuntimeCount": 8,
+    "extraMigSlots": [],
+    "extraRuntimeBindings": [],
+    "liveBatchFailures": [],
+    "missingMigSlots": [],
+    "missingRuntimeBindings": [],
+    "ok": true
+  },
+  "finalValidationOk": true,
+  "gpu_capacity": 3,
+  "headroom": 1.0,
+  "live_round": 12,
+  "makespan_reason": null,
+  "makespan_seconds": 37.622331,
+  "peak_active_gpu_count": 2.0,
+  "phase": "R12",
+  "planner_makespan_seconds": 0.09941181913018227,
+  "reached_target": true,
+  "run_id": "20261006T113814.016358Z",
+  "trace_round": 15
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "action": "a0013_apply_batch_SLOT-gpu33-4-5-1g",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 607.9899999999999,
+    "required": 613.0030959752321,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu33-4-5-1g",
+      "a0009_patch_batch_config_SLOT-gpu64-6-7-1g",
+      "a0010_apply_batch_SLOT-gpu64-6-7-1g",
+      "a0013_apply_batch_SLOT-gpu33-4-5-1g",
+      "a0016_allocate_gpu_CREATE-gpu98",
+      "a0017_configure_full_template_CREATE-gpu98",
+      "a0018_bind_target_gpu_CREATE-gpu98",
+      "a0024_allocate_gpu_CREATE-gpu99",
+      "a0025_configure_full_template_CREATE-gpu99",
+      "a0026_bind_target_gpu_CREATE-gpu99"
+    ]
+  }
+]

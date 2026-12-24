@@ -4,11 +4,11 @@ import "testing"
 
 func TestObservedRuntimeBatchSizePrefersRuntimeMetrics(t *testing.T) {
 	routes := []map[string]any{{
-		"slotResource":      "or-sim.io/ampere-gpu0-s0-1-1g",
+		"slotResource":      "or-sim.io/node1-gpu0-s0-1-1g",
 		"expectedMigUuid":   "MIG-test",
 		"runtime.batchSize": 32,
 	}}
-	batch, source := observedRuntimeBatchSize(routes, "or-sim.io/ampere-gpu0-s0-1-1g", "MIG-test", 1)
+	batch, source := observedRuntimeBatchSize(routes, "or-sim.io/node1-gpu0-s0-1-1g", "MIG-test", 1)
 	if batch != 32 || source != "runtime-metrics" {
 		t.Fatalf("observed batch = (%d, %q), want (32, runtime-metrics)", batch, source)
 	}

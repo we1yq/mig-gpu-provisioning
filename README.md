@@ -1,68 +1,59 @@
-# MIG GPU Provisioning Artifact
+# SliceWise
 
-This repository contains the release-ready implementation and final data
-needed to inspect and reproduce the SliceWise results.
+SliceWise adjusts NVIDIA MIG partitions as inference demand changes. It finds
+a target allocation using the fewest GPUs, preserves existing replicas where
+possible, and plans how to reach that target while maintaining serving capacity.
 
-## Repository layout
+Code and experiment inputs for **SliceWise: Capacity-Safe Minimum-GPU Reslicing
+for Inference Serving on Multi-Instance GPUs**, accepted at IPDPS.
 
-- `k8s-extension-go/`: Go/Kubernetes control plane, node agent, device plugin,
-  runtime router, model runtime, manifests, and the Python planner service used
-  by the Go control plane.
-- `profile/newest_v3/`: the final three-GPU profile used by the released
-  catalogs. It contains the raw samples, deployment descriptions, runtimes,
-  catalog report, and catalog-generation scripts.
-- `eval/algorithm/`: SliceWise and baseline evaluation implementations.
-- `eval/inputs/`: compact inputs from the final `newest_v3` paper rerun,
-  including the 30/60-minute traces, controlled cases, and scalability cases.
-- `k8s-extension-go/experiments/kpi-2026/`: self-check scripts for the
-  year-2 performance indicators (KPI 3 concurrent training, KPI 9 placement
-  throughput).
+## Try it without a GPU
 
-## Go implementation
-
-The Go module requires Go 1.23.12. To compile and run its unit tests:
+A useful starting point is to rebuild the throughput catalog from the included
+measurements. This shows how the measured performance of each model and MIG
+partition becomes an input to the planner. You need Python 3.10 or later;
+neither Kubernetes nor Gurobi is needed for this step.
 
 ```bash
-cd k8s-extension-go
-go test ./...
+git clone https://github.com/we1yq/mig-gpu-provisioning.git
+cd mig-gpu-provisioning
+python3 -m venv .venv
+source .venv/bin/activate
+pip install PyYAML
+python profiling/build_catalog.py
 ```
 
-The system architecture and component responsibilities are documented in
-`k8s-extension-go/docs/components.md`. A live deployment additionally requires
-Kubernetes, NVIDIA GPUs configured for MIG, the NVIDIA GPU Operator, and a
-working Gurobi installation for the planner service.
+Open `k8s-extension-go/experiments/three-gpu-live/catalog.csv` to see
+the resulting workload, partition, batch-size and throughput entries. The
+script also updates the seven YAML catalogs used by the planner and writes
+`profiling/catalog_report.csv` with the per-GPU measurements.
+It rebuilds these files in place from the supplied samples.
 
-## Final profile
+## Reproduce the paper
 
-`profile/newest_v3` is the only profile included in this release. Rebuild the
-seven workload catalogs from the repository root with:
+Everything for that lives in [`ipdps27/`](ipdps27/) — start with
+[`ipdps27/README.md`](ipdps27/README.md). It's self-contained: redrawing a
+figure from the saved data needs no GPU and no solver, and re-running an
+experiment only needs a Gurobi license.
 
-```bash
-python profile/newest_v3/build_catalog_newest_v3.py
-```
+Fig. 1, 2 and 4 (illustrations) and the IV-F contention/α=0.85 packaging
+are still TODO; see [open items](docs/artifact/OPEN_ITEMS.md) for exactly
+what's missing and [the paper map](docs/artifact/PAPER_MAP.md) for coverage
+of every figure and table.
 
-This updates the YAML catalogs under
-`k8s-extension-go/planner-engine/app/mock/profile-catalogs/` and writes the
-compact CSV catalog used by the live experiment.
+## Find the code and data
+
+- [`k8s-extension-go/`](k8s-extension-go/): Kubernetes controllers, executor,
+  node agent, router and planner service. See [how the components fit together](k8s-extension-go/docs/components.md).
+- [`ipdps27/`](ipdps27/): the paper's algorithms, data, figures and
+  reproduction scripts — see above.
+- [`profiling/`](profiling/): raw profiling measurements and the catalog
+  builder used by the quick start above.
+
+For the complete input list, see the [data manifest](DATA_MANIFEST.md).
+Release preparation tasks are tracked in [open items](docs/artifact/OPEN_ITEMS.md).
 
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
-
-## GPU reconfiguration visibility: migctl
-
-Read exported CRDs without connecting to a cluster:
-
-```bash
-tools/migctl/migctl --file tools/migctl/examples/demo.json status
-tools/migctl/migctl --file tools/migctl/examples/demo.json history
-tools/migctl/migctl --file tools/migctl/examples/demo.json explain demo-plan-12
-```
-
-This personal concept feature includes a [one-page PRD](docs/migctl/PRD.md),
-[5-minute guide](docs/migctl/quickstart.md), and [CRD field mapping](docs/migctl/field-mapping.md).
-The sample is synthetic. Missing evidence stays unknown; target GPU reduction
-is not a measured resource or cost saving. Python 3.9+ is required; JSON uses
-only the standard library, while YAML optionally requires PyYAML.
-
-Run CLI tests with `python3 -m unittest discover -s tools/migctl/tests -v`.
+[Apache License 2.0](LICENSE). External models, traces and Gurobi have their own
+licenses and access requirements.

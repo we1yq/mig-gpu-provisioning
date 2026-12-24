@@ -1,0 +1,9 @@
+method,fraction_changed,attempted,found,mean_temporary_gpu,max_temporary_gpu,mean_changed_hard_gpu,failed,failure_rate
+Bridge-only,0.25,20,0,,,0.35,20,1.0
+Bridge-only,0.5,20,0,,,0.9,20,1.0
+Bridge-only,0.75,20,0,,,1.4,20,1.0
+Bridge-only,1.0,20,0,,,2.0,20,1.0
+SliceWise,0.25,20,13,0.0,0.0,0.35,7,0.35
+SliceWise,0.5,20,5,0.0,0.0,0.9,15,0.75
+SliceWise,0.75,20,1,0.0,0.0,1.4,19,0.95
+SliceWise,1.0,20,0,,,2.0,20,1.0

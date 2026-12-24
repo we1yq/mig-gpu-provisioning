@@ -1,4 +1,4 @@
-# planner-engine built from commit efb5952: catalogs from profile/newest_v3
+# planner-engine built from commit efb5952: catalogs from profiling
 # (wall-clock completion rate); Stage 3 simulator fix from ff44de3.
 ---
 apiVersion: batch/v1

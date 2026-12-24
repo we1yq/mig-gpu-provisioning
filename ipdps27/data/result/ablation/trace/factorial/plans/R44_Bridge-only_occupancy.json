@@ -1,0 +1,22 @@
+[
+  {
+    "time": 0,
+    "occupied": 11
+  },
+  {
+    "time": 0.0,
+    "occupied": 13
+  },
+  {
+    "time": 13.8580425,
+    "occupied": 13
+  },
+  {
+    "time": 30.680170997,
+    "occupied": 13
+  },
+  {
+    "time": 47.502299494,
+    "occupied": 12
+  }
+]

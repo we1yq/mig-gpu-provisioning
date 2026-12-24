@@ -150,7 +150,7 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
 
 
 def catalog_mu(run: Path) -> dict[tuple[str, str, int], float]:
-    name = json.loads((run / "environment.json").read_text()).get("catalog_file") or "catalog_newest_v3.csv"
+    name = json.loads((run / "environment.json").read_text()).get("catalog_file") or "catalog.csv"
     path = HERE / Path(name).name
     return {(r["workload"], r["profile"], int(r["batch"])): float(r["mu"]) for r in csv.DictReader(path.open())}
 

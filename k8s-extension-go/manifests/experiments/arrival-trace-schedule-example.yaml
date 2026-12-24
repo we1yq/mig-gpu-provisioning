@@ -26,7 +26,7 @@ data:
         "resnet50": 500
       },
       "placement": {
-        "nodes": ["ampere"]
+        "nodes": ["node1"]
       },
       "stages": [
         {

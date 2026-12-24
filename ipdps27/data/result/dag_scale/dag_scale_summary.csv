@@ -1,0 +1,13 @@
+scenario,target_gpu,primitive_actions,dag_edges,dag_width,critical_path_actions,concurrent_reconfigured_gpus,estimated_makespan_seconds
+balanced,8,70.0,64.0,18.0,9.0,4.0,27.402965000000005
+balanced,16,144.0,137.0,37.0,13.0,9.0,41.218359
+balanced,32,257.0,231.0,75.0,6.0,18.0,19.0457395
+balanced,64,536.0,498.0,162.0,9.0,40.0,27.402965000000005
+balanced,128,1048.0,979.0,334.0,9.0,80.0,27.402965000000005
+balanced,256,2066.0,1916.0,670.0,9.0,154.0,22.1726195
+flexible_to_constrained,8,116.0,117.0,21.0,13.0,6.0,41.218359
+flexible_to_constrained,16,263.0,283.0,43.0,24.0,12.0,50.01709499999999
+flexible_to_constrained,32,475.0,503.0,85.0,14.0,28.0,44.345239
+flexible_to_constrained,64,952.0,997.0,172.0,66.0,56.0,144.088477
+flexible_to_constrained,128,2033.0,2878.0,375.0,107.0,113.0,232.10639300000025
+flexible_to_constrained,256,4134.0,7994.0,780.0,174.0,225.0,369.1654045000004

@@ -1,0 +1,459 @@
+{
+  "catalog": {
+    "aggregation": "median throughput and median per-run p95 over successful finite-positive measurements",
+    "source_sha256": {
+      "cnn_bench.csv": "cb2183315370a9a9de4821b4dec0aca6cf4c957252606e59c3e493925ec41bc8",
+      "gpt2m_streaming_bench.csv": "3ec295d730c239afb8916b74f9b19fce99eec627e82db0a779553b7749357bfe",
+      "llama32_3b_streaming_bench.csv": "c4ac83052845eb93064fca066be49ecef49b572c4c89fd1576d6129768e81448",
+      "vit_base_bench.csv": "11eaa1c6fc46466f0e839f0c9aa54ed41ae5aa95ffd22165ae356dc88ebb09a7"
+    },
+    "specs": {
+      "gpt2_p512_o512": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          512,
+          512
+        ],
+        {
+          "tpot_ms_p95": 20.0,
+          "ttft_ms_p95": 100.0
+        }
+      ],
+      "gpt2_p64_o64": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          64,
+          64
+        ],
+        {
+          "tpot_ms_p95": 20.0,
+          "ttft_ms_p95": 50.0
+        }
+      ],
+      "llama_p1024_o128": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          1024,
+          128
+        ],
+        {
+          "tpot_ms_p95": 35.0,
+          "ttft_ms_p95": 180.0
+        }
+      ],
+      "llama_p2048_o64": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          2048,
+          64
+        ],
+        {
+          "tpot_ms_p95": 35.0,
+          "ttft_ms_p95": 250.0
+        }
+      ],
+      "resnet50_image": [
+        "cnn_bench.csv",
+        "resnet50",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vgg16_image": [
+        "cnn_bench.csv",
+        "vgg16",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vit_base_image": [
+        "vit_base_bench.csv",
+        "vit-base-patch16-224",
+        null,
+        {
+          "time_ms_p95": 300.0
+        }
+      ]
+    },
+    "version": "multibatch-slo-v1"
+  },
+  "experiment": "4.2_controlled_target_quality",
+  "git_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "gurobi_version": "13.0.1",
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "processor": "arm"
+  },
+  "planner": {
+    "dominance_pruning": false,
+    "profile_compatibility": {
+      "3g_to_4g": true
+    },
+    "stage1_hierarchy": "Gurobi hierarchical multi-objective priorities",
+    "stage1_objectives": [
+      "min_gpu",
+      "min_logical_l1_delta",
+      "max_elastic_slack",
+      "max_remaining_capacity"
+    ],
+    "stage2_layout_catalog": "fragment_free_physical_layouts",
+    "stage2_objective": "exact_workload",
+    "stage3": "capacity-safe effect-aware action DAG"
+  },
+  "repeats": 3,
+  "solver": {
+    "accepted_status": "OPTIMAL",
+    "mip_gap": 0.0,
+    "seed": 1,
+    "stage1_time_limit_s": null,
+    "stage2_time_limit_s": null,
+    "threads": 8
+  },
+  "solves": [
+    {
+      "role": "frozen_source",
+      "scenario_id": "T0_source_industrial",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.10698799998499453,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.008208374958485365,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T0_ours_industrial_r0",
+      "stage1_gpu_count": 17,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0488733749371022,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.0216943328268826,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T0_ours_industrial_r1",
+      "stage1_gpu_count": 17,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.052579292096197605,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023739791940897703,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T0_ours_industrial_r2",
+      "stage1_gpu_count": 17,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04908141610212624,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02196416608057916,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "frozen_source",
+      "scenario_id": "T1_source_industrial",
+      "stage1_gpu_count": 17,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0643264171667397,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.01597216702066362,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T1_ours_industrial_r0",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04703283403068781,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.05778687493875623,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T1_ours_industrial_r1",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.057998582953587174,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.05827229097485542,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T1_ours_industrial_r2",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.052313500083982944,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.05740208411589265,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "frozen_source",
+      "scenario_id": "T2_source_industrial",
+      "stage1_gpu_count": 6,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.07587408320978284,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.006483792094513774,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T2_ours_industrial_r0",
+      "stage1_gpu_count": 21,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.03962679207324982,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02320425002835691,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T2_ours_industrial_r1",
+      "stage1_gpu_count": 21,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04130054195411503,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.022972167003899813,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T2_ours_industrial_r2",
+      "stage1_gpu_count": 21,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.040403249906376004,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023024917114526033,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "frozen_source",
+      "scenario_id": "T3_source_industrial",
+      "stage1_gpu_count": 21,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.05177362496033311,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.015510875033214688,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T3_ours_industrial_r0",
+      "stage1_gpu_count": 6,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06543683400377631,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.0822757079731673,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T3_ours_industrial_r1",
+      "stage1_gpu_count": 6,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06369437486864626,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.06405966589227319,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T3_ours_industrial_r2",
+      "stage1_gpu_count": 6,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.059083708096295595,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.06625525001436472,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "frozen_source",
+      "scenario_id": "T4_source_industrial",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.11237691598944366,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.007218083832412958,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T4_ours_industrial_r0",
+      "stage1_gpu_count": 19,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04112291615456343,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.020509625086560845,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T4_ours_industrial_r1",
+      "stage1_gpu_count": 19,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04117579199373722,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02096433285623789,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T4_ours_industrial_r2",
+      "stage1_gpu_count": 19,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.040608708979561925,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.030822749948129058,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "frozen_source",
+      "scenario_id": "T5_source_industrial",
+      "stage1_gpu_count": 19,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0681928750127554,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.01614258298650384,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T5_ours_industrial_r0",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.039142209105193615,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.038441916927695274,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T5_ours_industrial_r1",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04027512506581843,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.040016207844018936,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target",
+      "scenario_id": "T5_ours_industrial_r2",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.039600291987881064,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.03749908390454948,
+      "stage2_status": "OPTIMAL"
+    }
+  ],
+  "source_construction": "cold-start minimum-GPU SliceWise source; no current-allocation preservation objective",
+  "timestamp_utc": "2026-09-30T14:51:00.982919+00:00"
+}

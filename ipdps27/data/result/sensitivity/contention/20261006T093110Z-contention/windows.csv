@@ -1,0 +1,13 @@
+window,part,condition,layout,clock_lock,target,target_batch,driven,rep,t0,t1,extra
+w001,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,1,1791279090.545,1791279135.547,"neighbours=vision-other-models deployed, not driven"
+w002,layout,vision-other-models,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vgg16;ctn-g1-s1-1g-resnet50;ctn-g1-s2-1g-vgg16;ctn-g1-s3-1g-resnet50;ctn-g1-s4-1g-vgg16;ctn-g1-s5-1g-resnet50,1,1791279138.860,1791279183.865,
+w003,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,1,1791279187.217,1791279232.218,"neighbours=vision-other-models deployed, not driven"
+w004,layout,vision-other-models,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vgg16;ctn-g1-s1-1g-resnet50;ctn-g1-s2-1g-vgg16;ctn-g1-s3-1g-resnet50;ctn-g1-s4-1g-vgg16;ctn-g1-s5-1g-resnet50,1,1791279235.282,1791279280.287,
+w005,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,2,1791279283.516,1791279328.516,"neighbours=vision-other-models deployed, not driven"
+w006,layout,vision-other-models,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vgg16;ctn-g1-s1-1g-resnet50;ctn-g1-s2-1g-vgg16;ctn-g1-s3-1g-resnet50;ctn-g1-s4-1g-vgg16;ctn-g1-s5-1g-resnet50,2,1791279331.803,1791279376.808,
+w007,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,2,1791279380.329,1791279425.330,"neighbours=vision-other-models deployed, not driven"
+w008,layout,vision-other-models,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vgg16;ctn-g1-s1-1g-resnet50;ctn-g1-s2-1g-vgg16;ctn-g1-s3-1g-resnet50;ctn-g1-s4-1g-vgg16;ctn-g1-s5-1g-resnet50,2,1791279428.372,1791279473.376,
+w009,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit,3,1791279476.551,1791279521.552,"neighbours=vision-other-models deployed, not driven"
+w010,layout,vision-other-models,1gx6+1g,,ctn-g1-s6-1g-vit,16,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vgg16;ctn-g1-s1-1g-resnet50;ctn-g1-s2-1g-vgg16;ctn-g1-s3-1g-resnet50;ctn-g1-s4-1g-vgg16;ctn-g1-s5-1g-resnet50,3,1791279524.843,1791279569.848,
+w011,layout,idle,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit,3,1791279573.399,1791279618.400,"neighbours=vision-other-models deployed, not driven"
+w012,layout,vision-other-models,1gx6+1g,,ctn-g1-s6-1g-vit,1,ctn-g1-s6-1g-vit;ctn-g1-s0-1g-vgg16;ctn-g1-s1-1g-resnet50;ctn-g1-s2-1g-vgg16;ctn-g1-s3-1g-resnet50;ctn-g1-s4-1g-vgg16;ctn-g1-s5-1g-resnet50,3,1791279621.453,1791279666.459,

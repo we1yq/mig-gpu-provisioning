@@ -1,0 +1,7 @@
+Error: unable to establish a connection to the specified host: localhost
+Error: Unable to connect to host engine. Host engine connection invalid/disconnected.
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-565d962e-2b15-aaad-cbe0-97c5c4b447ac)
+GPU 1: NVIDIA A100-PCIE-40GB (UUID: GPU-2f76cbca-88aa-4e8e-2fde-65765797dbbb)
+index, pci.bus_id, uuid
+0, 00000000:17:00.0, GPU-565d962e-2b15-aaad-cbe0-97c5c4b447ac
+1, 00000000:65:00.0, GPU-2f76cbca-88aa-4e8e-2fde-65765797dbbb

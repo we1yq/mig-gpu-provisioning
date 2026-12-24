@@ -1,0 +1,940 @@
+{
+  "catalog": {
+    "aggregation": "median throughput and median per-run p95 over successful finite-positive measurements",
+    "source_sha256": {
+      "cnn_bench.csv": "cb2183315370a9a9de4821b4dec0aca6cf4c957252606e59c3e493925ec41bc8",
+      "gpt2m_streaming_bench.csv": "3ec295d730c239afb8916b74f9b19fce99eec627e82db0a779553b7749357bfe",
+      "llama32_3b_streaming_bench.csv": "c4ac83052845eb93064fca066be49ecef49b572c4c89fd1576d6129768e81448",
+      "vit_base_bench.csv": "11eaa1c6fc46466f0e839f0c9aa54ed41ae5aa95ffd22165ae356dc88ebb09a7"
+    },
+    "specs": {
+      "gpt2_p512_o512": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          512,
+          512
+        ],
+        {
+          "tpot_ms_p95": 20.0,
+          "ttft_ms_p95": 100.0
+        }
+      ],
+      "gpt2_p64_o64": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          64,
+          64
+        ],
+        {
+          "tpot_ms_p95": 20.0,
+          "ttft_ms_p95": 50.0
+        }
+      ],
+      "llama_p1024_o128": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          1024,
+          128
+        ],
+        {
+          "tpot_ms_p95": 35.0,
+          "ttft_ms_p95": 180.0
+        }
+      ],
+      "llama_p2048_o64": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          2048,
+          64
+        ],
+        {
+          "tpot_ms_p95": 35.0,
+          "ttft_ms_p95": 250.0
+        }
+      ],
+      "resnet50_image": [
+        "cnn_bench.csv",
+        "resnet50",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vgg16_image": [
+        "cnn_bench.csv",
+        "vgg16",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vit_base_image": [
+        "vit_base_bench.csv",
+        "vit-base-patch16-224",
+        null,
+        {
+          "time_ms_p95": 300.0
+        }
+      ]
+    },
+    "version": "multibatch-slo-v1"
+  },
+  "code_sha256": {
+    "algorithm/baselines/__init__.py": "2cda6950455ecff9f15bc6b6e062e1b3a0e0e2ebaacbc26df566775ed1ebea6e",
+    "algorithm/baselines/affinity_first.py": "7684ba912c1e56d577d5a305b0edb97281f1c87c5ef55bed59d60203545a2c53",
+    "algorithm/baselines/common.py": "791cd649d6d4ae1af790e90767316191d882793a2e34393dffa73771036d4c10",
+    "algorithm/baselines/jormungandr.py": "3bcbee4fe11c730a4ca14f4c6bb681e9f96d17add0e0566a923ee903f6775086",
+    "algorithm/baselines/jormungandr_deployer.py": "e12b8b15a9d7a9b11c0e4c540aac9aa67830cbb4341231e59dbd59010705d779",
+    "algorithm/baselines/jormungandr_migalloc_deployer.py": "63ce794c4dfc5d006be5ce2114fce5d077e5f3684df7301be7b54a95cc801e56",
+    "algorithm/baselines/jormungandr_round.py": "687dd042c427e55b21fcd581b1aea3b5e4a73daef1d869687c5159d6eddf2618",
+    "algorithm/baselines/parvagpu.py": "7137895b3f482c0110dab974c835cb94c212d76110151836f3e32e617dd3e2a6",
+    "algorithm/ours/planner_engine/feasible_options.py": "92bcfc9f150cc9a6f0711fb2677f17197885f6ba297982a51d4ed5dd749335d6",
+    "algorithm/ours/planner_engine/io_utils.py": "91a43759e9e1c35297a9b2880bdee6c33b9612345726d5b3ec1cb64c02d41fda",
+    "algorithm/ours/planner_engine/migrant_core/__init__.py": "02e6448da6740e290f10125dfc0279aef09c1dde8f712ccbccc797ec3f61aaf8",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/__init__.py": "f2b282d3edf684215b726aabebd711dc6d3f80d96b1986d36fb31811b2040f73",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/joint_stage1_stage2_milp.py": "0cc2cb0ff0efcbb819f5e8fcbb99dc9cd7116c274c4fda354e70f5a238241040",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/milp_extraction.py": "d2eae3648566da37aab9071c6f91e05fca72c35475675a5d58bb753fbd4eaa59",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/milp_solver.py": "896bd1178c6a5d72166d506f69d6a921e921b6f51b6dbbf59d27e2d4251e5d84",
+    "algorithm/ours/planner_engine/migrant_core/physical_ids.py": "79d7eab1dca085f714721baa7c5a81e227c951a578529635d0f677b405598188",
+    "algorithm/ours/planner_engine/migrant_core/state.py": "26cbfaf191fb75abb94ca577a98155073f3c88c79039c976f52c22d8cfcd9173",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/__init__.py": "5c82c5af71e930f111ad61f2f411086312b2395af6c859b01f5350acb6b4a538",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/current_guided_builder.py": "672cddc18a474b38d53f13b8e162af4c849e5d77711688e8fa9698fbc564c653",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/exact_milp_builder.py": "6695ff1f9930b15443ca02f2a68c52e2d49661980cd6866d69fdcca1fa6a2dce",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/global_objective.py": "70202617c7bc5c9449e1ec97958ceac8c2f851217bb35f3ba8522a7ad5a58779",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/physical_capacity.py": "40e111002bb64a5c9a6a5b870f5b51ca80fef96bc39f219da2fc7241f6a6fcd5",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/preserve.py": "b6b5dff3b107520b5f48c01ec8fb19b7ead6e78e2208427490710f2671ebd857",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_builder.py": "87f8729efeec406092cf98d4408ce022302c88db856daf3fb4c2c19155922ed4",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_builder_legacy.py": "bcc11aae472694999259e95778fc893f2f16a989ef13251dfb57517d492acad1",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_candidates.py": "03ffd4fb750b27a7a95fc0704d6117c55aad436b0dfef24ff2874f87088f4d0f",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_materialization.py": "4f1dccd92d83f6d803e999a4009fe1f4a7f4e7a57617ef84a48b7b369e100669",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/templates.py": "4bef8987741e2a784adb1fe07b07dd2fc22f6205b404e72717c68cd53fb63838",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/__init__.py": "f1110c9daea26325aa3ded382b06c1a4dc1f907b84fc84c887022ffe5c2b0ec7",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/catalog.py": "c64cf8930581357109de6f293648c40ef0bc67ad4793fbcf0a1cfb5675b45e1c",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/effect_aware_dag.py": "715f40ad86bd1c2e41ae5cb7d54e0ff6f5bf5217ef3daff832cae68f4860f8e2",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/interfaces.py": "ff3746a2875d321e1a0b5ec105cf8de3688246afdc9e94ed167fd8e798b91871",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/__init__.py": "fe76271c31addf491a7655cd9d03883ec159bd247c34a8dd12877697a4eae3bc",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/action_builder.py": "2bd7928a5bdb71934bc61a1a1de56c3427a563f8318bbf0304966af4b63d15b9",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/action_simulator.py": "a927db85ffe98dfd9db04c315b48a599701a65a3a811269324cfaa32ed3d2ce5",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/dag_format.py": "05c66d013e51faf1e6de0ee9964230cdd6445137f71d22657b0d76702b53cb6d",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/partial_reconfig.py": "3c0640768fd3349f8658ddf3af245f7dbb6d0e53787ccddaf20944ce0f47da66",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/physical_lifetimes.py": "5449dfc82cf92d7eb5f63342e03fcd839ffa0500d776294ea7c80349e0153cf3",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/state_diff.py": "0d6e9fb7de15cb81de67c94e70621478f1dd20c811d78ab584dd790978db9dbe",
+    "algorithm/ours/planner_engine/models.py": "2cf58743aa2bd7169e497179c44c85cf92ac045212c018c39812bb855de00ed4",
+    "algorithm/ours/planner_engine/scenario_loader.py": "b307055b6976f9e69d9d6bd19dfee2ed22d66d0b247fc787f74dda0a9ebb671a",
+    "algorithm/ours/planner_engine/stage1_inputs.py": "823de579a1319a3d0548b02dde943b12454105c06d3e32032e217688d64863f6",
+    "algorithm/ours/planner_engine/state_adapter.py": "7c950deb0c14007c73be4c3cf0d60b36c699a9e1c2a1f3f40293e269d8b34fb2",
+    "algorithm/upstream/parvagpu/scripts/bert/file_utils.py": "80b6581160f2b23288c3307e00fd58b24b867f1ba17730a66d94219863cba20a",
+    "algorithm/upstream/parvagpu/scripts/bert/modeling.py": "1ef2e83a1bfb6f354301e0852ed8a846b0bb5b1b2938cf70f08e3d6193972c4a",
+    "algorithm/upstream/parvagpu/scripts/dl_infer_runtime.py": "32198c5815c2c6d3a735ceda22596ebe11a54fa0ae8c37f6c2b860bc2343d92e",
+    "measured_multibatch_catalog.py": "09ba2155955d51e395b749336bc332b473dbb6606020a6a8f2ca2fbb733ee779",
+    "plan_quality_controlled.py": "0c8989680d7a2a4d92fb40daf353d2c8b6490b41a617d5d9e73818c023adb0fe",
+    "run_mixed_public_trace.py": "c3859858b789eb61dbb93e4232f22556923885054d5848b40f6a7d3a22a61175"
+  },
+  "complete": true,
+  "experiment": "mixed_public_trace_pilot",
+  "git_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "gurobi_version": "13.0.1",
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "processor": "arm"
+  },
+  "planner": {
+    "dominance_pruning": false,
+    "profile_compatibility": {
+      "3g_to_4g": true
+    },
+    "stage1_hierarchy": "Gurobi hierarchical multi-objective priorities",
+    "stage1_objectives": [
+      "min_gpu",
+      "min_logical_l1_delta",
+      "max_elastic_slack",
+      "max_remaining_capacity"
+    ],
+    "stage2_layout_catalog": "fragment_free_physical_layouts",
+    "stage2_objective": "exact_workload",
+    "stage3": "capacity-safe effect-aware action DAG"
+  },
+  "solver": {
+    "accepted_status": "OPTIMAL",
+    "mip_gap": 0.0,
+    "seed": 1,
+    "stage1_time_limit_s": null,
+    "stage2_time_limit_s": null,
+    "threads": 8
+  },
+  "solves": [
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R1",
+      "stage1_gpu_count": 50,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.049045874970033765,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.04367479193024337,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R2",
+      "stage1_gpu_count": 12,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.08841929119080305,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.14785824995487928,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R3",
+      "stage1_gpu_count": 16,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.12396549992263317,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02574129099957645,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R4",
+      "stage1_gpu_count": 13,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.05213149986229837,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.030963541939854622,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R5",
+      "stage1_gpu_count": 9,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04191604116931558,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02614591596648097,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R6",
+      "stage1_gpu_count": 9,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.033495666924864054,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.01876587513834238,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R7",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.039893750101327896,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.020507875131443143,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R8",
+      "stage1_gpu_count": 4,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.040856124833226204,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.01145733310841024,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R9",
+      "stage1_gpu_count": 3,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.042001500027254224,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.009023834019899368,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R10",
+      "stage1_gpu_count": 3,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.036626625107601285,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.007056250004097819,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R11",
+      "stage1_gpu_count": 3,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.09805337502621114,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.008393708150833845,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R12",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0419498342089355,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.013138500042259693,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R13",
+      "stage1_gpu_count": 3,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.036886791000142694,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.011224334128201008,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R14",
+      "stage1_gpu_count": 4,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.035681291949003935,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.010191417066380382,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R15",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04187387507408857,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.015506374882534146,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R16",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04421666683629155,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.016011874889954925,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R17",
+      "stage1_gpu_count": 5,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.036047125002369285,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.013005167013034225,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R18",
+      "stage1_gpu_count": 4,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.043987125158309937,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.014885999960824847,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R19",
+      "stage1_gpu_count": 13,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.042616042075678706,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.016411707969382405,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R20",
+      "stage1_gpu_count": 10,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04820316703990102,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02725170785561204,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R21",
+      "stage1_gpu_count": 13,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.044949915958568454,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.022150125121697783,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R22",
+      "stage1_gpu_count": 13,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04894474986940622,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.025349292205646634,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R23",
+      "stage1_gpu_count": 54,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.10816116607747972,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.05023866705596447,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R24",
+      "stage1_gpu_count": 45,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04378804098814726,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.13865308300592005,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R25",
+      "stage1_gpu_count": 13,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04567541601136327,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.10139104095287621,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R26",
+      "stage1_gpu_count": 8,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.05761783407069743,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.03393533383496106,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R27",
+      "stage1_gpu_count": 10,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.03737829206511378,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.018667791970074177,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R28",
+      "stage1_gpu_count": 12,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.07675633300095797,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023010791977867484,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R29",
+      "stage1_gpu_count": 14,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06887470907531679,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.0240835000295192,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R30",
+      "stage1_gpu_count": 16,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.042573208920657635,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.034891834016889334,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R31",
+      "stage1_gpu_count": 11,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04038520809262991,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.03212170791812241,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R32",
+      "stage1_gpu_count": 15,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04893883387558162,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023749415995553136,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R33",
+      "stage1_gpu_count": 15,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04454987496137619,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.026854042196646333,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R34",
+      "stage1_gpu_count": 13,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04729329189285636,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02441266691312194,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R35",
+      "stage1_gpu_count": 10,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.049082583049312234,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.025956458179280162,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R36",
+      "stage1_gpu_count": 14,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.03393337479792535,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.020825332961976528,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R37",
+      "stage1_gpu_count": 8,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.035533125046640635,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.025735958945006132,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R38",
+      "stage1_gpu_count": 9,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.055349166970700026,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.018210416892543435,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R39",
+      "stage1_gpu_count": 9,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0306295829359442,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.018215375021100044,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R40",
+      "stage1_gpu_count": 9,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04017745889723301,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.019395624985918403,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R41",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0362460829783231,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.01831070799380541,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R42",
+      "stage1_gpu_count": 11,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.03831849992275238,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.0172735839150846,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R43",
+      "stage1_gpu_count": 11,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.03763916715979576,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.020576040958985686,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R44",
+      "stage1_gpu_count": 12,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.035867958096787333,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02261620806530118,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R45",
+      "stage1_gpu_count": 14,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.03991704201325774,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.022132124984636903,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R46",
+      "stage1_gpu_count": 7,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.033744582906365395,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.022935542045161128,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R47",
+      "stage1_gpu_count": 10,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04496129206381738,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.01838770881295204,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "chained_target",
+      "scenario_id": "mixed_R48",
+      "stage1_gpu_count": 10,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06530520878732204,
+      "stage1_status": "OPTIMAL",
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02267616707831621,
+      "stage2_status": "OPTIMAL"
+    }
+  ],
+  "timestamp_utc": "2026-09-30T14:57:53.217362+00:00",
+  "trace_provenance": {
+    "aggregation": "per-workload maximum of scaled one-minute request rates within each window",
+    "base_bin_seconds": 60,
+    "burstgpt": {
+      "classes": [
+        "p<=256,o<=128,total<=384",
+        "else p<=1024,o<=512,total<=1536",
+        "else p<=2048,o<=256",
+        "else"
+      ],
+      "day": 30,
+      "download": "https://github.com/HPMLL/BurstGPT/releases/download/v2.0/BurstGPT_without_fails_1.csv",
+      "file": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/results/mixed_public_trace_20260925/BurstGPT_without_fails_1.csv",
+      "mapping": [
+        "gpt2_p64_o64",
+        "gpt2_p512_o512",
+        "llama_p1024_o128",
+        "llama_p2048_o64"
+      ],
+      "note": "Length classes proxy fixed serving cases; original models/token lengths are not replayed.",
+      "selection": "chronological middle observed day, excluding first and last boundary days",
+      "sha256": "a4d068a7113ec0290e74063a1b3447dc6001a30e4298eb313581b71006dda1f4"
+    },
+    "demand_sha256": "9fd93bc4b457620d6b05294e0d3242dd8ba082ec0436eb91d359f25e9cd0c838",
+    "epoch_seconds": 1800,
+    "huawei": {
+      "csv_parts": 200,
+      "day": 30,
+      "download": "https://drive.google.com/file/d/102AFIHkEQHuvG8-hZeWHVFqXeeI-a8xS/view",
+      "excluded_missing_frontend_timestamp": 5180,
+      "file": "/Users/weiyiqin/Downloads/OR_sim_planner/trace_plots/data/huawei2025_region5_requests.zip",
+      "function_key": "funcName/userID/poolName",
+      "mapping": {
+        "resnet50_image": "296/224/pool22-300-128",
+        "vgg16_image": "415/224/pool22-300-128",
+        "vit_base_image": "83/346/pool23-400-256"
+      },
+      "region": 5,
+      "rows": 3443079,
+      "selection": "Keep original ResNet50/VGG16 top-count mapping; replace ViT by seeded random eligible function.",
+      "sha256": "5825f74443cf6e4f5df264f8c94d439fc9eae576399f9786a50ca4cb3316e60d",
+      "source": "https://github.com/sir-lab/data-release/blob/main/README_data_release_2025.md"
+    },
+    "known_window_peaks": true,
+    "mean_demand": {
+      "gpt2_p512_o512": 0.5,
+      "gpt2_p64_o64": 0.5,
+      "llama_p1024_o128": 0.5,
+      "llama_p2048_o64": 0.5,
+      "resnet50_image": 220.0,
+      "vgg16_image": 220.0,
+      "vit_base_image": 220.0
+    },
+    "minute_counts_sha256": "57be3072eea6a6ac59ed31c99a06bbbb12820eb814011e2ae4be39bceecf93b3",
+    "minute_scaled_rates_sha256": "71bd59c879a111d93b9d38b0f092e447cb36311320edaf42c7479636e52d564e",
+    "reference": "rounded group means of maximum SLO-qualified throughput at each workload's smallest feasible profile",
+    "rounds": 48,
+    "scale_factors": {
+      "gpt2_p512_o512": 25.592417061611375,
+      "gpt2_p64_o64": 69.6774193548387,
+      "llama_p1024_o128": 179.253112033195,
+      "llama_p2048_o64": 53.865336658354124,
+      "resnet50_image": 6.731509861938176,
+      "vgg16_image": 107.66355140186914,
+      "vit_base_image": 7356.037151702786
+    },
+    "scaling": "fixed factor per workload; vision means 220 req/s, language means 0.5 req/s",
+    "time_alignment": "relative-day offsets; not co-observed wall-clock traffic",
+    "type": "cross-dataset trace-derived offline window-peak experiment",
+    "vit_replacement": {
+      "candidate_count": 7,
+      "candidate_order": "lexicographic function key",
+      "cv_ddof": 0,
+      "cv_max": 1,
+      "cv_threshold": 0.1,
+      "max_peak_mean": 3,
+      "min_active_fraction": 0.9,
+      "new_function": "83/346/pool23-400-256",
+      "note": "Only ViT randomly sampled; do not describe all three mappings as random.",
+      "numpy_version": "2.4.4",
+      "old_function": "411/301/pool22-300-128",
+      "rng": "numpy.default_rng/PCG64",
+      "seed": 71,
+      "selected_stats": {
+        "active_fraction": 1.0,
+        "cv": 0.36667379730302124,
+        "eligible": true,
+        "peak_mean": 2.7120743034055725,
+        "requests": 2584.0,
+        "selected": true,
+        "zero_bins": 0
+      }
+    },
+    "zero_policy": "retain zeros; no floor, jitter or clipping"
+  }
+}

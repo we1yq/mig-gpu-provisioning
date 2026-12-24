@@ -1,0 +1,15 @@
+{
+  "gpu_rounds": 576,
+  "gpu_hours": 288.0,
+  "edits": 1510,
+  "preserved": 1470,
+  "source_instances": 2209,
+  "pooled_preservation_percent": 66.54594839293799,
+  "expected_section4_3": {
+    "gpu_rounds": 600,
+    "gpu_hours": 300,
+    "edits": 1620,
+    "preserved": 1468,
+    "source_instances": 2262
+  }
+}

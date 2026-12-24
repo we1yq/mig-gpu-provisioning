@@ -14,7 +14,7 @@ spec:
   unit: requests_per_second
   placement:
     nodes:
-      - ampere
+      - node1
   sourceArrival:
     llama: 0
     gpt2: 0
@@ -44,7 +44,7 @@ spec:
   unit: requests_per_second
   placement:
     nodes:
-      - ampere
+      - node1
   sourceArrival:
     llama: 0.05
     gpt2: 0.20
@@ -74,7 +74,7 @@ spec:
   unit: requests_per_second
   placement:
     nodes:
-      - ampere
+      - node1
   sourceArrival:
     llama: 0.08
     gpt2: 0.30
@@ -102,7 +102,7 @@ spec:
   unit: requests_per_second
   placement:
     nodes:
-      - ampere
+      - node1
   sourceArrival:
     llama: 0.04
     gpt2: 0.16

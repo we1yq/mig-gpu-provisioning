@@ -1,0 +1,7 @@
+variant,target_gpu_count_mean,target_gpu_count_n,preservation_rate_mean,preservation_rate_n,placement_edits_mean,placement_edits_n,unguarded_action_count_mean,unguarded_action_count_n,modeled_capacity_deficit_sec_mean,modeled_capacity_deficit_sec_n
+SW,12.0,48,0.7564786501928747,48,31.458333333333332,48,0.0,48,0.0,48
+SW-delta,12.0,48,0.646467049626167,48,39.270833333333336,48,0.0,47,0.0,47
+SW-W-17,12.0,48,0.35265299353802027,48,61.9375,48,0.0,47,0.0,47
+SW-W-29,12.0,48,0.3323803188125296,48,63.458333333333336,48,0.0,47,0.0,47
+SW-W-43,12.0,48,0.346490157922462,48,62.5,48,0.0,46,0.0,46
+SW-C,12.0,48,0.7564786501928747,48,31.458333333333332,48,4.229166666666667,48,2.644567099514668,48

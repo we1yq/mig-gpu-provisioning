@@ -1,0 +1,24 @@
+[
+  {
+    "action": "a0056_deactivate_instance_route_PARTIAL-RECONF-gpu33",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 559.3359999999999,
+    "required": 613.0030959752321,
+    "witness_prefix": [
+      "a0003_patch_batch_config_PRESERVE-SLOT-gpu33-3-4-1g",
+      "a0004_apply_batch_PRESERVE-SLOT-gpu33-3-4-1g",
+      "a0007_patch_batch_config_PRESERVE-SLOT-gpu33-6-7-1g",
+      "a0008_apply_batch_PRESERVE-SLOT-gpu33-6-7-1g",
+      "a0020_allocate_gpu_CREATE-gpu62",
+      "a0021_configure_full_template_CREATE-gpu62",
+      "a0022_bind_target_gpu_CREATE-gpu62",
+      "a0032_allocate_gpu_CREATE-gpu63",
+      "a0033_configure_full_template_CREATE-gpu63",
+      "a0034_bind_target_gpu_CREATE-gpu63",
+      "a0044_allocate_gpu_CREATE-gpu64",
+      "a0045_configure_full_template_CREATE-gpu64",
+      "a0046_bind_target_gpu_CREATE-gpu64",
+      "a0056_deactivate_instance_route_PARTIAL-RECONF-gpu33"
+    ]
+  }
+]

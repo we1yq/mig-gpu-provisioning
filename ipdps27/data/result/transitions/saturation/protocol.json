@@ -1,0 +1,49 @@
+{
+  "planner_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "planner_module": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/algorithm/ours/planner_engine/migrant_core/transition_planner/effect_aware_dag.py",
+  "planner_sha256": "715f40ad86bd1c2e41ae5cb7d54e0ff6f5bf5217ef3daff832cae68f4860f8e2",
+  "trace_inputs": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace/30min/run/targets",
+  "trace_rounds": "R2-R48; R1 is empty-source initialization and is excluded",
+  "saturation_caps": [
+    "N=max(source GPUs,target GPUs)",
+    "N+1"
+  ],
+  "adversarial": {
+    "gpu_count": 16,
+    "hard_gpu_count": 2,
+    "fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "cap": "N (zero spare devices)",
+    "construction": "14 partial-safe 4g+3g to 4g+2g+1g GPUs and two tight 7g to 4g+3g GPUs"
+  },
+  "existing_inventory_total": {
+    "attempted": 165,
+    "found": 165
+  }
+}

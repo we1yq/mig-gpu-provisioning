@@ -9,9 +9,9 @@ from pathlib import Path
 
 
 TARGETS = [
-    ("ampere", "0"),
-    ("ampere", "1"),
-    ("rtx1-worker", "0"),
+    ("node1", "0"),
+    ("node1", "1"),
+    ("node2", "0"),
 ]
 
 SETTINGS = [

@@ -1,0 +1,17 @@
+workload,runtime,profile,batch,round,saturated_seconds,capacity_rps,catalog_mu,factor
+vgg16_image,vgg16-image-node1-gpu0-s4-6-2g,2g,4,3,12,359.333,363.206,0.9893
+vgg16_image,vgg16-image-node1-gpu0-s4-6-2g,2g,4,4,10,361.2,363.206,0.9945
+vgg16_image,vgg16-image-node1-gpu0-s4-6-2g,2g,16,5,16,467.0,474.769,0.9836
+vgg16_image,vgg16-image-node1-gpu0-s4-6-2g,2g,16,7,21,470.857,474.769,0.9918
+vit_base_image,vit-base-image-node1-gpu0-s1-2-1g,1g,1,6,5,44.4,50.028,0.8875
+vit_base_image,vit-base-image-node1-gpu0-s1-2-1g,1g,16,5,30,61.333,63.074,0.9724
+vit_base_image,vit-base-image-node1-gpu0-s1-2-1g,1g,16,8,10,64.0,63.074,1.0147
+vit_base_image,vit-base-image-node1-gpu0-s1-2-1g,1g,16,9,38,61.895,63.074,0.9813
+vit_base_image,vit-base-image-node1-gpu0-s3-4-1g,1g,1,6,5,44.6,50.028,0.8915
+vit_base_image,vit-base-image-node1-gpu0-s3-4-1g,1g,16,5,35,60.343,63.074,0.9567
+vit_base_image,vit-base-image-node1-gpu0-s3-4-1g,1g,16,8,10,64.0,63.074,1.0147
+vit_base_image,vit-base-image-node1-gpu0-s3-4-1g,1g,16,9,38,61.895,63.074,0.9813
+vit_base_image,vit-base-image-node2-gpu0-s5-6-1g,1g,16,2,18,61.167,63.074,0.9698
+vit_base_image,vit-base-image-node2-gpu0-s5-6-1g,1g,16,3,44,61.886,63.074,0.9812
+vit_base_image,vit-base-image-node2-gpu0-s6-7-1g,1g,16,2,18,61.111,63.074,0.9689
+vit_base_image,vit-base-image-node2-gpu0-s6-7-1g,1g,16,3,44,61.545,63.074,0.9758

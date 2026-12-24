@@ -69,9 +69,9 @@ def main() -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run Kubernetes pod-based MIG profile matrix.")
-    parser.add_argument("--node", default="rtx1-worker")
+    parser.add_argument("--node", default="node2")
     parser.add_argument("--node-ip", default="", help="override Kubernetes InternalIP; useful when node addresses are stale")
-    parser.add_argument("--gpu-index", default="0", help="default targets rtx1-worker-gpu0, an A100 with MIG mode enabled")
+    parser.add_argument("--gpu-index", default="0", help="default targets node2-gpu0, an A100 with MIG mode enabled")
     parser.add_argument("--namespace", default="or-sim")
     parser.add_argument("--out-dir", default="profile/current")
     parser.add_argument("--run-id", default="")

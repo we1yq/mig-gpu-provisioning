@@ -258,7 +258,7 @@ def percentile(values: list[float], q: float) -> float:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run one router E2E profile point.")
-    parser.add_argument("--node", default="ampere")
+    parser.add_argument("--node", default="node1")
     parser.add_argument("--node-ip", default="", help="override Kubernetes InternalIP; useful when node addresses are stale")
     parser.add_argument("--gpu-index", default="0")
     parser.add_argument("--namespace", default="or-sim")

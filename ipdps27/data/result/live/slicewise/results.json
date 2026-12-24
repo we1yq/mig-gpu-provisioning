@@ -1,0 +1,22 @@
+{
+  "artifact_validation_ok": true,
+  "completed_rounds": 12,
+  "expected_rounds": 12,
+  "experiment_mode": "e1_continuous_traffic",
+  "failure": "R13 cleanup: kubectl get migactionplans/plan-live-v2-20261006t113814016358z-r13 -n or-sim-exp -o json failed (1): The connection to the server 203.0.113.13:6443 was refused - did you specify the right host or port?",
+  "first_round": 1,
+  "ok": false,
+  "r13_cleanup": {
+    "errors": [
+      "kubectl get migactionplans/plan-live-v2-20261006t113814016358z-r13 -n or-sim-exp -o json failed (1): The connection to the server 203.0.113.13:6443 was refused - did you specify the right host or port?"
+    ],
+    "includedInMeasuredTwelveRoundAggregate": false,
+    "ok": false,
+    "purpose": "explicit-zero-demand-cleanup",
+    "round": 13,
+    "runId": "20261006T113814.016358Z"
+  },
+  "range_run": false,
+  "run_id": "20261006T113814.016358Z",
+  "stage3_variant": "slicewise"
+}

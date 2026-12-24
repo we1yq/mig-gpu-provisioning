@@ -1,0 +1,217 @@
+{
+  "catalog": {
+    "version": "multibatch-slo-v1",
+    "aggregation": "median throughput and median per-run p95 over successful finite-positive measurements",
+    "specs": {
+      "resnet50_image": [
+        "cnn_bench.csv",
+        "resnet50",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vgg16_image": [
+        "cnn_bench.csv",
+        "vgg16",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vit_base_image": [
+        "vit_base_bench.csv",
+        "vit-base-patch16-224",
+        null,
+        {
+          "time_ms_p95": 300.0
+        }
+      ],
+      "gpt2_p64_o64": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          64,
+          64
+        ],
+        {
+          "ttft_ms_p95": 50.0,
+          "tpot_ms_p95": 20.0
+        }
+      ],
+      "gpt2_p512_o512": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          512,
+          512
+        ],
+        {
+          "ttft_ms_p95": 100.0,
+          "tpot_ms_p95": 20.0
+        }
+      ],
+      "llama_p1024_o128": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          1024,
+          128
+        ],
+        {
+          "ttft_ms_p95": 180.0,
+          "tpot_ms_p95": 35.0
+        }
+      ],
+      "llama_p2048_o64": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          2048,
+          64
+        ],
+        {
+          "ttft_ms_p95": 250.0,
+          "tpot_ms_p95": 35.0
+        }
+      ]
+    },
+    "source_sha256": {
+      "cnn_bench.csv": "cb2183315370a9a9de4821b4dec0aca6cf4c957252606e59c3e493925ec41bc8",
+      "gpt2m_streaming_bench.csv": "3ec295d730c239afb8916b74f9b19fce99eec627e82db0a779553b7749357bfe",
+      "llama32_3b_streaming_bench.csv": "c4ac83052845eb93064fca066be49ecef49b572c4c89fd1576d6129768e81448",
+      "vit_base_bench.csv": "11eaa1c6fc46466f0e839f0c9aa54ed41ae5aa95ffd22165ae356dc88ebb09a7"
+    }
+  },
+  "experiment": "4.7_scalability_final",
+  "timestamp_utc": "2026-09-30T15:22:10.740437+00:00",
+  "git_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "gurobi_version": "13.0.1",
+  "solver": {
+    "threads": 8,
+    "seed": 1,
+    "mip_gap": 0.0,
+    "stage1_time_limit_s": null,
+    "stage2_time_limit_s": null,
+    "accepted_status": "OPTIMAL"
+  },
+  "planner": {
+    "stage1_objectives": [
+      "min_gpu",
+      "min_logical_l1_delta",
+      "max_elastic_slack",
+      "max_remaining_capacity"
+    ],
+    "stage1_hierarchy": "Gurobi hierarchical multi-objective priorities",
+    "dominance_pruning": false,
+    "stage2_objective": "exact_workload",
+    "stage2_layout_catalog": "fragment_free_physical_layouts",
+    "profile_compatibility": {
+      "3g_to_4g": true
+    },
+    "stage3": "capacity-safe effect-aware action DAG"
+  },
+  "host": {
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "solves": [],
+  "scenarios": {
+    "balanced": [
+      "base_mix",
+      "scaled_mix"
+    ],
+    "flexible_to_constrained": [
+      "flexible_heavy",
+      "constrained_heavy"
+    ]
+  },
+  "scales": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "repeats": 3,
+  "d2_counts": [
+    7,
+    14,
+    28,
+    56
+  ],
+  "d3_options": [
+    1,
+    2,
+    4,
+    8,
+    "Full"
+  ],
+  "catalog_subset_seed": 71,
+  "exhaustive_limit": 300,
+  "exhaustive_scope": "exact logical GPU minimum, memoized enumeration",
+  "exhaustive_stop_rule": "three repeats at first timeout level; higher levels NOT_RUN",
+  "d3_physical_catalog": "full",
+  "d2_split": "equal per original workload; no adaptive jitter",
+  "source_timing_excluded": true,
+  "audit_timing_excluded": true,
+  "stage3_solver_variables": null,
+  "stage1_conservative_3g_mu": true,
+  "stage1_warm_start": "current allocation",
+  "stage1_objective": [
+    "gpu",
+    "logical_delta",
+    "elastic",
+    "remaining"
+  ],
+  "source_hashes": {
+    "algorithm/ours/planner_engine/migrant_core/__init__.py": "02e6448da6740e290f10125dfc0279aef09c1dde8f712ccbccc797ec3f61aaf8",
+    "algorithm/ours/planner_engine/migrant_core/physical_ids.py": "79d7eab1dca085f714721baa7c5a81e227c951a578529635d0f677b405598188",
+    "algorithm/ours/planner_engine/migrant_core/state.py": "26cbfaf191fb75abb94ca577a98155073f3c88c79039c976f52c22d8cfcd9173",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/__init__.py": "f2b282d3edf684215b726aabebd711dc6d3f80d96b1986d36fb31811b2040f73",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/joint_stage1_stage2_milp.py": "0cc2cb0ff0efcbb819f5e8fcbb99dc9cd7116c274c4fda354e70f5a238241040",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/milp_solver.py": "896bd1178c6a5d72166d506f69d6a921e921b6f51b6dbbf59d27e2d4251e5d84",
+    "algorithm/ours/planner_engine/migrant_core/allocation_optimizer/milp_extraction.py": "d2eae3648566da37aab9071c6f91e05fca72c35475675a5d58bb753fbd4eaa59",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/exact_milp_builder.py": "6695ff1f9930b15443ca02f2a68c52e2d49661980cd6866d69fdcca1fa6a2dce",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_materialization.py": "4f1dccd92d83f6d803e999a4009fe1f4a7f4e7a57617ef84a48b7b369e100669",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/__init__.py": "5c82c5af71e930f111ad61f2f411086312b2395af6c859b01f5350acb6b4a538",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/global_objective.py": "70202617c7bc5c9449e1ec97958ceac8c2f851217bb35f3ba8522a7ad5a58779",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/templates.py": "4bef8987741e2a784adb1fe07b07dd2fc22f6205b404e72717c68cd53fb63838",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_candidates.py": "03ffd4fb750b27a7a95fc0704d6117c55aad436b0dfef24ff2874f87088f4d0f",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/physical_capacity.py": "40e111002bb64a5c9a6a5b870f5b51ca80fef96bc39f219da2fc7241f6a6fcd5",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/current_guided_builder.py": "672cddc18a474b38d53f13b8e162af4c849e5d77711688e8fa9698fbc564c653",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_builder_legacy.py": "bcc11aae472694999259e95778fc893f2f16a989ef13251dfb57517d492acad1",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/preserve.py": "b6b5dff3b107520b5f48c01ec8fb19b7ead6e78e2208427490710f2671ebd857",
+    "algorithm/ours/planner_engine/migrant_core/target_materializer/target_builder.py": "87f8729efeec406092cf98d4408ce022302c88db856daf3fb4c2c19155922ed4",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/catalog.py": "c64cf8930581357109de6f293648c40ef0bc67ad4793fbcf0a1cfb5675b45e1c",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/interfaces.py": "ff3746a2875d321e1a0b5ec105cf8de3688246afdc9e94ed167fd8e798b91871",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/effect_aware_dag.py": "715f40ad86bd1c2e41ae5cb7d54e0ff6f5bf5217ef3daff832cae68f4860f8e2",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/__init__.py": "f1110c9daea26325aa3ded382b06c1a4dc1f907b84fc84c887022ffe5c2b0ec7",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/action_builder.py": "2bd7928a5bdb71934bc61a1a1de56c3427a563f8318bbf0304966af4b63d15b9",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/action_simulator.py": "a927db85ffe98dfd9db04c315b48a599701a65a3a811269324cfaa32ed3d2ce5",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/partial_reconfig.py": "3c0640768fd3349f8658ddf3af245f7dbb6d0e53787ccddaf20944ce0f47da66",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/state_diff.py": "0d6e9fb7de15cb81de67c94e70621478f1dd20c811d78ab584dd790978db9dbe",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/dag_format.py": "05c66d013e51faf1e6de0ee9964230cdd6445137f71d22657b0d76702b53cb6d",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/__init__.py": "fe76271c31addf491a7655cd9d03883ec159bd247c34a8dd12877697a4eae3bc",
+    "algorithm/ours/planner_engine/migrant_core/transition_planner/internal/physical_lifetimes.py": "5449dfc82cf92d7eb5f63342e03fcd839ffa0500d776294ea7c80349e0153cf3"
+  },
+  "complete": true,
+  "validation": {
+    "planner_runs": 63,
+    "all_checks_passed": true,
+    "exhaustive_witnesses_validated": 12,
+    "crossover_status_counts": {
+      "COMPLETED": 36,
+      "OPTIMAL": 12,
+      "TIME_LIMIT": 6,
+      "NOT_RUN_AFTER_TIMEOUT": 18
+    },
+    "source_code_sha256": {
+      "run_scalability_final.py": "bdf4d83a9a7870a5c83d72951a7c2648ba1a819e07961fcc2a4675ae9f6b88cf",
+      "scalability_pilot.py": "24a341e8e5faa129b70a7a7ced97a82ca031dc9b6befcebf2d1cdb1fb6ed627b",
+      "report_scalability_final.py": "339d4305a3e3796c283ab8e66acf7922bb92f8d626e00855662dc1b431631e99"
+    }
+  }
+}

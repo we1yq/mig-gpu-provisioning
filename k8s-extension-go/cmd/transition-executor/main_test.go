@@ -38,7 +38,7 @@ func TestMissingRouteAlreadyDeactivatedAndDrained(t *testing.T) {
 	action := map[string]any{
 		"type":            "deactivate_instance_route",
 		"workload":        "resnet50",
-		"physical_gpu_id": "ampere-gpu0",
+		"physical_gpu_id": "node1-gpu0",
 		"slot":            []any{3, 4, "1g"},
 	}
 	if err := markRouteDrainingForAction(server.URL, action); err != nil {
@@ -57,7 +57,7 @@ func TestDrainPropagatesRouterFailure(t *testing.T) {
 	action := map[string]any{
 		"type":            "wait_instance_drain",
 		"workload":        "resnet50",
-		"physical_gpu_id": "ampere-gpu0",
+		"physical_gpu_id": "node1-gpu0",
 		"slot":            []any{3, 4, "1g"},
 	}
 	if err := waitInstanceDrain(routerURL, action, time.Second); err == nil {
@@ -70,9 +70,9 @@ func TestDrainUsesEndpointInflightBeforeModelAggregate(t *testing.T) {
 		w.Header().Set("Content-Type", "application/json")
 		switch {
 		case r.URL.Path == "/control/routes":
-			_, _ = w.Write([]byte(`{"routes":[{"model":"resnet50","runtimeId":"rt-r50","gpu":"ampere-gpu1","slotResource":"or-sim.io/ampere-gpu1-s1-2-1g"}]}`))
+			_, _ = w.Write([]byte(`{"routes":[{"model":"resnet50","runtimeId":"rt-r50","gpu":"node1-gpu1","slotResource":"or-sim.io/node1-gpu1-s1-2-1g"}]}`))
 		case r.URL.Path == "/routes" && r.URL.Query().Get("runtimeId") == "rt-r50":
-			_, _ = w.Write([]byte(`{"routes":[{"model":"resnet50","runtimeId":"rt-r50","gpu":"ampere-gpu1","slotResource":"or-sim.io/ampere-gpu1-s1-2-1g","endpointInflight":0,"inflight":38,"queued":0}]}`))
+			_, _ = w.Write([]byte(`{"routes":[{"model":"resnet50","runtimeId":"rt-r50","gpu":"node1-gpu1","slotResource":"or-sim.io/node1-gpu1-s1-2-1g","endpointInflight":0,"inflight":38,"queued":0}]}`))
 		default:
 			t.Errorf("unexpected router request: %s %s", r.Method, r.URL.String())
 			w.WriteHeader(http.StatusBadRequest)
@@ -83,7 +83,7 @@ func TestDrainUsesEndpointInflightBeforeModelAggregate(t *testing.T) {
 	action := map[string]any{
 		"type":            "wait_instance_drain",
 		"workload":        "resnet50",
-		"physical_gpu_id": "ampere-gpu1",
+		"physical_gpu_id": "node1-gpu1",
 		"slot":            []any{1, 2, "1g"},
 	}
 	if err := waitInstanceDrain(server.URL, action, time.Second); err != nil {
@@ -104,16 +104,16 @@ func TestExpectedMIGSlotsUsesDisplayIDAndIncludesUnassignedSlots(t *testing.T) {
 		}},
 		"metadata": map[string]any{
 			"display_id_map":  map[string]any{"2": 0},
-			"physical_id_map": map[string]any{"0": "ampere-gpu0"},
+			"physical_id_map": map[string]any{"0": "node1-gpu0"},
 		},
 	}
 
 	got := expectedMIGSlotsFromTargetState(targetState)
 	want := []string{
-		"ampere-gpu0|0|2|2g",
-		"ampere-gpu0|2|3|1g",
-		"ampere-gpu0|3|4|1g",
-		"ampere-gpu0|4|8|3g",
+		"node1-gpu0|0|2|2g",
+		"node1-gpu0|2|3|1g",
+		"node1-gpu0|3|4|1g",
+		"node1-gpu0|4|8|3g",
 	}
 	if len(got) != len(want) {
 		t.Fatalf("expected %d MIG slots, got %d: %#v", len(want), len(got), got)
@@ -127,23 +127,23 @@ func TestExpectedMIGSlotsUsesDisplayIDAndIncludesUnassignedSlots(t *testing.T) {
 
 func TestExpectedRuntimeBindingsIncludeBatchSize(t *testing.T) {
 	targetPlan := map[string]any{"desiredRuntimes": []any{map[string]any{
-		"model": "vit_base", "gpu": "ampere-gpu0", "slotResource": "or-sim.io/ampere-gpu0-s0-1-1g", "batchSize": 32,
+		"model": "vit_base", "gpu": "node1-gpu0", "slotResource": "or-sim.io/node1-gpu0-s0-1-1g", "batchSize": 32,
 	}}}
 	got := expectedRuntimeBindingsFromTargetPlan(targetPlan)
-	if !got["ampere-gpu0|or-sim.io/ampere-gpu0-s0-1-1g|vit_base|batch=32"] {
+	if !got["node1-gpu0|or-sim.io/node1-gpu0-s0-1-1g|vit_base|batch=32"] {
 		t.Fatalf("batch must be part of the expected runtime identity: %#v", got)
 	}
-	if got["ampere-gpu0|or-sim.io/ampere-gpu0-s0-1-1g|vit_base|batch=1"] {
+	if got["node1-gpu0|or-sim.io/node1-gpu0-s0-1-1g|vit_base|batch=1"] {
 		t.Fatalf("unexpected stale-batch match: %#v", got)
 	}
 }
 
 func TestMatchingRuntimeRoutePrefersRuntimeID(t *testing.T) {
 	routes := []any{
-		map[string]any{"runtimeId": "old", "model": "vit_base", "gpu": "ampere-gpu0", "slotResource": "slot-a"},
-		map[string]any{"runtimeId": "target", "model": "vit_base", "gpu": "ampere-gpu0", "slotResource": "slot-a"},
+		map[string]any{"runtimeId": "old", "model": "vit_base", "gpu": "node1-gpu0", "slotResource": "slot-a"},
+		map[string]any{"runtimeId": "target", "model": "vit_base", "gpu": "node1-gpu0", "slotResource": "slot-a"},
 	}
-	route := matchingRuntimeRoute(routes, map[string]any{"runtimeId": "target", "model": "vit_base", "gpu": "ampere-gpu0", "slotResource": "slot-a"})
+	route := matchingRuntimeRoute(routes, map[string]any{"runtimeId": "target", "model": "vit_base", "gpu": "node1-gpu0", "slotResource": "slot-a"})
 	if asString(route["runtimeId"]) != "target" {
 		t.Fatalf("matched route = %#v, want runtimeId target", route)
 	}
@@ -161,12 +161,12 @@ func TestValidateLiveRuntimeBatchesRejectsStaleRuntimeBatch(t *testing.T) {
 		if r.URL.Path != "/routes" {
 			t.Fatalf("unexpected router path %q", r.URL.Path)
 		}
-		_, _ = w.Write([]byte(`{"routes":[{"runtimeId":"vit-a","model":"vit_base","gpu":"ampere-gpu0","slotResource":"slot-a","endpoint":"` + runtime.URL + `"}]}`))
+		_, _ = w.Write([]byte(`{"routes":[{"runtimeId":"vit-a","model":"vit_base","gpu":"node1-gpu0","slotResource":"slot-a","endpoint":"` + runtime.URL + `"}]}`))
 	}))
 	defer router.Close()
 
 	failures := validateLiveRuntimeBatches(router.URL, map[string]any{"desiredRuntimes": []any{map[string]any{
-		"runtimeId": "vit-a", "model": "vit_base", "gpu": "ampere-gpu0", "slotResource": "slot-a", "batchSize": 32,
+		"runtimeId": "vit-a", "model": "vit_base", "gpu": "node1-gpu0", "slotResource": "slot-a", "batchSize": 32,
 	}}})
 	if len(failures) != 1 || intNumber(failures[0]["observedBatchSize"]) != 1 {
 		t.Fatalf("stale live batch must fail validation, got %#v", failures)
@@ -175,19 +175,19 @@ func TestValidateLiveRuntimeBatchesRejectsStaleRuntimeBatch(t *testing.T) {
 
 func TestLogicalThreeGSlotMatchesPhysicalResource(t *testing.T) {
 	expected := slotRequest{GPUIndex: 0, Start: 4, End: 7, Profile: "3g"}
-	resource := "or-sim.io/ampere-gpu0-s4-8-3g"
-	if !slotResourceMatches("ampere-gpu0", resource, expected) {
+	resource := "or-sim.io/node1-gpu0-s4-8-3g"
+	if !slotResourceMatches("node1-gpu0", resource, expected) {
 		t.Fatalf("logical 3g slot must match physical resource %q", resource)
 	}
 
 	action := map[string]any{
 		"workload":        "llama",
-		"physical_gpu_id": "ampere-gpu0",
+		"physical_gpu_id": "node1-gpu0",
 		"slot":            []any{4, 7, "3g"},
 	}
 	route := map[string]any{
 		"model":        "llama",
-		"gpu":          "ampere-gpu0",
+		"gpu":          "node1-gpu0",
 		"slotResource": resource,
 	}
 	if !routeMatchesAction(route, action) {
@@ -202,7 +202,7 @@ func TestValidatePhysicalAcquireLifecycleRejectsDuplicateAcquire(t *testing.T) {
 			Type: "allocate_gpu",
 			Action: map[string]any{
 				"type":            "allocate_gpu",
-				"physical_gpu_id": "ampere-gpu0",
+				"physical_gpu_id": "node1-gpu0",
 			},
 		},
 		{
@@ -210,7 +210,7 @@ func TestValidatePhysicalAcquireLifecycleRejectsDuplicateAcquire(t *testing.T) {
 			Type: "allocate_gpu",
 			Action: map[string]any{
 				"type":            "allocate_gpu",
-				"physical_gpu_id": "ampere-gpu0",
+				"physical_gpu_id": "node1-gpu0",
 			},
 		},
 	}
@@ -226,7 +226,7 @@ func TestValidatePhysicalAcquireLifecycleAllowsReuseAfterReturn(t *testing.T) {
 			Type: "allocate_gpu",
 			Action: map[string]any{
 				"type":            "allocate_gpu",
-				"physical_gpu_id": "ampere-gpu0",
+				"physical_gpu_id": "node1-gpu0",
 			},
 		},
 		{
@@ -234,7 +234,7 @@ func TestValidatePhysicalAcquireLifecycleAllowsReuseAfterReturn(t *testing.T) {
 			Type: "return_gpu",
 			Action: map[string]any{
 				"type":            "return_gpu",
-				"physical_gpu_id": "ampere-gpu0",
+				"physical_gpu_id": "node1-gpu0",
 			},
 		},
 		{
@@ -242,7 +242,7 @@ func TestValidatePhysicalAcquireLifecycleAllowsReuseAfterReturn(t *testing.T) {
 			Type: "allocate_gpu",
 			Action: map[string]any{
 				"type":            "allocate_gpu",
-				"physical_gpu_id": "ampere-gpu0",
+				"physical_gpu_id": "node1-gpu0",
 			},
 		},
 	}
@@ -253,10 +253,10 @@ func TestValidatePhysicalAcquireLifecycleAllowsReuseAfterReturn(t *testing.T) {
 
 func TestActionResourceClaimsAllowIndependentSlotsOnSameGPU(t *testing.T) {
 	first := actionNode{Type: "place_instance", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "slot": []any{0, 1, "1g"}, "workload": "resnet50",
+		"physical_gpu_id": "node1-gpu0", "slot": []any{0, 1, "1g"}, "workload": "resnet50",
 	}}
 	second := actionNode{Type: "activate_instance_route", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "slot": []any{1, 2, "1g"}, "workload": "vgg16",
+		"physical_gpu_id": "node1-gpu0", "slot": []any{1, 2, "1g"}, "workload": "vgg16",
 	}}
 	running := map[string][]actionResourceClaim{"first": actionResourceClaims(first)}
 	if resourceClaimsConflict(actionResourceClaims(second), running) {
@@ -266,10 +266,10 @@ func TestActionResourceClaimsAllowIndependentSlotsOnSameGPU(t *testing.T) {
 
 func TestActionResourceClaimsSerializeSameSlotAcrossActionKinds(t *testing.T) {
 	place := actionNode{Type: "place_instance", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "slot": []any{0, 1, "1g"}, "workload": "resnet50",
+		"physical_gpu_id": "node1-gpu0", "slot": []any{0, 1, "1g"}, "workload": "resnet50",
 	}}
 	route := actionNode{Type: "activate_instance_route", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "slot": []any{0, 1, "1g"}, "workload": "resnet50",
+		"physical_gpu_id": "node1-gpu0", "slot": []any{0, 1, "1g"}, "workload": "resnet50",
 	}}
 	running := map[string][]actionResourceClaim{"place": actionResourceClaims(place)}
 	if !resourceClaimsConflict(actionResourceClaims(route), running) {
@@ -279,10 +279,10 @@ func TestActionResourceClaimsSerializeSameSlotAcrossActionKinds(t *testing.T) {
 
 func TestActionResourceClaimsGPUExclusiveConflictsWithSlots(t *testing.T) {
 	geometry := actionNode{Type: "apply_slots", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0",
+		"physical_gpu_id": "node1-gpu0",
 	}}
 	slot := actionNode{Type: "delete_instance", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "slot": []any{1, 2, "1g"}, "workload": "vgg16",
+		"physical_gpu_id": "node1-gpu0", "slot": []any{1, 2, "1g"}, "workload": "vgg16",
 	}}
 	running := map[string][]actionResourceClaim{"geometry": actionResourceClaims(geometry)}
 	if !resourceClaimsConflict(actionResourceClaims(slot), running) {
@@ -295,10 +295,10 @@ func TestActionResourceClaimsGPUExclusiveConflictsWithSlots(t *testing.T) {
 
 func TestActionResourceClaimsFallbackToGPUExclusiveWithoutSlot(t *testing.T) {
 	malformed := actionNode{Type: "wait_instance_drain", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "workload": "resnet50",
+		"physical_gpu_id": "node1-gpu0", "workload": "resnet50",
 	}}
 	slot := actionNode{Type: "place_instance", Action: map[string]any{
-		"physical_gpu_id": "ampere-gpu0", "slot": []any{1, 2, "1g"}, "workload": "vgg16",
+		"physical_gpu_id": "node1-gpu0", "slot": []any{1, 2, "1g"}, "workload": "vgg16",
 	}}
 	if !resourceClaimsConflict(actionResourceClaims(malformed), map[string][]actionResourceClaim{"slot": actionResourceClaims(slot)}) {
 		t.Fatal("slot-less instance action must conservatively lock the physical GPU")
@@ -333,7 +333,7 @@ func TestProcessesForUUID(t *testing.T) {
 }
 
 func TestNodeAgentRegisteredTargetsRequiresRegisteredResources(t *testing.T) {
-	targets := []allocatableTarget{{Node: "ampere", Resource: "or-sim.io/mig-new"}}
+	targets := []allocatableTarget{{Node: "node1", Resource: "or-sim.io/mig-new"}}
 	body := map[string]any{
 		"expectedResources": []any{"or-sim.io/mig-new"},
 	}
@@ -341,13 +341,13 @@ func TestNodeAgentRegisteredTargetsRequiresRegisteredResources(t *testing.T) {
 	if ready {
 		t.Fatal("expectedResources must not be treated as kubelet registration evidence")
 	}
-	if len(missing) != 1 || missing[0] != "ampere/or-sim.io/mig-new" {
+	if len(missing) != 1 || missing[0] != "node1/or-sim.io/mig-new" {
 		t.Fatalf("unexpected missing targets: %#v", missing)
 	}
 }
 
 func TestNodeAgentRegisteredTargetsAcceptsRefreshRegistration(t *testing.T) {
-	targets := []allocatableTarget{{Node: "ampere", Resource: "or-sim.io/mig-new"}}
+	targets := []allocatableTarget{{Node: "node1", Resource: "or-sim.io/mig-new"}}
 	body := map[string]any{
 		"devicePluginRefresh": map[string]any{
 			"registeredResources": []any{"or-sim.io/mig-new"},
@@ -388,7 +388,7 @@ func TestRuntimeModelSeparatesWorkloadClassFromLoadedModel(t *testing.T) {
 }
 
 func TestDeploymentCPUPlacementEnv(t *testing.T) {
-	rt := system.ModelRuntimeSpec{Model: "llama", Node: "rtx1-worker", HostPort: 18080, Profile: "4g", GPU: "rtx1-worker-gpu0", BatchSize: 1}
+	rt := system.ModelRuntimeSpec{Model: "llama", Node: "node2", HostPort: 18080, Profile: "4g", GPU: "node2-gpu0", BatchSize: 1}
 	envValue := func(dep map[string]any, name string) (string, bool) {
 		spec := asMap(asMap(asMap(dep["spec"])["template"])["spec"])
 		containers, _ := spec["containers"].([]map[string]any)
@@ -430,20 +430,20 @@ func TestRuntimeCPUPlacementForUsesSlotIndex(t *testing.T) {
 		gpu, slot string
 		want      string
 	}{
-		{"ampere-gpu0", "or-sim.io/ampere-gpu0-s0-4-3g", "c0"},
-		{"ampere-gpu0", "or-sim.io/ampere-gpu0-s4-8-3g", "c4"},
-		{"ampere-gpu1", "or-sim.io/ampere-gpu1-s2-4-2g", "c10"},
-		{"ampere-gpu1", "or-sim.io/ampere-gpu1-s6-7-1g", "c14"},
+		{"node1-gpu0", "or-sim.io/node1-gpu0-s0-4-3g", "c0"},
+		{"node1-gpu0", "or-sim.io/node1-gpu0-s4-8-3g", "c4"},
+		{"node1-gpu1", "or-sim.io/node1-gpu1-s2-4-2g", "c10"},
+		{"node1-gpu1", "or-sim.io/node1-gpu1-s6-7-1g", "c14"},
 	}
 	for _, tc := range cases {
-		rt := system.ModelRuntimeSpec{Model: "llama", Node: "ampere", GPU: tc.gpu, SlotResource: tc.slot}
+		rt := system.ModelRuntimeSpec{Model: "llama", Node: "node1", GPU: tc.gpu, SlotResource: tc.slot}
 		got, err := runtimeCPUPlacementFor(cfg, rt)
 		if err != nil || got.Set != tc.want || got.Exclude != "1,33" || got.Frontend != "18,50" {
 			t.Fatalf("%s: placement = %+v, %v; want set %s", tc.slot, got, err, tc.want)
 		}
 	}
 	short := nodeCPUConfig{Pool: []string{"c0"}}
-	if _, err := runtimeCPUPlacementFor(short, system.ModelRuntimeSpec{Model: "llama", Node: "ampere", GPU: "ampere-gpu1", SlotResource: "or-sim.io/ampere-gpu1-s0-4-3g"}); err == nil {
+	if _, err := runtimeCPUPlacementFor(short, system.ModelRuntimeSpec{Model: "llama", Node: "node1", GPU: "node1-gpu1", SlotResource: "or-sim.io/node1-gpu1-s0-4-3g"}); err == nil {
 		t.Fatal("a pool too short for the slot must be an error")
 	}
 	if got, err := runtimeCPUPlacementFor(nodeCPUConfig{}, system.ModelRuntimeSpec{Model: "llama"}); err != nil || got.Set != "" {
@@ -456,7 +456,7 @@ func routePatchRecorder(t *testing.T, patches *[]map[string]any) *httptest.Serve
 		w.Header().Set("Content-Type", "application/json")
 		switch {
 		case r.Method == http.MethodGet && r.URL.Path == "/control/routes":
-			_, _ = w.Write([]byte(`{"routes":[{"model":"llama_p2048_o64","runtimeModel":"llama","promptLen":2048,"runtimeId":"rt-l","endpoint":"http://l:1","gpu":"ampere-gpu0","slotResource":"or-sim.io/ampere-gpu0-s0-4-3g","batchSize":1}]}`))
+			_, _ = w.Write([]byte(`{"routes":[{"model":"llama_p2048_o64","runtimeModel":"llama","promptLen":2048,"runtimeId":"rt-l","endpoint":"http://l:1","gpu":"node1-gpu0","slotResource":"or-sim.io/node1-gpu0-s0-4-3g","batchSize":1}]}`))
 		case r.Method == http.MethodPatch && r.URL.Path == "/control/routes":
 			raw, _ := io.ReadAll(r.Body)
 			var body map[string]any
@@ -474,7 +474,7 @@ func TestDrainAndBatchSyncPatchOnlyChangedFields(t *testing.T) {
 	var patches []map[string]any
 	server := routePatchRecorder(t, &patches)
 	defer server.Close()
-	action := map[string]any{"workload": "llama_p2048_o64", "physical_gpu_id": "ampere-gpu0", "slot": []any{0, 4, "3g"}}
+	action := map[string]any{"workload": "llama_p2048_o64", "physical_gpu_id": "node1-gpu0", "slot": []any{0, 4, "3g"}}
 	if err := markRouteDrainingForAction(server.URL, action); err != nil {
 		t.Fatal(err)
 	}
@@ -502,7 +502,7 @@ func TestDrainAndBatchSyncPatchOnlyChangedFields(t *testing.T) {
 
 func TestMIGRegistrationAndBindingDoNotBlockOtherSlots(t *testing.T) {
 	claim := func(actionType string, slot []any) []actionResourceClaim {
-		action := map[string]any{"physical_gpu_id": "ampere-gpu0"}
+		action := map[string]any{"physical_gpu_id": "node1-gpu0"}
 		if slot != nil {
 			action["slot"] = slot
 		}
@@ -533,16 +533,16 @@ func TestMIGRegistrationAndBindingDoNotBlockOtherSlots(t *testing.T) {
 }
 
 func TestWaitingExclusiveActionReservesItsGPU(t *testing.T) {
-	reserved := map[string]string{"ampere-gpu0": "a0010_configure"}
-	slot := []actionResourceClaim{{physicalID: "ampere-gpu0", kind: resourceSlot, key: "0:4:3g"}}
-	other := []actionResourceClaim{{physicalID: "ampere-gpu1", kind: resourceSlot, key: "0:4:3g"}}
+	reserved := map[string]string{"node1-gpu0": "a0010_configure"}
+	slot := []actionResourceClaim{{physicalID: "node1-gpu0", kind: resourceSlot, key: "0:4:3g"}}
+	other := []actionResourceClaim{{physicalID: "node1-gpu1", kind: resourceSlot, key: "0:4:3g"}}
 	if !claimsReservedGPU(slot, reserved, "a0011_place") {
 		t.Fatal("new action on a reserved GPU must wait")
 	}
 	if claimsReservedGPU(other, reserved, "a0012_place") {
 		t.Fatal("reservation must not affect other GPUs")
 	}
-	if claimsReservedGPU([]actionResourceClaim{{physicalID: "ampere-gpu0", kind: resourceGPUExclusive}}, reserved, "a0010_configure") {
+	if claimsReservedGPU([]actionResourceClaim{{physicalID: "node1-gpu0", kind: resourceGPUExclusive}}, reserved, "a0010_configure") {
 		t.Fatal("the reserving action itself must not be blocked by its reservation")
 	}
 }
@@ -578,13 +578,13 @@ func TestRuntimeContainerPredates(t *testing.T) {
 }
 
 func TestTemporaryCapacityRuntimeResolvesFromExecutionRuntimes(t *testing.T) {
-	target := map[string]any{"model": "vgg16_image", "gpu": "ampere-gpu0", "slotResource": "or-sim.io/ampere-gpu0-s4-6-2g", "profile": "2g", "hostPort": 10685, "batchSize": 16}
-	temp := map[string]any{"model": "resnet50_image", "gpu": "rtx1-worker-gpu0", "slotResource": "or-sim.io/rtx1-worker-gpu0-s0-2-2g", "profile": "2g", "hostPort": 10681, "batchSize": 1}
+	target := map[string]any{"model": "vgg16_image", "gpu": "node1-gpu0", "slotResource": "or-sim.io/node1-gpu0-s4-6-2g", "profile": "2g", "hostPort": 10685, "batchSize": 16}
+	temp := map[string]any{"model": "resnet50_image", "gpu": "node2-gpu0", "slotResource": "or-sim.io/node2-gpu0-s0-2-2g", "profile": "2g", "hostPort": 10681, "batchSize": 1}
 	spec := map[string]any{"summary": map[string]any{
 		"desiredRuntimes":   []any{target},
 		"executionRuntimes": []any{target, temp},
 	}}
-	action := map[string]any{"type": "place_instance", "workload": "resnet50_image", "physical_gpu_id": "rtx1-worker-gpu0", "slot": []any{0, 2, "2g"}}
+	action := map[string]any{"type": "place_instance", "workload": "resnet50_image", "physical_gpu_id": "node2-gpu0", "slot": []any{0, 2, "2g"}}
 	if _, err := targetRuntimeForAction(action, parseRuntimes(spec)); err == nil {
 		t.Fatalf("temporary runtime should not be part of the target runtimes")
 	}
@@ -596,7 +596,7 @@ func TestTemporaryCapacityRuntimeResolvesFromExecutionRuntimes(t *testing.T) {
 	if err != nil {
 		t.Fatalf("temporary runtime not resolved: %v", err)
 	}
-	if rt.HostPort != 10681 || rt.GPU != "rtx1-worker-gpu0" {
+	if rt.HostPort != 10681 || rt.GPU != "node2-gpu0" {
 		t.Fatalf("unexpected runtime %+v", rt)
 	}
 }
@@ -604,10 +604,10 @@ func TestTemporaryCapacityRuntimeResolvesFromExecutionRuntimes(t *testing.T) {
 func TestTargetPhysicalIDsLeaveOutBorrowedGPUs(t *testing.T) {
 	targetState := map[string]any{
 		"gpus":     []any{map[string]any{"gpuId": 1, "instances": []any{}}},
-		"metadata": map[string]any{"physical_id_map": map[string]any{"1": "ampere-gpu1", "1001": "rtx1-worker-gpu0"}},
+		"metadata": map[string]any{"physical_id_map": map[string]any{"1": "node1-gpu1", "1001": "node2-gpu0"}},
 	}
 	got := targetPhysicalIDs(targetState)
-	if !got["ampere-gpu1"] || got["rtx1-worker-gpu0"] || len(got) != 1 {
+	if !got["node1-gpu1"] || got["node2-gpu0"] || len(got) != 1 {
 		t.Fatalf("expected only the target GPU, got %v", got)
 	}
 	if targetPhysicalIDs(map[string]any{}) != nil {

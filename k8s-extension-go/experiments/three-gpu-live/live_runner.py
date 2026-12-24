@@ -38,7 +38,7 @@ DEFAULT_ROUTER_URL = os.environ.get("OR_SIM_ROUTER_URL", "")
 MAX_PHYSICAL_GPUS = 3
 TRAFFIC_SEED = 71
 ROUND_COUNT = 12
-GPU_WORKER_NODES = ("ampere", "rtx1-worker")
+GPU_WORKER_NODES = ("node1", "node2")
 TERMINAL_PHASES = frozenset({"Executed", "Succeeded", "Completed"})
 FAILED_PHASES = frozenset({"Failed", "Blocked", "Error", "Rejected"})
 FORBIDDEN_ACTION_WORDS = frozenset({"blocked", "defer", "deferred", "workload_change"})
@@ -199,7 +199,7 @@ def _int(value: Any, default: int = 0) -> int:
         return default
 
 
-def load_frozen_inputs(root: Path = ROOT, catalog_file: str = "catalog_newest_v3.csv") -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, str]]:
+def load_frozen_inputs(root: Path = ROOT, catalog_file: str = "catalog.csv") -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, str]]:
     """Load and hash the final demand and selected catalog without rewriting them."""
 
     demand_path = root / "selected_demand.csv"
@@ -888,7 +888,7 @@ class RunContext:
     e1_mode: bool = False
     dwell_seconds: float = 30.0
     e1_poll_seconds: float = 0.25
-    catalog_path: str = "catalog_newest_v3.csv"
+    catalog_path: str = "catalog.csv"
 
 
 def make_run_context(args: argparse.Namespace, output_root: Path) -> RunContext:
@@ -911,7 +911,7 @@ def make_run_context(args: argparse.Namespace, output_root: Path) -> RunContext:
             post_target_dwell_seconds=float(args.post_target_dwell_seconds),
             e1_mode=bool(getattr(args, "e1", False)),
             dwell_seconds=float(getattr(args, "dwell_seconds", 30.0)),
-            catalog_path=str(getattr(args, "catalog", "catalog_newest_v3.csv")),
+            catalog_path=str(getattr(args, "catalog", "catalog.csv")),
         )
     run_id = f"run-{time.time_ns()}"
     output_dir = output_root / run_id
@@ -925,7 +925,7 @@ def make_run_context(args: argparse.Namespace, output_root: Path) -> RunContext:
         post_target_dwell_seconds=float(args.post_target_dwell_seconds),
         e1_mode=bool(getattr(args, "e1", False)),
         dwell_seconds=float(getattr(args, "dwell_seconds", 30.0)),
-        catalog_path=str(getattr(args, "catalog", "catalog_newest_v3.csv")),
+        catalog_path=str(getattr(args, "catalog", "catalog.csv")),
     )
 
 
@@ -1302,7 +1302,7 @@ def environment_readiness_errors(environment: Mapping[str, Any]) -> list[str]:
             f"missing={','.join(str(item) for item in _items(image.get('missing_required_tags')))}"
         )
     if image.get("worker_components_ready") is not True:
-        errors.append("mig-node-agent and device-plugin must both be Ready on ampere and rtx1-worker")
+        errors.append("mig-node-agent and device-plugin must both be Ready on node1 and node2")
     if image.get("worker_mirror_pull_verified") is not True:
         errors.append("independent worker mirror-pull evidence is missing for mig-node-agent/device-plugin on both GPU workers")
     if _mapping(environment.get("clock_alignment")).get("status") != "worker_ntp_verified":
@@ -2866,8 +2866,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="E1: first live round; it is deployed from empty and earlier rounds are skipped (default: 1)")
     parser.add_argument("--arrivals", choices=["fixed", "poisson"], default="fixed",
                         help="E1 inter-arrival times: fixed 1/d, or exponential with mean 1/d (default: fixed)")
-    parser.add_argument("--catalog", default="catalog_newest_v3.csv",
-                        help="ledger catalog file in the experiment directory (default: catalog_newest_v3.csv)")
+    parser.add_argument("--catalog", default="catalog.csv",
+                        help="ledger catalog file in the experiment directory (default: catalog.csv)")
     parser.add_argument("--watchdog-seconds", type=float, default=1800.0)
     parser.add_argument("--poll-seconds", type=float, default=2.0)
     parser.add_argument("--start-round", type=int, default=1, help="first live round to execute; default runs from R1")

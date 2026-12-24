@@ -4,49 +4,49 @@ from server import RUNTIME_HOST_PORT_POOL, assign_runtime_host_ports
 def test_runtime_ports_skip_node_services_and_reuse_across_nodes() -> None:
     runtimes = [
         {
-            "node": "ampere",
-            "gpu": "ampere-gpu0",
-            "slotResource": f"or-sim.io/ampere-gpu0-s{i}-{i + 1}-1g",
+            "node": "node1",
+            "gpu": "node1-gpu0",
+            "slotResource": f"or-sim.io/node1-gpu0-s{i}-{i + 1}-1g",
             "model": f"model-{i}",
         }
         for i in range(5)
     ]
     runtimes.append(
         {
-            "node": "rtx1-worker",
-            "gpu": "rtx1-worker-gpu0",
-            "slotResource": "or-sim.io/rtx1-worker-gpu0-s0-1-1g",
+            "node": "node2",
+            "gpu": "node2-gpu0",
+            "slotResource": "or-sim.io/node2-gpu0-s0-1-1g",
             "model": "other-node",
         }
     )
 
     assign_runtime_host_ports(runtimes)
 
-    ampere_ports = [row["hostPort"] for row in runtimes if row["node"] == "ampere"]
-    assert ampere_ports == [RUNTIME_HOST_PORT_POOL[i] for i in range(5)]
-    assert 10684 not in ampere_ports
-    assert 10690 not in ampere_ports
+    node1_ports = [row["hostPort"] for row in runtimes if row["node"] == "node1"]
+    assert node1_ports == [RUNTIME_HOST_PORT_POOL[i] for i in range(5)]
+    assert 10684 not in node1_ports
+    assert 10690 not in node1_ports
     assert runtimes[-1]["hostPort"] == RUNTIME_HOST_PORT_POOL[0]
 
 
 def test_runtime_ports_are_unique_across_gpus_on_same_node() -> None:
     runtimes = [
         {
-            "node": "ampere",
-            "gpu": "ampere-gpu0",
-            "slotResource": "or-sim.io/ampere-gpu0-s0-1-1g",
+            "node": "node1",
+            "gpu": "node1-gpu0",
+            "slotResource": "or-sim.io/node1-gpu0-s0-1-1g",
             "model": "gpt2",
         },
         {
-            "node": "ampere",
-            "gpu": "ampere-gpu1",
-            "slotResource": "or-sim.io/ampere-gpu1-s0-1-1g",
+            "node": "node1",
+            "gpu": "node1-gpu1",
+            "slotResource": "or-sim.io/node1-gpu1-s0-1-1g",
             "model": "gpt2",
         },
         {
-            "node": "ampere",
-            "gpu": "ampere-gpu1",
-            "slotResource": "or-sim.io/ampere-gpu1-s4-8-3g",
+            "node": "node1",
+            "gpu": "node1-gpu1",
+            "slotResource": "or-sim.io/node1-gpu1-s4-8-3g",
             "model": "llama",
         },
     ]

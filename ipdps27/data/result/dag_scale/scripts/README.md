@@ -1,0 +1,1 @@
+Reference copies of the scripts that read/write this folder's data, for convenience. They are **not** run from here. The scripts that actually execute live in `scripts/_shared/` (or `scripts/`) and are invoked via `../../../scripts/run_experiments.py` and `../../../scripts/plot_figures.py` — see `../../../README.md`.

@@ -4,8 +4,8 @@ import "testing"
 
 func TestRepairActionsDeleteRuntimesBeforeClearingAndReturning(t *testing.T) {
 	actions := repairActions([]any{map[string]any{
-		"type": "clear_template_before_available", "physicalGpuId": "rtx1-worker-gpu0",
-		"node": "rtx1-worker", "gpuIndex": 0,
+		"type": "clear_template_before_available", "physicalGpuId": "node2-gpu0",
+		"node": "node2", "gpuIndex": 0,
 	}})
 	if len(actions) != 4 {
 		t.Fatalf("expected delete, clear-binding, clear-template, return; got %#v", actions)
@@ -27,7 +27,7 @@ func TestRepairActionsDeleteRuntimesBeforeClearingAndReturning(t *testing.T) {
 		}
 	}
 	deleteAction := asMap(actions[0]["action"])
-	if asString(deleteAction["physical_gpu_id"]) != "rtx1-worker-gpu0" || deleteAction["slot"] != nil || deleteAction["workload"] != nil {
+	if asString(deleteAction["physical_gpu_id"]) != "node2-gpu0" || deleteAction["slot"] != nil || deleteAction["workload"] != nil {
 		t.Fatalf("repair delete must target every runtime deployment on the GPU: %#v", deleteAction)
 	}
 }

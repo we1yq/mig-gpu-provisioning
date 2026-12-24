@@ -1,0 +1,12 @@
+variant,dag_reached,cases
+SW,True,48
+SW-C,True,48
+SW-O,True,48
+SW-W-17,False,1
+SW-W-17,True,47
+SW-W-29,False,1
+SW-W-29,True,47
+SW-W-43,False,2
+SW-W-43,True,46
+SW-delta,False,1
+SW-delta,True,47

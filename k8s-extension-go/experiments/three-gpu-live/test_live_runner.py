@@ -250,7 +250,7 @@ class RunnerStateTests(unittest.TestCase):
         self.assertEqual(events[-1]["timestamp_source"], "router_upsert_ack")
 
     def test_round_artifact_writer_uses_stable_formal_schemas(self) -> None:
-        runtime_id = "resnet50-image-ampere-gpu0-s0-1-1g"
+        runtime_id = "resnet50-image-node1-gpu0-s0-1-1g"
         terminal = {
             "metadata": {"name": "plan-r1"},
             "spec": {
@@ -258,7 +258,7 @@ class RunnerStateTests(unittest.TestCase):
                 "actionDag": {"nodes": [{
                     "id": "a", "type": "activate_instance_route",
                     "action": {"type": "activate_instance_route", "workload": "resnet50_image",
-                               "physical_gpu_id": "ampere-gpu0", "slot": [0, 1, "1g"]},
+                               "physical_gpu_id": "node1-gpu0", "slot": [0, 1, "1g"]},
                 }]},
             },
             "status": {
@@ -330,10 +330,10 @@ class EnvironmentReadinessTests(unittest.TestCase):
     def test_central_registry_tags_are_queried_once_and_worker_readiness_remains_required(self) -> None:
         pods = [
             self.ready_pod("migrant-local-registry-0", "or-sim-control-plane", "local-registry", "docker://registry"),
-            self.ready_pod("mig-node-agent-ampere", "ampere", "mig-node-agent", "docker://agent-a"),
-            self.ready_pod("mig-node-agent-rtx", "rtx1-worker", "mig-node-agent", "docker://agent-b"),
-            self.ready_pod("slot-device-plugin-ampere", "ampere", "slot-device-plugin", "docker://plugin-a"),
-            self.ready_pod("slot-device-plugin-rtx", "rtx1-worker", "slot-device-plugin", "docker://plugin-b"),
+            self.ready_pod("mig-node-agent-node1", "node1", "mig-node-agent", "docker://agent-a"),
+            self.ready_pod("mig-node-agent-rtx", "node2", "mig-node-agent", "docker://agent-b"),
+            self.ready_pod("slot-device-plugin-node1", "node1", "slot-device-plugin", "docker://plugin-a"),
+            self.ready_pod("slot-device-plugin-rtx", "node2", "slot-device-plugin", "docker://plugin-b"),
         ]
 
         class FakeKube:
@@ -509,7 +509,7 @@ class KubectlBoundaryTests(unittest.TestCase):
 
         demand = [{"round": number, **{key: 1.0 for key in runner.WORKLOAD_KEYS}} for number in range(1, 13)]
         args = SimpleNamespace(
-            controller_names=["planner-controller"], placement_nodes=["ampere"],
+            controller_names=["planner-controller"], placement_nodes=["node1"],
             watchdog_seconds=10.0, poll_seconds=0.0,
         )
         with tempfile.TemporaryDirectory() as directory:

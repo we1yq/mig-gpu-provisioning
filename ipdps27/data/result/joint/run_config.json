@@ -1,0 +1,2918 @@
+{
+  "catalog": {
+    "aggregation": "median throughput and median per-run p95 over successful finite-positive measurements",
+    "source_sha256": {
+      "cnn_bench.csv": "cb2183315370a9a9de4821b4dec0aca6cf4c957252606e59c3e493925ec41bc8",
+      "gpt2m_streaming_bench.csv": "3ec295d730c239afb8916b74f9b19fce99eec627e82db0a779553b7749357bfe",
+      "llama32_3b_streaming_bench.csv": "c4ac83052845eb93064fca066be49ecef49b572c4c89fd1576d6129768e81448",
+      "vit_base_bench.csv": "11eaa1c6fc46466f0e839f0c9aa54ed41ae5aa95ffd22165ae356dc88ebb09a7"
+    },
+    "specs": {
+      "gpt2_p512_o512": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          512,
+          512
+        ],
+        {
+          "tpot_ms_p95": 20.0,
+          "ttft_ms_p95": 100.0
+        }
+      ],
+      "gpt2_p64_o64": [
+        "gpt2m_streaming_bench.csv",
+        "gpt2-medium",
+        [
+          64,
+          64
+        ],
+        {
+          "tpot_ms_p95": 20.0,
+          "ttft_ms_p95": 50.0
+        }
+      ],
+      "llama_p1024_o128": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          1024,
+          128
+        ],
+        {
+          "tpot_ms_p95": 35.0,
+          "ttft_ms_p95": 180.0
+        }
+      ],
+      "llama_p2048_o64": [
+        "llama32_3b_streaming_bench.csv",
+        "Llama-3.2-3B",
+        [
+          2048,
+          64
+        ],
+        {
+          "tpot_ms_p95": 35.0,
+          "ttft_ms_p95": 250.0
+        }
+      ],
+      "resnet50_image": [
+        "cnn_bench.csv",
+        "resnet50",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vgg16_image": [
+        "cnn_bench.csv",
+        "vgg16",
+        null,
+        {
+          "time_ms_p95": 100.0
+        }
+      ],
+      "vit_base_image": [
+        "vit_base_bench.csv",
+        "vit-base-patch16-224",
+        null,
+        {
+          "time_ms_p95": 300.0
+        }
+      ]
+    },
+    "version": "multibatch-slo-v1"
+  },
+  "complete": true,
+  "experiment": "sections_4_4_4_5",
+  "git_commit": "95c94761ab8a2cdec270e44620ba45b4f89b6d0a",
+  "guard_audit": "all topological prefixes, closed-set LP",
+  "gurobi_version": "13.0.1",
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "processor": "arm"
+  },
+  "implementation_revision": "physical-mu-cleanup-v1",
+  "joint_time_limit_s": 600,
+  "planner": {
+    "dominance_pruning": false,
+    "profile_compatibility": {
+      "3g_to_4g": true
+    },
+    "stage1_hierarchy": "Gurobi hierarchical multi-objective priorities",
+    "stage1_objectives": [
+      "min_gpu",
+      "min_logical_l1_delta",
+      "max_elastic_slack",
+      "max_remaining_capacity"
+    ],
+    "stage2_layout_catalog": "fragment_free_physical_layouts",
+    "stage2_objective": "exact_workload",
+    "stage3": "capacity-safe effect-aware action DAG"
+  },
+  "random_materialization_seeds": [
+    17,
+    29,
+    43
+  ],
+  "round_numbering": "R1-R15",
+  "scale_calibration": {
+    "S128": {
+      "history": [
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 34,
+          "scale": 2.0
+        },
+        {
+          "gpu": 67,
+          "scale": 4.0
+        },
+        {
+          "gpu": 133,
+          "scale": 8.0
+        },
+        {
+          "gpu": 67,
+          "scale": 4.0
+        },
+        {
+          "gpu": 100,
+          "scale": 6.0
+        },
+        {
+          "gpu": 117,
+          "scale": 7.0
+        },
+        {
+          "gpu": 125,
+          "scale": 7.5
+        },
+        {
+          "gpu": 129,
+          "scale": 7.75
+        },
+        {
+          "gpu": 127,
+          "scale": 7.625
+        },
+        {
+          "gpu": 127,
+          "scale": 7.6875
+        },
+        {
+          "gpu": 128,
+          "scale": 7.71875
+        }
+      ],
+      "scale": 7.71875,
+      "target_gpu": 128
+    },
+    "S16": {
+      "history": [
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 9,
+          "scale": 0.5
+        },
+        {
+          "gpu": 14,
+          "scale": 0.75
+        },
+        {
+          "gpu": 16,
+          "scale": 0.875
+        }
+      ],
+      "scale": 0.875,
+      "target_gpu": 16
+    },
+    "S256": {
+      "history": [
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 34,
+          "scale": 2.0
+        },
+        {
+          "gpu": 67,
+          "scale": 4.0
+        },
+        {
+          "gpu": 133,
+          "scale": 8.0
+        },
+        {
+          "gpu": 265,
+          "scale": 16.0
+        },
+        {
+          "gpu": 133,
+          "scale": 8.0
+        },
+        {
+          "gpu": 199,
+          "scale": 12.0
+        },
+        {
+          "gpu": 232,
+          "scale": 14.0
+        },
+        {
+          "gpu": 248,
+          "scale": 15.0
+        },
+        {
+          "gpu": 256,
+          "scale": 15.5
+        }
+      ],
+      "scale": 15.5,
+      "target_gpu": 256
+    },
+    "S32": {
+      "history": [
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 34,
+          "scale": 2.0
+        },
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 26,
+          "scale": 1.5
+        },
+        {
+          "gpu": 30,
+          "scale": 1.75
+        },
+        {
+          "gpu": 32,
+          "scale": 1.875
+        }
+      ],
+      "scale": 1.875,
+      "target_gpu": 32
+    },
+    "S64": {
+      "history": [
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 34,
+          "scale": 2.0
+        },
+        {
+          "gpu": 67,
+          "scale": 4.0
+        },
+        {
+          "gpu": 34,
+          "scale": 2.0
+        },
+        {
+          "gpu": 51,
+          "scale": 3.0
+        },
+        {
+          "gpu": 59,
+          "scale": 3.5
+        },
+        {
+          "gpu": 63,
+          "scale": 3.75
+        },
+        {
+          "gpu": 65,
+          "scale": 3.875
+        },
+        {
+          "gpu": 64,
+          "scale": 3.8125
+        }
+      ],
+      "scale": 3.8125,
+      "target_gpu": 64
+    },
+    "S8": {
+      "history": [
+        {
+          "gpu": 17,
+          "scale": 1.0
+        },
+        {
+          "gpu": 9,
+          "scale": 0.5
+        },
+        {
+          "gpu": 5,
+          "scale": 0.25
+        },
+        {
+          "gpu": 7,
+          "scale": 0.375
+        },
+        {
+          "gpu": 9,
+          "scale": 0.4375
+        },
+        {
+          "gpu": 8,
+          "scale": 0.40625
+        }
+      ],
+      "scale": 0.40625,
+      "target_gpu": 8
+    }
+  },
+  "solver": {
+    "accepted_status": "OPTIMAL",
+    "mip_gap": 0.0,
+    "seed": 1,
+    "stage1_time_limit_s": null,
+    "stage2_time_limit_s": null,
+    "threads": 8
+  },
+  "solves": [
+    {
+      "role": "target_or_source",
+      "scenario_id": "T0_r0_SW",
+      "stage1_gpu_count": 17,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.40131841599941254,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.030357541982084513,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 20,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.6486360419075936,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 27,
+      "fix_gpu_count": false,
+      "gpu_count": 17,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 83,
+      "layout_count": 16,
+      "max_gpu_count": 20,
+      "mig_layout_preserve": 27,
+      "mig_placement_edits": 56,
+      "mig_preserve": 27,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1447,
+      "num_vars": 20720,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 17.0,
+          "objective_count": 1,
+          "objective_value": 17.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -27.0,
+          "objective_count": 2,
+          "objective_value": -27.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 56,
+      "role": "joint",
+      "scenario_id": "T0",
+      "selected_layouts": {
+        "0": "1+1+2+1+1+1",
+        "1": "1+1+1+1+1+1+1",
+        "2": "1+1+2+3",
+        "3": "2+2+3",
+        "4": "1+1+1+1+1+1+1",
+        "5": "1+1+2+3",
+        "6": "2+2+2+1",
+        "7": "1+1+2+2+1",
+        "8": "2+2+1+1+1",
+        "9": "2+1+1+2+1",
+        "12": "1+1+2+3",
+        "13": "1+1+1+1+1+1+1",
+        "14": "2+2+1+1+1",
+        "15": "2+2+3",
+        "16": "2+2+2+1",
+        "17": "2+2+1+1+1",
+        "18": "2+2+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 27,
+      "source_workload_placements": 27,
+      "structural_edits": 112,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 83
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T0_r1_SW",
+      "stage1_gpu_count": 17,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06309633399359882,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023509416030719876,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 20,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.6273802081122994,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 27,
+      "fix_gpu_count": false,
+      "gpu_count": 17,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 83,
+      "layout_count": 16,
+      "max_gpu_count": 20,
+      "mig_layout_preserve": 27,
+      "mig_placement_edits": 56,
+      "mig_preserve": 27,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1447,
+      "num_vars": 20720,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 17.0,
+          "objective_count": 1,
+          "objective_value": 17.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -27.0,
+          "objective_count": 2,
+          "objective_value": -27.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 56,
+      "role": "joint",
+      "scenario_id": "T0",
+      "selected_layouts": {
+        "0": "1+1+2+1+1+1",
+        "1": "1+1+1+1+1+1+1",
+        "2": "1+1+2+3",
+        "3": "2+2+3",
+        "4": "1+1+1+1+1+1+1",
+        "5": "1+1+2+3",
+        "6": "2+2+2+1",
+        "7": "1+1+2+2+1",
+        "8": "2+2+1+1+1",
+        "9": "2+1+1+2+1",
+        "12": "1+1+2+3",
+        "13": "1+1+1+1+1+1+1",
+        "14": "2+2+1+1+1",
+        "15": "2+2+3",
+        "16": "2+2+2+1",
+        "17": "2+2+1+1+1",
+        "18": "2+2+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 27,
+      "source_workload_placements": 27,
+      "structural_edits": 112,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 83
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T0_r2_SW",
+      "stage1_gpu_count": 17,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.05060849990695715,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.021559500135481358,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 20,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.7732850830070674,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 27,
+      "fix_gpu_count": false,
+      "gpu_count": 17,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 83,
+      "layout_count": 16,
+      "max_gpu_count": 20,
+      "mig_layout_preserve": 27,
+      "mig_placement_edits": 56,
+      "mig_preserve": 27,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1447,
+      "num_vars": 20720,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 17.0,
+          "objective_count": 1,
+          "objective_value": 17.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -27.0,
+          "objective_count": 2,
+          "objective_value": -27.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 56,
+      "role": "joint",
+      "scenario_id": "T0",
+      "selected_layouts": {
+        "0": "1+1+2+1+1+1",
+        "1": "1+1+1+1+1+1+1",
+        "2": "1+1+2+3",
+        "3": "2+2+3",
+        "4": "1+1+1+1+1+1+1",
+        "5": "1+1+2+3",
+        "6": "2+2+2+1",
+        "7": "1+1+2+2+1",
+        "8": "2+2+1+1+1",
+        "9": "2+1+1+2+1",
+        "12": "1+1+2+3",
+        "13": "1+1+1+1+1+1+1",
+        "14": "2+2+1+1+1",
+        "15": "2+2+3",
+        "16": "2+2+2+1",
+        "17": "2+2+1+1+1",
+        "18": "2+2+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 27,
+      "source_workload_placements": 27,
+      "structural_edits": 112,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 83
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T1_r0_SW",
+      "stage1_gpu_count": 5,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.07739066705107689,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.07411020901054144,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 17,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.224662167020142,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 25,
+      "fix_gpu_count": false,
+      "gpu_count": 5,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 29,
+      "layout_count": 16,
+      "max_gpu_count": 8,
+      "mig_layout_preserve": 27,
+      "mig_placement_edits": 57,
+      "mig_preserve": 27,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1231,
+      "num_vars": 17612,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 5.0,
+          "objective_count": 1,
+          "objective_value": 5.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -25.0,
+          "objective_count": 2,
+          "objective_value": -25.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 61,
+      "role": "joint",
+      "scenario_id": "T1",
+      "selected_layouts": {
+        "1": "1+1+2+3",
+        "4": "1+1+1+1+3",
+        "5": "1+1+1+1+1+1+1",
+        "6": "1+1+1+1+2+1",
+        "15": "1+1+1+1+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 82,
+      "source_workload_placements": 82,
+      "structural_edits": 118,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 29
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T1_r1_SW",
+      "stage1_gpu_count": 5,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.048945457907393575,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.05677250004373491,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 17,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.0462778331711888,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 25,
+      "fix_gpu_count": false,
+      "gpu_count": 5,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 29,
+      "layout_count": 16,
+      "max_gpu_count": 8,
+      "mig_layout_preserve": 27,
+      "mig_placement_edits": 57,
+      "mig_preserve": 27,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1231,
+      "num_vars": 17612,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 5.0,
+          "objective_count": 1,
+          "objective_value": 5.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -25.0,
+          "objective_count": 2,
+          "objective_value": -25.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 61,
+      "role": "joint",
+      "scenario_id": "T1",
+      "selected_layouts": {
+        "1": "1+1+2+3",
+        "4": "1+1+1+1+3",
+        "5": "1+1+1+1+1+1+1",
+        "6": "1+1+1+1+2+1",
+        "15": "1+1+1+1+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 82,
+      "source_workload_placements": 82,
+      "structural_edits": 118,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 29
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T1_r2_SW",
+      "stage1_gpu_count": 5,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04729850008152425,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.06192474998533726,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 17,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.0293508330360055,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 25,
+      "fix_gpu_count": false,
+      "gpu_count": 5,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 29,
+      "layout_count": 16,
+      "max_gpu_count": 8,
+      "mig_layout_preserve": 27,
+      "mig_placement_edits": 57,
+      "mig_preserve": 27,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1231,
+      "num_vars": 17612,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 5.0,
+          "objective_count": 1,
+          "objective_value": 5.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -25.0,
+          "objective_count": 2,
+          "objective_value": -25.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 61,
+      "role": "joint",
+      "scenario_id": "T1",
+      "selected_layouts": {
+        "1": "1+1+2+3",
+        "4": "1+1+1+1+3",
+        "5": "1+1+1+1+1+1+1",
+        "6": "1+1+1+1+2+1",
+        "15": "1+1+1+1+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 82,
+      "source_workload_placements": 82,
+      "structural_edits": 118,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 29
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T2_r0_SW",
+      "stage1_gpu_count": 21,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.05286024999804795,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.058931166073307395,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 24,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.7060718748252839,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 17,
+      "fix_gpu_count": false,
+      "gpu_count": 21,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 87,
+      "layout_count": 16,
+      "max_gpu_count": 24,
+      "mig_layout_preserve": 20,
+      "mig_placement_edits": 76,
+      "mig_preserve": 20,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1735,
+      "num_vars": 24864,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 21.0,
+          "objective_count": 1,
+          "objective_value": 21.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -17.0,
+          "objective_count": 2,
+          "objective_value": -17.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 82,
+      "role": "joint",
+      "scenario_id": "T2",
+      "selected_layouts": {
+        "0": "1+1+2+3",
+        "1": "1+1+2+2+1",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+2+1",
+        "4": "1+1+1+1+3",
+        "5": "2+2+2+1",
+        "6": "2+2+2+1",
+        "8": "2+2+2+1",
+        "9": "2+2+2+1",
+        "10": "2+2+2+1",
+        "11": "2+2+2+1",
+        "12": "2+2+2+1",
+        "13": "2+2+2+1",
+        "14": "2+2+2+1",
+        "15": "2+2+2+1",
+        "17": "2+2+2+1",
+        "19": "2+2+2+1",
+        "20": "2+2+3",
+        "21": "2+2+2+1",
+        "22": "2+2+2+1",
+        "23": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 29,
+      "source_workload_placements": 29,
+      "structural_edits": 158,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 87
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T2_r1_SW",
+      "stage1_gpu_count": 21,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04187324992381036,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023643541848286986,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 24,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.6463496249634773,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 17,
+      "fix_gpu_count": false,
+      "gpu_count": 21,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 87,
+      "layout_count": 16,
+      "max_gpu_count": 24,
+      "mig_layout_preserve": 20,
+      "mig_placement_edits": 76,
+      "mig_preserve": 20,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1735,
+      "num_vars": 24864,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 21.0,
+          "objective_count": 1,
+          "objective_value": 21.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -17.0,
+          "objective_count": 2,
+          "objective_value": -17.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 82,
+      "role": "joint",
+      "scenario_id": "T2",
+      "selected_layouts": {
+        "0": "1+1+2+3",
+        "1": "1+1+2+2+1",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+2+1",
+        "4": "1+1+1+1+3",
+        "5": "2+2+2+1",
+        "6": "2+2+2+1",
+        "8": "2+2+2+1",
+        "9": "2+2+2+1",
+        "10": "2+2+2+1",
+        "11": "2+2+2+1",
+        "12": "2+2+2+1",
+        "13": "2+2+2+1",
+        "14": "2+2+2+1",
+        "15": "2+2+2+1",
+        "17": "2+2+2+1",
+        "19": "2+2+2+1",
+        "20": "2+2+3",
+        "21": "2+2+2+1",
+        "22": "2+2+2+1",
+        "23": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 29,
+      "source_workload_placements": 29,
+      "structural_edits": 158,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 87
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T2_r2_SW",
+      "stage1_gpu_count": 21,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.050137416925281286,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.023597541032359004,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 24,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.6673962089698762,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 17,
+      "fix_gpu_count": false,
+      "gpu_count": 21,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 87,
+      "layout_count": 16,
+      "max_gpu_count": 24,
+      "mig_layout_preserve": 20,
+      "mig_placement_edits": 76,
+      "mig_preserve": 20,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1735,
+      "num_vars": 24864,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 21.0,
+          "objective_count": 1,
+          "objective_value": 21.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -17.0,
+          "objective_count": 2,
+          "objective_value": -17.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 82,
+      "role": "joint",
+      "scenario_id": "T2",
+      "selected_layouts": {
+        "0": "1+1+2+3",
+        "1": "1+1+2+2+1",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+2+1",
+        "4": "1+1+1+1+3",
+        "5": "2+2+2+1",
+        "6": "2+2+2+1",
+        "8": "2+2+2+1",
+        "9": "2+2+2+1",
+        "10": "2+2+2+1",
+        "11": "2+2+2+1",
+        "12": "2+2+2+1",
+        "13": "2+2+2+1",
+        "14": "2+2+2+1",
+        "15": "2+2+2+1",
+        "17": "2+2+2+1",
+        "19": "2+2+2+1",
+        "20": "2+2+3",
+        "21": "2+2+2+1",
+        "22": "2+2+2+1",
+        "23": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 29,
+      "source_workload_placements": 29,
+      "structural_edits": 158,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 87
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T3_r0_SW",
+      "stage1_gpu_count": 6,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06053041690029204,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.06944733299314976,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 21,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.2829775419086218,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 13,
+      "fix_gpu_count": false,
+      "gpu_count": 6,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 22,
+      "layout_count": 16,
+      "max_gpu_count": 9,
+      "mig_layout_preserve": 19,
+      "mig_placement_edits": 65,
+      "mig_preserve": 19,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1519,
+      "num_vars": 21756,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 6.0,
+          "objective_count": 1,
+          "objective_value": 6.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -13.0,
+          "objective_count": 2,
+          "objective_value": -13.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 77,
+      "role": "joint",
+      "scenario_id": "T3",
+      "selected_layouts": {
+        "3": "2+2+3",
+        "5": "2+1+1+3",
+        "7": "2+2+3",
+        "8": "2+1+1+3",
+        "10": "2+1+1+2+1",
+        "13": "4+2+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 81,
+      "source_workload_placements": 81,
+      "structural_edits": 142,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 22
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T3_r1_SW",
+      "stage1_gpu_count": 6,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06022766721434891,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.06652616709470749,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 21,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.2755039168987423,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 13,
+      "fix_gpu_count": false,
+      "gpu_count": 6,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 22,
+      "layout_count": 16,
+      "max_gpu_count": 9,
+      "mig_layout_preserve": 19,
+      "mig_placement_edits": 65,
+      "mig_preserve": 19,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1519,
+      "num_vars": 21756,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 6.0,
+          "objective_count": 1,
+          "objective_value": 6.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -13.0,
+          "objective_count": 2,
+          "objective_value": -13.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 77,
+      "role": "joint",
+      "scenario_id": "T3",
+      "selected_layouts": {
+        "3": "2+2+3",
+        "5": "2+1+1+3",
+        "7": "2+2+3",
+        "8": "2+1+1+3",
+        "10": "2+1+1+2+1",
+        "13": "4+2+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 81,
+      "source_workload_placements": 81,
+      "structural_edits": 142,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 22
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T3_r2_SW",
+      "stage1_gpu_count": 6,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.06743191601708531,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.0664781250525266,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 21,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.28038216708228,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 13,
+      "fix_gpu_count": false,
+      "gpu_count": 6,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 22,
+      "layout_count": 16,
+      "max_gpu_count": 9,
+      "mig_layout_preserve": 19,
+      "mig_placement_edits": 65,
+      "mig_preserve": 19,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1519,
+      "num_vars": 21756,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 6.0,
+          "objective_count": 1,
+          "objective_value": 6.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -13.0,
+          "objective_count": 2,
+          "objective_value": -13.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 77,
+      "role": "joint",
+      "scenario_id": "T3",
+      "selected_layouts": {
+        "3": "2+2+3",
+        "5": "2+1+1+3",
+        "7": "2+2+3",
+        "8": "2+1+1+3",
+        "10": "2+1+1+2+1",
+        "13": "4+2+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 81,
+      "source_workload_placements": 81,
+      "structural_edits": 142,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 22
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T4_r0_SW",
+      "stage1_gpu_count": 19,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.047760084038600326,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.022898042108863592,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 22,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.2780217910185456,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 39,
+      "fix_gpu_count": false,
+      "gpu_count": 19,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 75,
+      "layout_count": 16,
+      "max_gpu_count": 22,
+      "mig_layout_preserve": 39,
+      "mig_placement_edits": 36,
+      "mig_preserve": 39,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1591,
+      "num_vars": 22792,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 19.0,
+          "objective_count": 1,
+          "objective_value": 19.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -39.0,
+          "objective_count": 2,
+          "objective_value": -39.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 36,
+      "role": "joint",
+      "scenario_id": "T4",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "1+1+1+1+1+1+1",
+        "5": "2+2+3",
+        "6": "1+1+1+1+1+1+1",
+        "7": "2+2+3",
+        "8": "2+2+3",
+        "9": "2+2+3",
+        "10": "2+2+3",
+        "11": "2+2+3",
+        "12": "2+2+3",
+        "13": "2+2+3",
+        "14": "2+2+3",
+        "17": "2+2+3",
+        "18": "2+2+3",
+        "19": "2+2+3",
+        "20": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 39,
+      "source_workload_placements": 39,
+      "structural_edits": 72,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 75
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T4_r1_SW",
+      "stage1_gpu_count": 19,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.054894750006496906,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.027568666962906718,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 22,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.3873400420416147,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 39,
+      "fix_gpu_count": false,
+      "gpu_count": 19,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 75,
+      "layout_count": 16,
+      "max_gpu_count": 22,
+      "mig_layout_preserve": 39,
+      "mig_placement_edits": 36,
+      "mig_preserve": 39,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1591,
+      "num_vars": 22792,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 19.0,
+          "objective_count": 1,
+          "objective_value": 19.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -39.0,
+          "objective_count": 2,
+          "objective_value": -39.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 36,
+      "role": "joint",
+      "scenario_id": "T4",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "1+1+1+1+1+1+1",
+        "5": "2+2+3",
+        "6": "1+1+1+1+1+1+1",
+        "7": "2+2+3",
+        "8": "2+2+3",
+        "9": "2+2+3",
+        "10": "2+2+3",
+        "11": "2+2+3",
+        "12": "2+2+3",
+        "13": "2+2+3",
+        "14": "2+2+3",
+        "17": "2+2+3",
+        "18": "2+2+3",
+        "19": "2+2+3",
+        "20": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 39,
+      "source_workload_placements": 39,
+      "structural_edits": 72,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 75
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T4_r2_SW",
+      "stage1_gpu_count": 19,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04792675003409386,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02088824985548854,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 22,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.2675028750672936,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 39,
+      "fix_gpu_count": false,
+      "gpu_count": 19,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 75,
+      "layout_count": 16,
+      "max_gpu_count": 22,
+      "mig_layout_preserve": 39,
+      "mig_placement_edits": 36,
+      "mig_preserve": 39,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1591,
+      "num_vars": 22792,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 19.0,
+          "objective_count": 1,
+          "objective_value": 19.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -39.0,
+          "objective_count": 2,
+          "objective_value": -39.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 36,
+      "role": "joint",
+      "scenario_id": "T4",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "1+1+1+1+1+1+1",
+        "5": "2+2+3",
+        "6": "1+1+1+1+1+1+1",
+        "7": "2+2+3",
+        "8": "2+2+3",
+        "9": "2+2+3",
+        "10": "2+2+3",
+        "11": "2+2+3",
+        "12": "2+2+3",
+        "13": "2+2+3",
+        "14": "2+2+3",
+        "17": "2+2+3",
+        "18": "2+2+3",
+        "19": "2+2+3",
+        "20": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 39,
+      "source_workload_placements": 39,
+      "structural_edits": 72,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 75
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T5_r0_SW",
+      "stage1_gpu_count": 7,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04000495816580951,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.03828987502492964,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 19,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.0330359998624772,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 30,
+      "fix_gpu_count": false,
+      "gpu_count": 7,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 39,
+      "layout_count": 16,
+      "max_gpu_count": 10,
+      "mig_layout_preserve": 35,
+      "mig_placement_edits": 48,
+      "mig_preserve": 35,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1375,
+      "num_vars": 19684,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 7.0,
+          "objective_count": 1,
+          "objective_value": 7.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -30.0,
+          "objective_count": 2,
+          "objective_value": -30.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 58,
+      "role": "joint",
+      "scenario_id": "T5",
+      "selected_layouts": {
+        "1": "2+2+1+1+1",
+        "3": "2+2+1+1+1",
+        "9": "1+1+1+1+1+1+1",
+        "10": "1+1+1+1+3",
+        "16": "2+1+1+1+1+1",
+        "17": "1+1+2+3",
+        "18": "1+1+1+1+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 79,
+      "source_workload_placements": 79,
+      "structural_edits": 106,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 39
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T5_r1_SW",
+      "stage1_gpu_count": 7,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04017720790579915,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.03906770795583725,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 19,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.0699759169947356,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 30,
+      "fix_gpu_count": false,
+      "gpu_count": 7,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 39,
+      "layout_count": 16,
+      "max_gpu_count": 10,
+      "mig_layout_preserve": 35,
+      "mig_placement_edits": 48,
+      "mig_preserve": 35,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1375,
+      "num_vars": 19684,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 7.0,
+          "objective_count": 1,
+          "objective_value": 7.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -30.0,
+          "objective_count": 2,
+          "objective_value": -30.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 58,
+      "role": "joint",
+      "scenario_id": "T5",
+      "selected_layouts": {
+        "1": "2+2+1+1+1",
+        "3": "2+2+1+1+1",
+        "9": "1+1+1+1+1+1+1",
+        "10": "1+1+1+1+3",
+        "16": "2+1+1+1+1+1",
+        "17": "1+1+2+3",
+        "18": "1+1+1+1+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 79,
+      "source_workload_placements": 79,
+      "structural_edits": 106,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 39
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "T5_r2_SW",
+      "stage1_gpu_count": 7,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04399370797909796,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.04120183293707669,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 19,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.160466041881591,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 30,
+      "fix_gpu_count": false,
+      "gpu_count": 7,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 39,
+      "layout_count": 16,
+      "max_gpu_count": 10,
+      "mig_layout_preserve": 35,
+      "mig_placement_edits": 48,
+      "mig_preserve": 35,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1375,
+      "num_vars": 19684,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 7.0,
+          "objective_count": 1,
+          "objective_value": 7.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -30.0,
+          "objective_count": 2,
+          "objective_value": -30.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 58,
+      "role": "joint",
+      "scenario_id": "T5",
+      "selected_layouts": {
+        "1": "2+2+1+1+1",
+        "3": "2+2+1+1+1",
+        "9": "1+1+1+1+1+1+1",
+        "10": "1+1+1+1+3",
+        "16": "2+1+1+1+1+1",
+        "17": "1+1+2+3",
+        "18": "1+1+1+1+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 79,
+      "source_workload_placements": 79,
+      "structural_edits": 106,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 39
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S8_source",
+      "stage1_gpu_count": 4,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.036921167047694325,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": 0.0,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.005689790938049555,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S8_r0_SW",
+      "stage1_gpu_count": 8,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.059101416962221265,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.02367212506942451,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 11,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 0.43609033385291696,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 21,
+      "fix_gpu_count": false,
+      "gpu_count": 8,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 39,
+      "layout_count": 16,
+      "max_gpu_count": 11,
+      "mig_layout_preserve": 21,
+      "mig_placement_edits": 18,
+      "mig_preserve": 21,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 799,
+      "num_vars": 11396,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 8.0,
+          "objective_count": 1,
+          "objective_value": 8.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -21.0,
+          "objective_count": 2,
+          "objective_value": -21.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 18,
+      "role": "joint",
+      "scenario_id": "S8",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "2+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "2+1+1+3",
+        "8": "2+2+2+1",
+        "9": "2+1+1+3",
+        "10": "1+1+1+1+2+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 21,
+      "source_workload_placements": 21,
+      "structural_edits": 36,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 39
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S16_source",
+      "stage1_gpu_count": 7,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.04646870796568692,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": 0.0,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.007522666826844215,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S16_r0_SW",
+      "stage1_gpu_count": 16,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.08398545905947685,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.024463375099003315,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 19,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 1.3337280000559986,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 36,
+      "fix_gpu_count": false,
+      "gpu_count": 16,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 74,
+      "layout_count": 16,
+      "max_gpu_count": 19,
+      "mig_layout_preserve": 36,
+      "mig_placement_edits": 38,
+      "mig_preserve": 36,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 1375,
+      "num_vars": 19684,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 16.0,
+          "objective_count": 1,
+          "objective_value": 16.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -36.0,
+          "objective_count": 2,
+          "objective_value": -36.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 38,
+      "role": "joint",
+      "scenario_id": "S16",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "2+1+1+3",
+        "5": "1+1+1+1+3",
+        "6": "1+1+1+1+3",
+        "7": "2+2+3",
+        "8": "2+1+1+3",
+        "11": "1+1+2+3",
+        "12": "1+1+2+3",
+        "13": "2+1+1+1+1+1",
+        "15": "2+1+1+3",
+        "16": "1+1+2+3",
+        "17": "1+1+1+1+3",
+        "18": "2+1+1+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 36,
+      "source_workload_placements": 36,
+      "structural_edits": 76,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 74
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S32_source",
+      "stage1_gpu_count": 14,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.07008641585707664,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": 0.0,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.014722790801897645,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S32_r0_SW",
+      "stage1_gpu_count": 32,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.07375191687606275,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.04241554206237197,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 35,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 3.155273416079581,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 70,
+      "fix_gpu_count": false,
+      "gpu_count": 32,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 149,
+      "layout_count": 16,
+      "max_gpu_count": 35,
+      "mig_layout_preserve": 70,
+      "mig_placement_edits": 79,
+      "mig_preserve": 70,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 2527,
+      "num_vars": 36260,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 32.0,
+          "objective_count": 1,
+          "objective_value": 32.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -70.0,
+          "objective_count": 2,
+          "objective_value": -70.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 79,
+      "role": "joint",
+      "scenario_id": "S32",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "2+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "1+1+1+1+3",
+        "5": "2+1+1+3",
+        "6": "1+1+1+1+3",
+        "7": "1+1+1+1+3",
+        "8": "1+1+1+1+1+1+1",
+        "9": "1+1+2+3",
+        "10": "2+1+1+3",
+        "11": "2+2+3",
+        "12": "1+1+1+1+3",
+        "13": "1+1+1+1+1+1+1",
+        "14": "2+2+2+1",
+        "15": "2+2+2+1",
+        "16": "1+1+2+1+1+1",
+        "17": "2+2+2+1",
+        "18": "2+2+2+1",
+        "19": "2+2+1+1+1",
+        "21": "2+2+2+1",
+        "22": "2+2+2+1",
+        "23": "1+1+2+2+1",
+        "24": "2+2+2+1",
+        "26": "2+1+1+1+1+1",
+        "27": "2+2+3",
+        "28": "2+1+1+2+1",
+        "29": "1+1+1+1+2+1",
+        "30": "2+2+3",
+        "31": "2+1+1+2+1",
+        "33": "2+1+1+3",
+        "34": "2+2+3"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 70,
+      "source_workload_placements": 70,
+      "structural_edits": 158,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 149
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S64_source",
+      "stage1_gpu_count": 26,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.07125975005328655,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": 0.0,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.024070292012766004,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S64_r0_SW",
+      "stage1_gpu_count": 64,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.1241873330436647,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.08996441680938005,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 67,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 12.191133625106886,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 131,
+      "fix_gpu_count": false,
+      "gpu_count": 64,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 296,
+      "layout_count": 16,
+      "max_gpu_count": 67,
+      "mig_layout_preserve": 131,
+      "mig_placement_edits": 166,
+      "mig_preserve": 131,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 4831,
+      "num_vars": 69412,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 64.0,
+          "objective_count": 1,
+          "objective_value": 64.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -131.0,
+          "objective_count": 2,
+          "objective_value": -131.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 166,
+      "role": "joint",
+      "scenario_id": "S64",
+      "selected_layouts": {
+        "0": "1+1+1+1+3",
+        "1": "1+1+1+1+1+1+1",
+        "2": "2+2+2+1",
+        "3": "1+1+1+1+3",
+        "4": "1+1+1+1+3",
+        "5": "1+1+1+1+3",
+        "6": "1+1+1+1+3",
+        "7": "1+1+1+1+3",
+        "8": "1+1+1+1+3",
+        "9": "1+1+1+1+3",
+        "10": "1+1+1+1+3",
+        "11": "1+1+1+1+3",
+        "12": "1+1+1+1+3",
+        "13": "1+1+1+1+3",
+        "14": "1+1+1+1+3",
+        "15": "1+1+1+1+3",
+        "16": "1+1+1+1+3",
+        "17": "1+1+1+1+1+1+1",
+        "18": "1+1+1+1+3",
+        "19": "1+1+1+1+3",
+        "20": "1+1+1+1+3",
+        "21": "1+1+1+1+3",
+        "22": "1+1+1+1+3",
+        "23": "1+1+1+1+3",
+        "24": "1+1+1+1+3",
+        "25": "1+1+1+1+3",
+        "26": "2+1+1+3",
+        "27": "2+2+2+1",
+        "28": "2+2+3",
+        "29": "2+2+2+1",
+        "30": "1+1+2+3",
+        "31": "1+1+2+2+1",
+        "32": "1+1+2+2+1",
+        "33": "2+2+2+1",
+        "34": "2+1+1+3",
+        "35": "2+2+2+1",
+        "36": "1+1+2+3",
+        "37": "2+2+2+1",
+        "38": "2+2+2+1",
+        "39": "1+1+2+3",
+        "40": "1+1+2+2+1",
+        "41": "2+2+3",
+        "42": "2+1+1+2+1",
+        "43": "1+1+2+2+1",
+        "44": "2+2+2+1",
+        "45": "2+2+1+1+1",
+        "46": "2+1+1+2+1",
+        "47": "2+1+1+1+1+1",
+        "48": "2+2+3",
+        "51": "2+2+3",
+        "52": "2+2+1+1+1",
+        "53": "1+1+1+1+2+1",
+        "54": "2+2+1+1+1",
+        "56": "2+2+1+1+1",
+        "57": "2+1+1+2+1",
+        "58": "1+1+2+3",
+        "59": "2+2+2+1",
+        "60": "2+2+2+1",
+        "61": "2+1+1+2+1",
+        "62": "2+2+2+1",
+        "63": "2+2+3",
+        "64": "2+2+2+1",
+        "65": "2+1+1+3",
+        "66": "2+2+2+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 132,
+      "source_workload_placements": 132,
+      "structural_edits": 332,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 296
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S128_source",
+      "stage1_gpu_count": 52,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.09351258398965001,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": 0.0,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.052870834013447165,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S128_r0_SW",
+      "stage1_gpu_count": 128,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.0976235419511795,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.12569995899684727,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 131,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 42.25080591603182,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 257,
+      "fix_gpu_count": false,
+      "gpu_count": 128,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 594,
+      "layout_count": 16,
+      "max_gpu_count": 131,
+      "mig_layout_preserve": 261,
+      "mig_placement_edits": 333,
+      "mig_preserve": 261,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 9439,
+      "num_vars": 135716,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 128.0,
+          "objective_count": 1,
+          "objective_value": 128.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -257.0,
+          "objective_count": 2,
+          "objective_value": -257.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 341,
+      "role": "joint",
+      "scenario_id": "S128",
+      "selected_layouts": {
+        "0": "1+1+1+1+1+1+1",
+        "1": "1+1+1+1+3",
+        "2": "1+1+1+1+3",
+        "3": "1+1+1+1+3",
+        "4": "2+2+3",
+        "5": "1+1+1+1+3",
+        "6": "1+1+1+1+3",
+        "7": "1+1+1+1+3",
+        "8": "1+1+1+1+3",
+        "9": "1+1+1+1+3",
+        "10": "1+1+1+1+3",
+        "11": "1+1+1+1+3",
+        "12": "1+1+1+1+3",
+        "13": "1+1+1+1+3",
+        "14": "1+1+1+1+3",
+        "15": "1+1+1+1+3",
+        "16": "1+1+1+1+3",
+        "17": "1+1+1+1+3",
+        "18": "1+1+1+1+3",
+        "19": "1+1+1+1+3",
+        "20": "1+1+1+1+3",
+        "21": "1+1+1+1+3",
+        "22": "1+1+1+1+3",
+        "23": "1+1+1+1+3",
+        "24": "1+1+1+1+3",
+        "25": "1+1+1+1+3",
+        "26": "1+1+1+1+3",
+        "27": "1+1+1+1+3",
+        "28": "1+1+1+1+3",
+        "29": "1+1+1+1+3",
+        "30": "1+1+1+1+3",
+        "31": "1+1+1+1+3",
+        "32": "1+1+1+1+3",
+        "33": "1+1+1+1+3",
+        "34": "1+1+1+1+3",
+        "35": "1+1+1+1+3",
+        "36": "1+1+1+1+3",
+        "37": "1+1+1+1+3",
+        "38": "1+1+1+1+3",
+        "39": "1+1+1+1+1+1+1",
+        "40": "2+2+3",
+        "41": "1+1+1+1+3",
+        "42": "1+1+1+1+3",
+        "43": "1+1+1+1+3",
+        "44": "1+1+1+1+3",
+        "45": "1+1+1+1+3",
+        "46": "1+1+1+1+3",
+        "47": "1+1+1+1+3",
+        "48": "1+1+1+1+3",
+        "49": "1+1+2+3",
+        "50": "1+1+1+1+3",
+        "51": "1+1+1+1+1+1+1",
+        "52": "2+2+2+1",
+        "53": "2+2+2+1",
+        "54": "2+2+2+1",
+        "55": "2+2+2+1",
+        "56": "2+2+2+1",
+        "57": "2+2+2+1",
+        "58": "2+2+2+1",
+        "59": "1+1+2+2+1",
+        "60": "2+2+2+1",
+        "61": "1+1+2+1+1+1",
+        "62": "2+2+3",
+        "63": "2+2+2+1",
+        "64": "2+2+2+1",
+        "65": "1+1+2+1+1+1",
+        "66": "2+2+2+1",
+        "67": "2+2+2+1",
+        "68": "1+1+1+1+3",
+        "69": "1+1+1+1+3",
+        "70": "2+2+2+1",
+        "71": "2+2+2+1",
+        "72": "2+2+2+1",
+        "73": "2+2+2+1",
+        "74": "2+2+2+1",
+        "75": "2+2+2+1",
+        "76": "2+2+2+1",
+        "77": "2+2+2+1",
+        "78": "2+2+2+1",
+        "79": "2+2+2+1",
+        "80": "2+2+2+1",
+        "81": "2+2+2+1",
+        "82": "2+2+2+1",
+        "83": "1+1+1+1+1+1+1",
+        "84": "2+2+2+1",
+        "85": "2+2+2+1",
+        "86": "2+2+2+1",
+        "87": "2+2+2+1",
+        "88": "1+1+1+1+3",
+        "89": "2+2+2+1",
+        "90": "1+1+1+1+3",
+        "91": "2+2+2+1",
+        "92": "1+1+1+1+3",
+        "93": "2+2+2+1",
+        "94": "2+2+2+1",
+        "95": "1+1+1+1+3",
+        "96": "1+1+1+1+3",
+        "97": "2+2+2+1",
+        "98": "2+2+2+1",
+        "99": "1+1+1+1+1+1+1",
+        "101": "1+1+2+1+1+1",
+        "102": "2+2+2+1",
+        "103": "2+1+1+3",
+        "104": "2+2+3",
+        "105": "2+2+2+1",
+        "106": "2+2+3",
+        "107": "1+1+1+1+3",
+        "108": "2+1+1+2+1",
+        "110": "1+1+2+1+1+1",
+        "111": "1+1+2+3",
+        "113": "1+1+2+2+1",
+        "114": "2+1+1+2+1",
+        "115": "2+2+2+1",
+        "116": "1+1+2+2+1",
+        "117": "2+2+2+1",
+        "118": "2+2+2+1",
+        "119": "2+2+2+1",
+        "120": "2+1+1+3",
+        "121": "2+1+1+2+1",
+        "122": "2+2+2+1",
+        "123": "2+2+2+1",
+        "124": "2+1+1+1+1+1",
+        "125": "2+2+1+1+1",
+        "126": "2+1+1+2+1",
+        "127": "2+2+2+1",
+        "128": "2+2+2+1",
+        "129": "2+2+2+1",
+        "130": "2+2+2+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 261,
+      "source_workload_placements": 261,
+      "structural_edits": 674,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 594
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S256_source",
+      "stage1_gpu_count": 104,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.6109940828755498,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": 0.0,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.104556875070557,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "role": "target_or_source",
+      "scenario_id": "S256_r0_SW",
+      "stage1_gpu_count": 256,
+      "stage1_mip_gap": null,
+      "stage1_optimality_proven": true,
+      "stage1_runtime_sec": 0.11897233291529119,
+      "stage1_status": "OPTIMAL",
+      "stage2_mip_gap": null,
+      "stage2_objective": [
+        "exact_workload"
+      ],
+      "stage2_optimality_proven": true,
+      "stage2_runtime_sec": 0.36481204093433917,
+      "stage2_status": "OPTIMAL"
+    },
+    {
+      "candidate_gpu_count": 259,
+      "configured_mip_gap": 0.0,
+      "elapsed_time_sec": 150.14516095793806,
+      "enforce_max_gpu_count": false,
+      "exact_preserve": 516,
+      "fix_gpu_count": false,
+      "gpu_count": 256,
+      "gpu_normalizer": null,
+      "gurobi_seed": 1,
+      "gurobi_threads": 8,
+      "instance_count": 1189,
+      "layout_count": 16,
+      "max_gpu_count": 259,
+      "mig_layout_preserve": 522,
+      "mig_placement_edits": 669,
+      "mig_preserve": 522,
+      "mip_gap": null,
+      "node_count": 2.0,
+      "num_constraints": 18655,
+      "num_vars": 268324,
+      "objective_order": [
+        "exact_workload"
+      ],
+      "objective_passes": [
+        {
+          "mip_gap": 0.0,
+          "objective_bound": 256.0,
+          "objective_count": 1,
+          "objective_value": 256.0,
+          "status": "OPTIMAL"
+        },
+        {
+          "mip_gap": 0.0,
+          "objective_bound": -516.0,
+          "objective_count": 2,
+          "objective_value": -516.0,
+          "status": "OPTIMAL"
+        }
+      ],
+      "optimality_proven": true,
+      "optimization_mode": "gpu_first",
+      "pod_placement_edits": 681,
+      "role": "joint",
+      "scenario_id": "S256",
+      "selected_layouts": {
+        "0": "1+1+1+1+3",
+        "1": "1+1+1+1+3",
+        "2": "1+1+1+1+1+1+1",
+        "3": "1+1+1+1+3",
+        "4": "1+1+1+1+3",
+        "5": "1+1+1+1+3",
+        "6": "1+1+1+1+3",
+        "7": "1+1+1+1+3",
+        "8": "1+1+1+1+3",
+        "9": "1+1+1+1+3",
+        "10": "1+1+1+1+3",
+        "11": "1+1+1+1+3",
+        "12": "1+1+1+1+3",
+        "13": "1+1+1+1+3",
+        "14": "1+1+1+1+3",
+        "15": "1+1+1+1+3",
+        "16": "2+1+1+3",
+        "17": "1+1+1+1+3",
+        "18": "1+1+1+1+3",
+        "19": "1+1+1+1+3",
+        "20": "1+1+1+1+3",
+        "21": "1+1+2+3",
+        "22": "1+1+1+1+3",
+        "23": "1+1+1+1+3",
+        "24": "1+1+1+1+3",
+        "25": "1+1+1+1+3",
+        "26": "1+1+1+1+3",
+        "27": "1+1+1+1+1+1+1",
+        "28": "2+1+1+1+1+1",
+        "29": "1+1+1+1+3",
+        "30": "1+1+1+1+3",
+        "31": "2+2+3",
+        "32": "1+1+1+1+3",
+        "33": "1+1+1+1+3",
+        "34": "1+1+1+1+3",
+        "35": "1+1+1+1+3",
+        "36": "1+1+1+1+3",
+        "37": "1+1+1+1+3",
+        "38": "1+1+1+1+3",
+        "39": "1+1+1+1+3",
+        "40": "1+1+1+1+3",
+        "41": "1+1+1+1+1+1+1",
+        "42": "1+1+1+1+3",
+        "43": "1+1+1+1+3",
+        "44": "1+1+1+1+3",
+        "45": "1+1+1+1+3",
+        "46": "1+1+1+1+3",
+        "47": "1+1+1+1+3",
+        "48": "1+1+1+1+1+1+1",
+        "49": "1+1+1+1+3",
+        "50": "1+1+1+1+3",
+        "51": "1+1+1+1+3",
+        "52": "1+1+1+1+3",
+        "53": "1+1+1+1+3",
+        "54": "1+1+1+1+3",
+        "55": "1+1+1+1+3",
+        "56": "1+1+1+1+3",
+        "57": "1+1+1+1+1+1+1",
+        "58": "1+1+1+1+3",
+        "59": "1+1+2+3",
+        "60": "1+1+1+1+3",
+        "61": "1+1+1+1+1+1+1",
+        "62": "1+1+1+1+3",
+        "63": "1+1+1+1+3",
+        "64": "2+2+3",
+        "65": "1+1+2+3",
+        "66": "1+1+1+1+3",
+        "67": "1+1+2+3",
+        "68": "1+1+1+1+3",
+        "69": "1+1+1+1+3",
+        "70": "1+1+1+1+3",
+        "71": "1+1+2+3",
+        "72": "1+1+1+1+3",
+        "73": "1+1+1+1+3",
+        "74": "1+1+1+1+3",
+        "75": "2+2+3",
+        "76": "1+1+1+1+1+1+1",
+        "77": "1+1+1+1+3",
+        "78": "1+1+1+1+3",
+        "79": "1+1+1+1+3",
+        "80": "1+1+1+1+3",
+        "81": "1+1+1+1+3",
+        "82": "1+1+1+1+3",
+        "83": "1+1+1+1+3",
+        "84": "1+1+1+1+1+1+1",
+        "85": "1+1+1+1+3",
+        "86": "1+1+2+1+1+1",
+        "87": "1+1+1+1+3",
+        "88": "1+1+1+1+3",
+        "89": "1+1+1+1+3",
+        "90": "1+1+1+1+3",
+        "91": "1+1+1+1+3",
+        "92": "1+1+1+1+3",
+        "93": "1+1+1+1+3",
+        "94": "1+1+1+1+3",
+        "95": "1+1+1+1+3",
+        "96": "1+1+1+1+3",
+        "97": "1+1+1+1+3",
+        "98": "1+1+1+1+3",
+        "99": "1+1+1+1+3",
+        "100": "1+1+1+1+3",
+        "101": "1+1+1+1+3",
+        "102": "1+1+1+1+3",
+        "103": "1+1+1+1+1+1+1",
+        "104": "2+2+3",
+        "105": "2+2+2+1",
+        "106": "2+2+2+1",
+        "107": "2+2+2+1",
+        "108": "2+2+3",
+        "109": "2+2+2+1",
+        "110": "2+2+2+1",
+        "111": "2+2+2+1",
+        "112": "2+2+3",
+        "113": "2+1+1+1+1+1",
+        "114": "2+2+2+1",
+        "115": "2+2+2+1",
+        "116": "2+2+2+1",
+        "117": "2+2+2+1",
+        "118": "1+1+1+1+3",
+        "119": "2+2+3",
+        "120": "2+2+3",
+        "121": "1+1+2+2+1",
+        "122": "1+1+2+3",
+        "123": "2+2+2+1",
+        "124": "2+2+2+1",
+        "125": "2+2+3",
+        "126": "2+2+2+1",
+        "127": "2+1+1+2+1",
+        "128": "1+1+1+1+1+1+1",
+        "129": "2+2+3",
+        "130": "2+2+2+1",
+        "131": "1+1+1+1+1+1+1",
+        "132": "2+2+2+1",
+        "133": "2+2+3",
+        "134": "2+2+2+1",
+        "135": "2+2+3",
+        "136": "1+1+1+1+1+1+1",
+        "137": "2+2+2+1",
+        "138": "2+2+2+1",
+        "139": "2+2+2+1",
+        "140": "2+2+2+1",
+        "141": "2+2+2+1",
+        "142": "1+1+1+1+1+1+1",
+        "143": "2+2+2+1",
+        "144": "2+2+2+1",
+        "145": "1+1+1+1+1+1+1",
+        "146": "2+2+3",
+        "147": "2+2+2+1",
+        "148": "1+1+1+1+2+1",
+        "149": "2+2+2+1",
+        "150": "2+2+2+1",
+        "151": "2+2+2+1",
+        "152": "1+1+1+1+3",
+        "153": "1+1+1+1+2+1",
+        "154": "2+2+2+1",
+        "155": "2+2+2+1",
+        "156": "1+1+2+3",
+        "158": "2+2+2+1",
+        "159": "1+1+1+1+1+1+1",
+        "160": "1+1+1+1+1+1+1",
+        "161": "2+2+2+1",
+        "162": "2+2+2+1",
+        "163": "1+1+2+2+1",
+        "164": "1+1+2+1+1+1",
+        "165": "2+2+2+1",
+        "166": "2+1+1+3",
+        "167": "2+2+2+1",
+        "168": "2+2+2+1",
+        "169": "2+2+2+1",
+        "170": "2+2+2+1",
+        "171": "1+1+2+3",
+        "172": "2+2+2+1",
+        "173": "2+2+2+1",
+        "174": "2+2+2+1",
+        "175": "2+2+2+1",
+        "176": "2+2+3",
+        "177": "2+2+2+1",
+        "178": "2+2+3",
+        "179": "1+1+2+1+1+1",
+        "181": "2+1+1+1+1+1",
+        "182": "1+1+2+2+1",
+        "183": "2+2+1+1+1",
+        "184": "2+2+2+1",
+        "185": "1+1+1+1+1+1+1",
+        "186": "2+2+2+1",
+        "187": "2+2+2+1",
+        "188": "2+2+2+1",
+        "189": "2+2+2+1",
+        "190": "1+1+2+1+1+1",
+        "191": "2+2+2+1",
+        "192": "2+2+2+1",
+        "193": "2+2+2+1",
+        "194": "2+2+1+1+1",
+        "195": "2+2+2+1",
+        "196": "2+2+2+1",
+        "197": "2+2+2+1",
+        "198": "2+2+2+1",
+        "199": "2+2+2+1",
+        "200": "2+2+2+1",
+        "201": "2+2+2+1",
+        "202": "1+1+2+2+1",
+        "203": "1+1+1+1+3",
+        "204": "2+2+2+1",
+        "205": "2+2+3",
+        "206": "1+1+2+3",
+        "207": "2+2+2+1",
+        "208": "2+2+2+1",
+        "209": "2+2+2+1",
+        "210": "2+2+2+1",
+        "212": "1+1+1+1+2+1",
+        "213": "2+2+2+1",
+        "214": "2+2+2+1",
+        "215": "2+2+2+1",
+        "216": "2+2+2+1",
+        "217": "2+2+2+1",
+        "218": "1+1+2+2+1",
+        "219": "2+2+2+1",
+        "220": "2+2+2+1",
+        "221": "2+2+2+1",
+        "222": "1+1+2+2+1",
+        "223": "2+2+2+1",
+        "224": "2+2+1+1+1",
+        "225": "1+1+2+2+1",
+        "226": "1+1+2+2+1",
+        "227": "1+1+1+1+3",
+        "228": "2+2+2+1",
+        "229": "2+2+2+1",
+        "230": "2+1+1+2+1",
+        "231": "2+2+2+1",
+        "232": "1+1+1+1+2+1",
+        "233": "1+1+1+1+2+1",
+        "234": "2+2+2+1",
+        "235": "2+1+1+2+1",
+        "236": "2+1+1+1+1+1",
+        "237": "2+2+2+1",
+        "238": "2+2+2+1",
+        "239": "2+2+1+1+1",
+        "240": "1+1+1+1+2+1",
+        "241": "2+2+2+1",
+        "242": "2+2+2+1",
+        "243": "2+2+2+1",
+        "244": "2+1+1+3",
+        "245": "2+2+2+1",
+        "246": "2+2+2+1",
+        "247": "2+2+3",
+        "248": "2+2+2+1",
+        "249": "2+2+2+1",
+        "250": "2+2+2+1",
+        "251": "1+1+2+2+1",
+        "252": "2+2+2+1",
+        "253": "1+1+1+1+3",
+        "254": "2+2+3",
+        "255": "2+2+3",
+        "256": "2+2+3",
+        "257": "2+2+3",
+        "258": "1+1+2+1+1+1"
+      },
+      "serving_option_count": 84,
+      "solver_status": "OPTIMAL",
+      "source_mig_placements": 524,
+      "source_workload_placements": 524,
+      "structural_edits": 1350,
+      "structural_normalizer": null,
+      "structural_weight": null,
+      "target_mig_placements": 1189
+    }
+  ],
+  "sw_w": "random linear objective, not uniform feasible sampling",
+  "timestamp_utc": "2026-09-30T16:04:29.188337+00:00",
+  "trace_seeds": [
+    71,
+    113,
+    197,
+    257,
+    331
+  ]
+}

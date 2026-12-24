@@ -1,0 +1,17 @@
+action_type,samples,median_seconds
+activate_instance_route,38,8.3319465
+allocate_gpu,5,0.006344
+apply_batch,13,0.013819
+bind_target_gpu,5,0.00499
+clear_gpu_binding,3,0.015423
+clear_template,3,1.563657
+configure_full_template,5,2.930054
+configure_partial_profile,3,2.001383
+deactivate_instance_route,17,0.009732
+delete_instance,17,4.04507
+patch_batch_config,13,0.000442
+place_instance,25,0.593442
+register_mig_devices,8,7.1789629999999995
+return_gpu,3,0.316843
+verify_batch,13,0.01146
+wait_instance_drain,17,0.012083

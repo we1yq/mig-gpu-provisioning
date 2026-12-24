@@ -1,0 +1,48 @@
+{
+  "action_counts": {
+    "by_category": {
+      "create_instance": 13,
+      "gpu_acquire": 3,
+      "other": 6,
+      "reconfiguration": 3,
+      "routing": 13
+    },
+    "by_status": {
+      "completed": 38
+    },
+    "by_type": {
+      "activate_instance_route": 13,
+      "allocate_gpu": 3,
+      "bind_target_gpu": 3,
+      "configure_full_template": 3,
+      "place_instance": 13,
+      "register_mig_devices": 3
+    },
+    "total": 38
+  },
+  "capacity_uncertain_events": 0,
+  "finalValidation": {
+    "actualMigSlotCount": 13,
+    "actualRuntimeCount": 13,
+    "expectedMigSlotCount": 13,
+    "expectedRuntimeCount": 13,
+    "extraMigSlots": [],
+    "extraRuntimeBindings": [],
+    "liveBatchFailures": [],
+    "missingMigSlots": [],
+    "missingRuntimeBindings": [],
+    "ok": true
+  },
+  "finalValidationOk": true,
+  "gpu_capacity": 3,
+  "headroom": 0.0,
+  "live_round": 1,
+  "makespan_reason": null,
+  "makespan_seconds": 26.916076,
+  "peak_active_gpu_count": 3.0,
+  "phase": "R1",
+  "planner_makespan_seconds": 0.05288922041654587,
+  "reached_target": true,
+  "run_id": "20261006T122915.793242Z",
+  "trace_round": 4
+}

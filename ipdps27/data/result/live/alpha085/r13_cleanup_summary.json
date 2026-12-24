@@ -1,0 +1,39 @@
+{
+  "actionCount": 39,
+  "actionCounts": {
+    "clear_gpu_binding": 3,
+    "clear_template": 3,
+    "deactivate_instance_route": 10,
+    "delete_instance": 10,
+    "return_gpu": 3,
+    "wait_instance_drain": 10
+  },
+  "allActionsCompleted": true,
+  "errors": [],
+  "finalValidation": {
+    "errors": [],
+    "observedPhysicalIds": [
+      "node1-gpu0",
+      "node1-gpu1",
+      "node2-gpu0"
+    ],
+    "ok": true,
+    "routesObserved": 0,
+    "targetPhysicalIds": []
+  },
+  "includedInMeasuredTwelveRoundAggregate": false,
+  "makespanSeconds": 0.05078376457095146,
+  "ok": true,
+  "planName": "plan-live-v2-20261006t124428605054z-r13",
+  "planPhase": "Executed",
+  "purpose": "explicit-zero-demand-cleanup",
+  "queueCounts": {
+    "active": 0,
+    "available": 3,
+    "transitioning": 0
+  },
+  "round": 13,
+  "routeCount": 0,
+  "runId": "20261006T124428.605054Z",
+  "runtimePodCount": 0
+}

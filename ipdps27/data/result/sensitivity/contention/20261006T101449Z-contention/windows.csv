@@ -1,0 +1,13 @@
+window,part,condition,layout,clock_lock,target,target_batch,driven,rep,t0,t1,extra
+w001,catalogcheck,pin=core,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-resnet50,1,ctn-node2-g0-s0-1g-resnet50,1,1791281709.492,1791281754.493,"cpu=2,34 load=saturated"
+w002,catalogcheck,pin=single,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-resnet50,1,ctn-node2-g0-s0-1g-resnet50,1,1791281778.157,1791281823.158,cpu=2 load=saturated
+w003,catalogcheck,pin=core,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-resnet50,1,ctn-node2-g0-s0-1g-resnet50,2,1791281840.012,1791281885.013,"cpu=2,34 load=saturated"
+w004,catalogcheck,pin=single,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-resnet50,1,ctn-node2-g0-s0-1g-resnet50,2,1791281900.344,1791281945.345,cpu=2 load=saturated
+w005,catalogcheck,pin=core,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vit,1,ctn-node2-g0-s0-1g-vit,1,1791281967.293,1791282012.294,"cpu=2,34 load=saturated"
+w006,catalogcheck,pin=single,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vit,1,ctn-node2-g0-s0-1g-vit,1,1791282029.692,1791282074.693,cpu=2 load=saturated
+w007,catalogcheck,pin=core,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vit,1,ctn-node2-g0-s0-1g-vit,2,1791282091.687,1791282136.688,"cpu=2,34 load=saturated"
+w008,catalogcheck,pin=single,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vit,1,ctn-node2-g0-s0-1g-vit,2,1791282153.957,1791282198.958,cpu=2 load=saturated
+w009,catalogcheck,pin=core,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vgg16,1,ctn-node2-g0-s0-1g-vgg16,1,1791282216.869,1791282261.870,"cpu=2,34 load=saturated"
+w010,catalogcheck,pin=single,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vgg16,1,ctn-node2-g0-s0-1g-vgg16,1,1791282279.068,1791282324.069,cpu=2 load=saturated
+w011,catalogcheck,pin=core,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vgg16,1,ctn-node2-g0-s0-1g-vgg16,2,1791282341.263,1791282386.263,"cpu=2,34 load=saturated"
+w012,catalogcheck,pin=single,node2-gpu0 1g@0,,ctn-node2-g0-s0-1g-vgg16,1,ctn-node2-g0-s0-1g-vgg16,2,1791282413.806,1791282458.807,cpu=2 load=saturated

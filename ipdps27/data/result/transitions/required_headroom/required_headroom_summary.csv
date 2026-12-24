@@ -1,0 +1,9 @@
+method,fraction_changed,cases,found_by_upper_bound,required_extra_gpus_mean,required_extra_gpus_max,failed_at_N,failed_at_upper_bound,upper_bound_extra_gpus
+Bridge-only,0.25,20,20,1.0,1,20,0,4
+Bridge-only,0.5,20,20,1.0,1,20,0,4
+Bridge-only,0.75,20,20,1.0,1,20,0,4
+Bridge-only,1.0,20,20,1.0,1,20,0,4
+SliceWise,0.25,20,20,0.35,1,7,0,4
+SliceWise,0.5,20,20,0.75,1,15,0,4
+SliceWise,0.75,20,20,0.95,1,19,0,4
+SliceWise,1.0,20,20,1.0,1,20,0,4

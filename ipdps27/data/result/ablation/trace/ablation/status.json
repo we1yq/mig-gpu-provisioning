@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "rounds": 48,
+  "rows": 336,
+  "input": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace/30min",
+  "SW_cache": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace_refresh/audit/30min/plans"
+}

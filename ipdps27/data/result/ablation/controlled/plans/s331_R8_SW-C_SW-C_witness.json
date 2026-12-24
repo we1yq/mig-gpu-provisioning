@@ -1,0 +1,34 @@
+[
+  {
+    "action": "a0057_apply_batch_SLOT-gpu0-0-1-1g",
+    "workload": "resnet50_image",
+    "minimum_prefix_capacity": 190.188,
+    "required": 371.6632692279787,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu0-0-1-1g",
+      "a0001_patch_batch_config_SLOT-gpu0-1-2-1g",
+      "a0002_apply_batch_SLOT-gpu0-1-2-1g",
+      "a0005_patch_batch_config_SLOT-gpu0-3-4-1g",
+      "a0006_apply_batch_SLOT-gpu0-3-4-1g",
+      "a0009_patch_batch_config_SLOT-gpu2-0-1-1g",
+      "a0010_apply_batch_SLOT-gpu2-0-1-1g",
+      "a0013_place_instance_SLOT-gpu20-3-4-1g",
+      "a0015_allocate_gpu_CREATE-gpu21",
+      "a0016_configure_full_template_CREATE-gpu21",
+      "a0017_bind_target_gpu_CREATE-gpu21",
+      "a0021_allocate_gpu_CREATE-gpu22",
+      "a0022_configure_full_template_CREATE-gpu22",
+      "a0023_bind_target_gpu_CREATE-gpu22",
+      "a0031_allocate_gpu_CREATE-gpu23",
+      "a0032_configure_full_template_CREATE-gpu23",
+      "a0033_bind_target_gpu_CREATE-gpu23",
+      "a0045_allocate_gpu_CREATE-gpu24",
+      "a0046_configure_full_template_CREATE-gpu24",
+      "a0047_bind_target_gpu_CREATE-gpu24",
+      "a0057_apply_batch_SLOT-gpu0-0-1-1g",
+      "a0060_allocate_gpu_CREATE-gpu25",
+      "a0061_configure_full_template_CREATE-gpu25",
+      "a0062_bind_target_gpu_CREATE-gpu25"
+    ]
+  }
+]

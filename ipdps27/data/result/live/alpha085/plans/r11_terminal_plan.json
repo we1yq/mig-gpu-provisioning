@@ -1,0 +1,2713 @@
+{
+  "apiVersion": "mig.or-sim.io/v1alpha1",
+  "kind": "MigActionPlan",
+  "metadata": {
+    "creationTimestamp": "2026-10-06T12:52:54Z",
+    "generation": 2,
+    "labels": {
+      "app.kubernetes.io/name": "migrant-go",
+      "mig.or-sim.io/component": "planner-controller"
+    },
+    "name": "plan-live-v2-20261006t124428605054z-r11",
+    "namespace": "or-sim-exp",
+    "resourceVersion": "63790396",
+    "uid": "7b19150c-724b-48fa-bb6c-4c409757c581"
+  },
+  "spec": {
+    "abstractActions": [],
+    "actionCount": 0,
+    "actionDag": {
+      "actionCount": 0,
+      "criticalPathLength": 0,
+      "edgeCount": 0,
+      "name": "epoch-three-gpu-live-20260926-r11-final",
+      "nodeCount": 0,
+      "nodes": [],
+      "phaseCount": 0,
+      "phases": [],
+      "representation": "migrant.phased-action-dag/v1",
+      "roots": []
+    },
+    "currentAllocationRef": "physicalgpuregistries/default",
+    "executor": "go-transition-executor",
+    "phaseGate": "approved",
+    "plannerMetadata": {
+      "metrics": {
+        "actionCount": 0,
+        "elapsedSec": 0.001410745084285736,
+        "feasibleOptionBuildElapsedSec": 0.11146571487188339,
+        "finalActiveGpu": 2,
+        "gpuCount": 2,
+        "iterationCount": 1,
+        "milpElapsedSec": 0.043387651443481445,
+        "peakActiveGpu": 2,
+        "plannerMakespanSec": 0.05437638610601425,
+        "sourceActiveGpu": 2,
+        "stage1ElapsedSec": 0.043387651443481445,
+        "stage2ElapsedSec": 0.00957798957824707,
+        "stage3ElapsedSec": 0.001410745084285736,
+        "targetBuildElapsedSec": 0.00957798957824707,
+        "transitionPlanningElapsedSec": 0.001410745084285736
+      },
+      "pipeline": "source -> feasible-options -> milp -> target-build -> effect_aware_dag -> canonical-next-state",
+      "planner": "original-gurobi-milp-exact-stage2-effect-aware-dag",
+      "plannerEngineElapsedSec": 0.18706384301185608,
+      "plannerMessage": "epoch-three-gpu-live-20260926-r11: planned with real MILP target builder and effect_aware_dag transition planner",
+      "plannerPhase": "ReachedTarget",
+      "planningTrace": {
+        "canonicalization": {
+          "canonicalGpuCount": 2,
+          "canonicalPhysicalIds": {
+            "0": "node2-gpu0",
+            "1": "node1-gpu0"
+          },
+          "freePhysicalGpuPool": [
+            "node1-gpu1"
+          ],
+          "note": "Planner-engine canonicalization predicts the post-action state. The transition-executor validates the actual post-action GPU/MIG state after hardware execution."
+        },
+        "currentStateFeasibility": {
+          "a100ValidLayout": true,
+          "capacityByWorkload": {
+            "gpt2_p512_o512": 0.149,
+            "gpt2_p64_o64": 1.213,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0.543,
+            "resnet50_image": 161.66,
+            "vgg16_image": 505.895,
+            "vit_base_image": 120.089
+          },
+          "feasible": true,
+          "gpuModel": "A100",
+          "phase": "CurrentStateSatisfiesDemand",
+          "reasons": [],
+          "recommendedAction": "no-op",
+          "safetyFactor": 1,
+          "targetByWorkload": {
+            "gpt2_p512_o512": 0,
+            "gpt2_p64_o64": 0,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0.1795511221945137,
+            "resnet50_image": 147.12836721576207,
+            "vgg16_image": 400.5084112149533,
+            "vit_base_image": 73.56037151702786
+          },
+          "workloads": [
+            {
+              "currentCapacity": 161.66,
+              "requiredWithSafetyFactor": 147.12836721576207,
+              "satisfied": true,
+              "targetArrival": 147.12836721576207,
+              "workload": "resnet50_image"
+            },
+            {
+              "currentCapacity": 505.895,
+              "requiredWithSafetyFactor": 400.5084112149533,
+              "satisfied": true,
+              "targetArrival": 400.5084112149533,
+              "workload": "vgg16_image"
+            },
+            {
+              "currentCapacity": 120.089,
+              "requiredWithSafetyFactor": 73.56037151702786,
+              "satisfied": true,
+              "targetArrival": 73.56037151702786,
+              "workload": "vit_base_image"
+            },
+            {
+              "currentCapacity": 1.213,
+              "requiredWithSafetyFactor": 0,
+              "satisfied": true,
+              "targetArrival": 0,
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "currentCapacity": 0.149,
+              "requiredWithSafetyFactor": 0,
+              "satisfied": true,
+              "targetArrival": 0,
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "currentCapacity": 0,
+              "requiredWithSafetyFactor": 0,
+              "satisfied": true,
+              "targetArrival": 0,
+              "workload": "llama_p1024_o128"
+            },
+            {
+              "currentCapacity": 0.543,
+              "requiredWithSafetyFactor": 0.1795511221945137,
+              "satisfied": true,
+              "targetArrival": 0.1795511221945137,
+              "workload": "llama_p2048_o64"
+            }
+          ]
+        },
+        "feasibleOptions": {
+          "byProfile": [
+            {
+              "optionCount": 12,
+              "profile": "1g"
+            },
+            {
+              "optionCount": 16,
+              "profile": "2g"
+            },
+            {
+              "optionCount": 18,
+              "profile": "3g"
+            },
+            {
+              "optionCount": 19,
+              "profile": "4g"
+            },
+            {
+              "optionCount": 19,
+              "profile": "7g"
+            }
+          ],
+          "byWorkload": [
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 0.156,
+              "optionCount": 5,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 1.267,
+              "optionCount": 5,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 0.309,
+              "optionCount": 4,
+              "profiles": [
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "llama_p1024_o128"
+            },
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 0.59,
+              "optionCount": 3,
+              "profiles": [
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "llama_p2048_o64"
+            },
+            {
+              "batches": [
+                1,
+                4,
+                16,
+                32,
+                64
+              ],
+              "maxMu": 2216.468,
+              "optionCount": 24,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "resnet50_image"
+            },
+            {
+              "batches": [
+                1,
+                4,
+                16,
+                32,
+                64
+              ],
+              "maxMu": 1328.438,
+              "optionCount": 22,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "vgg16_image"
+            },
+            {
+              "batches": [
+                1,
+                4,
+                16,
+                32,
+                64
+              ],
+              "maxMu": 326.43,
+              "optionCount": 21,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "vit_base_image"
+            }
+          ],
+          "elapsedSec": 0.11146571487188339,
+          "optionCount": 84,
+          "runtimeProfileCorrectionApplied": 0
+        },
+        "inputs": {
+          "sourceGpuCount": 2,
+          "sourcePhysicalIds": {
+            "0": "node2-gpu0",
+            "1": "node1-gpu0"
+          },
+          "sourceStateRef": "/app/mock/gpu-states/migrant-empty-9-a100.yaml",
+          "targetStateRef": "target0",
+          "workloadCount": 7,
+          "workloads": [
+            {
+              "delta": 37.38231809996334,
+              "name": "resnet50_image",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/resnet50_image.yaml",
+              "sourceArrival": 109.74604911579873,
+              "targetArrival": 147.12836721576207,
+              "workloadRef": "/app/manifests/examples/workloadrequests/resnet50_image.yaml"
+            },
+            {
+              "delta": -44.14205607476629,
+              "name": "vgg16_image",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/vgg16_image.yaml",
+              "sourceArrival": 444.6504672897196,
+              "targetArrival": 400.5084112149533,
+              "workloadRef": "/app/manifests/examples/workloadrequests/vgg16_image.yaml"
+            },
+            {
+              "delta": 0,
+              "name": "vit_base_image",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/vit_base_image.yaml",
+              "sourceArrival": 73.56037151702786,
+              "targetArrival": 73.56037151702786,
+              "workloadRef": "/app/manifests/examples/workloadrequests/vit_base_image.yaml"
+            },
+            {
+              "delta": -0.232258064516129,
+              "name": "gpt2_p64_o64",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/gpt2_p64_o64.yaml",
+              "sourceArrival": 0.232258064516129,
+              "targetArrival": 0,
+              "workloadRef": "/app/manifests/examples/workloadrequests/gpt2_p64_o64.yaml"
+            },
+            {
+              "delta": -0.0853080568720379,
+              "name": "gpt2_p512_o512",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/gpt2_p512_o512.yaml",
+              "sourceArrival": 0.0853080568720379,
+              "targetArrival": 0,
+              "workloadRef": "/app/manifests/examples/workloadrequests/gpt2_p512_o512.yaml"
+            },
+            {
+              "delta": 0,
+              "name": "llama_p1024_o128",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/llama_p1024_o128.yaml",
+              "sourceArrival": 0,
+              "targetArrival": 0,
+              "workloadRef": "/app/manifests/examples/workloadrequests/llama_p1024_o128.yaml"
+            },
+            {
+              "delta": 0.1795511221945137,
+              "name": "llama_p2048_o64",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/llama_p2048_o64.yaml",
+              "sourceArrival": 0,
+              "targetArrival": 0.1795511221945137,
+              "workloadRef": "/app/manifests/examples/workloadrequests/llama_p2048_o64.yaml"
+            }
+          ]
+        },
+        "milp": {
+          "KTotal": {
+            "1g": 6,
+            "2g": 1,
+            "3g": 2,
+            "4g": 0,
+            "7g": 0
+          },
+          "allocSummary": [
+            {
+              "arrival": 147.12836721576207,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 161.66,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 161.66,
+              "slack": 14.531632784237928,
+              "workload": "resnet50_image"
+            },
+            {
+              "arrival": 400.5084112149533,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 4,
+                  "count": 1,
+                  "mu": 505.895,
+                  "profile": "3g"
+                }
+              ],
+              "provided": 505.895,
+              "slack": 105.38658878504668,
+              "workload": "vgg16_image"
+            },
+            {
+              "arrival": 73.56037151702786,
+              "instanceCount": 2,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 42.524,
+                  "profile": "1g"
+                },
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 77.565,
+                  "profile": "2g"
+                }
+              ],
+              "provided": 120.089,
+              "slack": 46.52862848297214,
+              "workload": "vit_base_image"
+            },
+            {
+              "arrival": 0,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 1.213,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 1.213,
+              "slack": 1.213,
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "arrival": 0,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 0.149,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 0.149,
+              "slack": 0.149,
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "arrival": 0,
+              "instanceCount": 0,
+              "instances": [],
+              "provided": 0,
+              "slack": 0,
+              "workload": "llama_p1024_o128"
+            },
+            {
+              "arrival": 0.1795511221945137,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 0.543,
+                  "profile": "3g"
+                }
+              ],
+              "provided": 0.543,
+              "slack": 0.36344887780548635,
+              "workload": "llama_p2048_o64"
+            }
+          ],
+          "chosenTemplates": [
+            "3+2+1+1",
+            "3+1+1+1+1"
+          ],
+          "elapsedSec": 0.043387651443481445,
+          "feasible": true,
+          "gpuCount": 2,
+          "method": "MILP-Gurobi(batch)",
+          "objectiveGpuCount": 2,
+          "stage1ObjectiveMode": "logical_delta",
+          "status": "OPTIMAL",
+          "totalElasticSlack": 395.26800000000003,
+          "totalInstances": 7,
+          "totalLogicalDelta": 0,
+          "totalRemainingSlots": 2,
+          "totalSlack": 168.17229893006217,
+          "usedProfileTypes": 3,
+          "warmStart": {
+            "available": true,
+            "source": "currentAllocation",
+            "templateMissCount": 0,
+            "templateMisses": [],
+            "unmatchedInstanceCount": 0,
+            "unmatchedInstances": [],
+            "xSolCount": 7,
+            "ySolCount": 2
+          }
+        },
+        "pipeline": "source -> feasible-options -> milp -> target-build -> effect_aware_dag -> canonical-next-state",
+        "plannerTiming": {
+          "excludedCommonPreprocessingSec": 0.11146571487188339,
+          "plannerMakespanSec": 0.05437638610601425,
+          "stage1ElapsedSec": 0.043387651443481445,
+          "stage1Name": "target_allocation_milp",
+          "stage2ElapsedSec": 0.00957798957824707,
+          "stage2Name": "exact_global_stage2_milp",
+          "stage3ElapsedSec": 0.001410745084285736,
+          "stage3Name": "effect_aware_dag"
+        },
+        "runtimeProfileCorrection": {
+          "available": false,
+          "observationCount": 0
+        },
+        "scenario": "epoch-three-gpu-live-20260926-r11",
+        "targetBuild": {
+          "elapsedSec": 0.00957798957824707,
+          "method": "exact_global_milp_aggregated",
+          "orderedPhysicalTemplates": [],
+          "physicalTemplateCount": 0,
+          "preservation": {
+            "collocatePairs": null,
+            "exact": 7,
+            "mixedGpuCount": null,
+            "sameGpu": null,
+            "scoreTuple": [
+              0,
+              7,
+              0,
+              9
+            ],
+            "upgrade": 0
+          },
+          "targetGpuCount": 2,
+          "targetPhysicalIds": {
+            "0": "node2-gpu0",
+            "1": "node1-gpu0"
+          }
+        },
+        "transition": {
+          "actionCount": 0,
+          "actionCountsByType": {},
+          "candidateDecisions": [],
+          "capacityDependenciesEnforced": true,
+          "elapsedSec": 0.001410745084285736,
+          "executedPhysicalIds": {
+            "0": "node2-gpu0",
+            "1": "node1-gpu0"
+          },
+          "finalActiveGpu": 2,
+          "finalCoarseActions": [],
+          "finalPlanItems": [],
+          "iterationCount": 1,
+          "iterations": [
+            {
+              "actionCountsByType": {},
+              "activeGpuAfter": 0,
+              "candidateActionCount": 0,
+              "candidateActionCountsByType": {},
+              "candidateActions": [],
+              "candidateDecisions": [],
+              "chosenActionCount": 0,
+              "chosenActions": [],
+              "chosenRootCount": 0,
+              "chosenRoots": [],
+              "iterPeakActiveGpu": 0,
+              "iteration": 1,
+              "madeProgress": true,
+              "phasedActionPlan": {
+                "actionCount": 0,
+                "criticalPathLength": 0,
+                "edgeCount": 0,
+                "nodeCount": 0,
+                "phaseCount": 0,
+                "phases": [],
+                "representation": "migrant.phased-action-dag/v1"
+              },
+              "reachedTarget": true,
+              "stateAfter": {
+                "gpus": [
+                  {
+                    "gpuId": 0,
+                    "instances": [
+                      {
+                        "batch": 1,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 77.565,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "2g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vit_base",
+                        "start": 0,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 3,
+                        "modelKey": null,
+                        "mu": 161.66,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "resnet50",
+                        "start": 2,
+                        "workload": "resnet50_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 42.524,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vit_base",
+                        "start": 3,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 4,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 505.895,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "3g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vgg16",
+                        "start": 4,
+                        "workload": "vgg16_image"
+                      }
+                    ],
+                    "source": "planned"
+                  },
+                  {
+                    "gpuId": 1,
+                    "instances": [
+                      {
+                        "batch": null,
+                        "end": 1,
+                        "modelKey": null,
+                        "mu": 0,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 0,
+                        "workload": null
+                      },
+                      {
+                        "batch": null,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 0,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 1,
+                        "workload": null
+                      },
+                      {
+                        "batch": 1,
+                        "end": 3,
+                        "modelKey": null,
+                        "mu": 0.149,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "gpt2",
+                        "start": 2,
+                        "workload": "gpt2_p512_o512"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 1.213,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "gpt2",
+                        "start": 3,
+                        "workload": "gpt2_p64_o64"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 0.543,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "3g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "llama",
+                        "start": 4,
+                        "workload": "llama_p2048_o64"
+                      }
+                    ],
+                    "source": "planned"
+                  }
+                ],
+                "metadata": {
+                  "free_physical_gpu_pool": [
+                    "node1-gpu1"
+                  ],
+                  "free_physical_gpu_pool_policy": "lifo",
+                  "logical_id_map": {
+                    "0": 0,
+                    "1": 1
+                  },
+                  "next_physical_idx": 0,
+                  "physicalGpuBindings": {
+                    "node1-gpu0": {
+                      "deviceIndex": 0,
+                      "nodeName": "node1"
+                    },
+                    "node2-gpu0": {
+                      "deviceIndex": 0,
+                      "nodeName": "node2"
+                    }
+                  },
+                  "physical_id_map": {
+                    "0": "node2-gpu0",
+                    "1": "node1-gpu0"
+                  },
+                  "source": "go-cluster-state-manager-canonical",
+                  "transition_draining_instances": {},
+                  "transition_reconfig_targets": {},
+                  "transition_runtime_instances": {
+                    "0:0:2:2g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:2:3:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:3:4:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:4:7:3g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:2:3:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:3:4:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:4:7:3g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    }
+                  }
+                }
+              },
+              "stateBefore": {
+                "gpus": [
+                  {
+                    "gpuId": 0,
+                    "instances": [
+                      {
+                        "batch": 1,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 77.565,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "2g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vit_base",
+                        "start": 0,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 3,
+                        "modelKey": null,
+                        "mu": 161.66,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "resnet50",
+                        "start": 2,
+                        "workload": "resnet50_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 42.524,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vit_base",
+                        "start": 3,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 4,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 505.895,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "3g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vgg16",
+                        "start": 4,
+                        "workload": "vgg16_image"
+                      }
+                    ],
+                    "source": "planned"
+                  },
+                  {
+                    "gpuId": 1,
+                    "instances": [
+                      {
+                        "batch": null,
+                        "end": 1,
+                        "modelKey": null,
+                        "mu": 0,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 0,
+                        "workload": null
+                      },
+                      {
+                        "batch": null,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 0,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 1,
+                        "workload": null
+                      },
+                      {
+                        "batch": 1,
+                        "end": 3,
+                        "modelKey": null,
+                        "mu": 0.149,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "gpt2",
+                        "start": 2,
+                        "workload": "gpt2_p512_o512"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 1.213,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "gpt2",
+                        "start": 3,
+                        "workload": "gpt2_p64_o64"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 0.543,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "3g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "llama",
+                        "start": 4,
+                        "workload": "llama_p2048_o64"
+                      }
+                    ],
+                    "source": "planned"
+                  }
+                ],
+                "metadata": {
+                  "free_physical_gpu_pool": [
+                    "node1-gpu1"
+                  ],
+                  "free_physical_gpu_pool_policy": "lifo",
+                  "logical_id_map": {
+                    "0": 0,
+                    "1": 1
+                  },
+                  "next_physical_idx": 0,
+                  "physicalGpuBindings": {
+                    "node1-gpu0": {
+                      "deviceIndex": 0,
+                      "nodeName": "node1"
+                    },
+                    "node2-gpu0": {
+                      "deviceIndex": 0,
+                      "nodeName": "node2"
+                    }
+                  },
+                  "physical_id_map": {
+                    "0": "node2-gpu0",
+                    "1": "node1-gpu0"
+                  },
+                  "source": "go-cluster-state-manager-canonical",
+                  "transition_draining_instances": {},
+                  "transition_reconfig_targets": {},
+                  "transition_runtime_instances": {
+                    "0:0:2:2g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:2:3:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:3:4:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:4:7:3g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:2:3:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:3:4:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:4:7:3g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "peakActiveGpu": 2,
+          "phasedActionPlan": {
+            "actionCount": 0,
+            "criticalPathLength": 0,
+            "edgeCount": 0,
+            "name": "epoch-three-gpu-live-20260926-r11-final",
+            "nodeCount": 0,
+            "nodes": [],
+            "phaseCount": 0,
+            "phases": [],
+            "representation": "migrant.phased-action-dag/v1",
+            "roots": []
+          },
+          "phasedActionPlanSummary": {
+            "actionCount": 0,
+            "criticalPathLength": 0,
+            "edgeCount": 0,
+            "nodeCount": 0,
+            "phaseCount": 0,
+            "phases": [],
+            "representation": "migrant.phased-action-dag/v1"
+          },
+          "planner": "effect_aware_dag",
+          "plannerModule": "transition.effect_aware_dag",
+          "reachedTarget": true,
+          "removedCapacityDependencyCount": 0,
+          "runtimeAssumptions": {
+            "capacityDependenciesEnforced": true,
+            "committedDemandPolicy": "component-wise min(source demand, target demand)",
+            "defaultInflight": 1,
+            "defaultQueued": 2,
+            "overrideExistingChangedSlots": false,
+            "removedCapacityDependencyCount": 0,
+            "removedCapacityDependencyCountByKind": {
+              "capacityGate": 0,
+              "temporaryCapacityCleanup": 0
+            },
+            "stage3Variant": "slicewise",
+            "transitionDemandPolicy": "min"
+          },
+          "sourceActiveGpu": 2,
+          "stage3Variant": "slicewise",
+          "stageName": "epoch-three-gpu-live-20260926-r11"
+        }
+      },
+      "reachedTarget": true,
+      "requestedPlanner": "ours"
+    },
+    "planningInput": {
+      "calibrationOverlayRef": "physicalgpuregistry/default",
+      "conservative3gMu": true,
+      "currentAllocationRef": "physicalgpuregistry/default",
+      "epoch": "three-gpu-live-20260926-r11",
+      "forceReplan": true,
+      "mode": "target",
+      "observedAt": "2026-10-06T12:52:53.927Z",
+      "planner": "ours",
+      "profileCatalogRef": "default",
+      "registeredSLOMs": {
+        "gpt2_p512_o512": 100,
+        "gpt2_p64_o64": 50,
+        "llama_p1024_o128": 180,
+        "llama_p2048_o64": 250,
+        "resnet50_image": 100,
+        "vgg16_image": 100,
+        "vit_base_image": 300
+      },
+      "scenarioPath": "mock/scenarios/real8gpu.yaml",
+      "slo": {
+        "gpt2_p512_o512": {
+          "tpotMs": 20,
+          "ttftMs": 100
+        },
+        "gpt2_p64_o64": {
+          "tpotMs": 20,
+          "ttftMs": 50
+        },
+        "llama_p1024_o128": {
+          "tpotMs": 35,
+          "ttftMs": 180
+        },
+        "llama_p2048_o64": {
+          "tpotMs": 35,
+          "ttftMs": 250
+        },
+        "resnet50_image": {
+          "e2eMs": 100,
+          "latencyMs": 100
+        },
+        "vgg16_image": {
+          "e2eMs": 100,
+          "latencyMs": 100
+        },
+        "vit_base_image": {
+          "e2eMs": 300,
+          "latencyMs": 300
+        }
+      },
+      "source": "three-gpu-live-20260926-v2",
+      "sourceArrival": {
+        "gpt2_p512_o512": 0.0853080568720379,
+        "gpt2_p64_o64": 0.232258064516129,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0,
+        "resnet50_image": 109.74604911579873,
+        "vgg16_image": 444.6504672897196,
+        "vit_base_image": 73.56037151702786
+      },
+      "stage3Variant": "slicewise",
+      "targetArrival": {
+        "gpt2_p512_o512": 0,
+        "gpt2_p64_o64": 0,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0.1795511221945137,
+        "resnet50_image": 147.12836721576207,
+        "vgg16_image": 400.5084112149533,
+        "vit_base_image": 73.56037151702786
+      },
+      "transitionDemandPolicy": "min",
+      "triggerReason": "frozen-selected-demand",
+      "unit": "requestsPerSecond",
+      "windowSeconds": 60
+    },
+    "summary": {
+      "arrivalSnapshotRef": "live-v2-20261006t124428605054z-r11",
+      "desiredRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.149,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.149
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.213,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s3-4-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 1.213
+        },
+        {
+          "batchSize": 1,
+          "capacity": 0.543,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "llama_p2048_o64",
+          "modelKey": "llama_p2048_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "llama_p2048_o64",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "llama-p2048-o64-node1-gpu0-s4-7-3g",
+          "runtimeModel": "llama_p2048_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s4-8-3g",
+          "weight": 0.543
+        },
+        {
+          "batchSize": 1,
+          "capacity": 161.66,
+          "gpu": "node2-gpu0",
+          "hostPort": 10683,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+          "weight": 161.66
+        },
+        {
+          "batchSize": 4,
+          "capacity": 505.895,
+          "gpu": "node2-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+          "weight": 505.895
+        },
+        {
+          "batchSize": 1,
+          "capacity": 77.565,
+          "gpu": "node2-gpu0",
+          "hostPort": 10681,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+          "weight": 77.565
+        },
+        {
+          "batchSize": 1,
+          "capacity": 42.524,
+          "gpu": "node2-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+          "weight": 42.524
+        }
+      ],
+      "executionRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.149,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.149
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.213,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s3-4-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 1.213
+        },
+        {
+          "batchSize": 1,
+          "capacity": 0.543,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "llama_p2048_o64",
+          "modelKey": "llama_p2048_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "llama_p2048_o64",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "llama-p2048-o64-node1-gpu0-s4-7-3g",
+          "runtimeModel": "llama_p2048_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s4-8-3g",
+          "weight": 0.543
+        },
+        {
+          "batchSize": 1,
+          "capacity": 161.66,
+          "gpu": "node2-gpu0",
+          "hostPort": 10683,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+          "weight": 161.66
+        },
+        {
+          "batchSize": 4,
+          "capacity": 505.895,
+          "gpu": "node2-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+          "weight": 505.895
+        },
+        {
+          "batchSize": 1,
+          "capacity": 77.565,
+          "gpu": "node2-gpu0",
+          "hostPort": 10681,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+          "weight": 77.565
+        },
+        {
+          "batchSize": 1,
+          "capacity": 42.524,
+          "gpu": "node2-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+          "weight": 42.524
+        }
+      ],
+      "finalDesiredRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.149,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.149
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.213,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s3-4-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 1.213
+        },
+        {
+          "batchSize": 1,
+          "capacity": 0.543,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "llama_p2048_o64",
+          "modelKey": "llama_p2048_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "llama_p2048_o64",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "llama-p2048-o64-node1-gpu0-s4-7-3g",
+          "runtimeModel": "llama_p2048_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s4-8-3g",
+          "weight": 0.543
+        },
+        {
+          "batchSize": 1,
+          "capacity": 161.66,
+          "gpu": "node2-gpu0",
+          "hostPort": 10683,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+          "weight": 161.66
+        },
+        {
+          "batchSize": 4,
+          "capacity": 505.895,
+          "gpu": "node2-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+          "weight": 505.895
+        },
+        {
+          "batchSize": 1,
+          "capacity": 77.565,
+          "gpu": "node2-gpu0",
+          "hostPort": 10681,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+          "weight": 77.565
+        },
+        {
+          "batchSize": 1,
+          "capacity": 42.524,
+          "gpu": "node2-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+          "weight": 42.524
+        }
+      ],
+      "planner": "ours",
+      "plannerMakespanSec": 0.05437638610601425,
+      "sourceArrival": {
+        "gpt2_p512_o512": 0.0853080568720379,
+        "gpt2_p64_o64": 0.232258064516129,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0,
+        "resnet50_image": 109.74604911579873,
+        "vgg16_image": 444.6504672897196,
+        "vit_base_image": 73.56037151702786
+      },
+      "sourceGpuCount": 2,
+      "targetArrival": {
+        "gpt2_p512_o512": 0,
+        "gpt2_p64_o64": 0,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0.1795511221945137,
+        "resnet50_image": 147.12836721576207,
+        "vgg16_image": 400.5084112149533,
+        "vit_base_image": 73.56037151702786
+      },
+      "targetGpuCount": 2
+    },
+    "targetAllocationPlan": {
+      "desiredRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.149,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.149
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.213,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s3-4-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 1.213
+        },
+        {
+          "batchSize": 1,
+          "capacity": 0.543,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "llama_p2048_o64",
+          "modelKey": "llama_p2048_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "llama_p2048_o64",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "llama-p2048-o64-node1-gpu0-s4-7-3g",
+          "runtimeModel": "llama_p2048_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s4-8-3g",
+          "weight": 0.543
+        },
+        {
+          "batchSize": 1,
+          "capacity": 161.66,
+          "gpu": "node2-gpu0",
+          "hostPort": 10683,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+          "weight": 161.66
+        },
+        {
+          "batchSize": 4,
+          "capacity": 505.895,
+          "gpu": "node2-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "3g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+          "weight": 505.895
+        },
+        {
+          "batchSize": 1,
+          "capacity": 77.565,
+          "gpu": "node2-gpu0",
+          "hostPort": 10681,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+          "weight": 77.565
+        },
+        {
+          "batchSize": 1,
+          "capacity": 42.524,
+          "gpu": "node2-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node2",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node2-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+          "weight": 42.524
+        }
+      ],
+      "milp": {
+        "KTotal": {
+          "1g": 6,
+          "2g": 1,
+          "3g": 2,
+          "4g": 0,
+          "7g": 0
+        },
+        "alloc": [
+          {
+            "arrival": 147.12836721576207,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 161.66,
+                "profile": "1g"
+              }
+            ],
+            "provided": 161.66,
+            "slack": 14.531632784237928,
+            "workload": "resnet50_image"
+          },
+          {
+            "arrival": 400.5084112149533,
+            "instances": [
+              {
+                "batch": 4,
+                "count": 1,
+                "mu": 505.895,
+                "profile": "3g"
+              }
+            ],
+            "provided": 505.895,
+            "slack": 105.38658878504668,
+            "workload": "vgg16_image"
+          },
+          {
+            "arrival": 73.56037151702786,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 42.524,
+                "profile": "1g"
+              },
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 77.565,
+                "profile": "2g"
+              }
+            ],
+            "provided": 120.089,
+            "slack": 46.52862848297214,
+            "workload": "vit_base_image"
+          },
+          {
+            "arrival": 0,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 1.213,
+                "profile": "1g"
+              }
+            ],
+            "provided": 1.213,
+            "slack": 1.213,
+            "workload": "gpt2_p64_o64"
+          },
+          {
+            "arrival": 0,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 0.149,
+                "profile": "1g"
+              }
+            ],
+            "provided": 0.149,
+            "slack": 0.149,
+            "workload": "gpt2_p512_o512"
+          },
+          {
+            "arrival": 0,
+            "instances": [],
+            "provided": 0,
+            "slack": 0,
+            "workload": "llama_p1024_o128"
+          },
+          {
+            "arrival": 0.1795511221945137,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 0.543,
+                "profile": "3g"
+              }
+            ],
+            "provided": 0.543,
+            "slack": 0.36344887780548635,
+            "workload": "llama_p2048_o64"
+          }
+        ],
+        "capacityHeadroomEffective": 0,
+        "capacityHeadroomRequested": 0,
+        "chosenTemplates": [
+          "3+2+1+1",
+          "3+1+1+1+1"
+        ],
+        "conservative3gMu": true,
+        "gpuCount": 2,
+        "rawSolution": {
+          "x_sol": {
+            "3": 1,
+            "34": 1,
+            "48": 1,
+            "52": 1,
+            "67": 1,
+            "72": 1,
+            "81": 1
+          },
+          "y_sol": {
+            "8": 1,
+            "9": 1
+          }
+        },
+        "status": "OPTIMAL",
+        "warmStart": {
+          "available": true,
+          "source": "currentAllocation",
+          "templateMissCount": 0,
+          "templateMisses": [],
+          "unmatchedInstanceCount": 0,
+          "unmatchedInstances": [],
+          "xSolCount": 7,
+          "ySolCount": 2
+        }
+      },
+      "objective": "Gurobi MILP target allocation followed by exact global Stage 2 materialization",
+      "planner": "original-gurobi-milp-exact-stage2-effect-aware-dag",
+      "targetState": {
+        "gpus": [
+          {
+            "gpuId": 0,
+            "instances": [
+              {
+                "batch": 1,
+                "end": 2,
+                "modelKey": null,
+                "mu": 77.565,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "2g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 0,
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 1,
+                "end": 3,
+                "modelKey": null,
+                "mu": 161.66,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 2,
+                "workload": "resnet50_image"
+              },
+              {
+                "batch": 1,
+                "end": 4,
+                "modelKey": null,
+                "mu": 42.524,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 3,
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 4,
+                "end": 7,
+                "modelKey": null,
+                "mu": 505.895,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "3g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 4,
+                "workload": "vgg16_image"
+              }
+            ],
+            "source": "planned"
+          },
+          {
+            "gpuId": 1,
+            "instances": [
+              {
+                "batch": null,
+                "end": 1,
+                "modelKey": null,
+                "mu": 0,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": false,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 0,
+                "workload": null
+              },
+              {
+                "batch": null,
+                "end": 2,
+                "modelKey": null,
+                "mu": 0,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": false,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 1,
+                "workload": null
+              },
+              {
+                "batch": 1,
+                "end": 3,
+                "modelKey": null,
+                "mu": 0.149,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 2,
+                "workload": "gpt2_p512_o512"
+              },
+              {
+                "batch": 1,
+                "end": 4,
+                "modelKey": null,
+                "mu": 1.213,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 3,
+                "workload": "gpt2_p64_o64"
+              },
+              {
+                "batch": 1,
+                "end": 7,
+                "modelKey": null,
+                "mu": 0.543,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "3g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 4,
+                "workload": "llama_p2048_o64"
+              }
+            ],
+            "source": "planned"
+          }
+        ],
+        "metadata": {
+          "arrivals": {
+            "gpt2_p512_o512": 0,
+            "gpt2_p64_o64": 0,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0.1795511221945137,
+            "resnet50_image": 147.12836721576207,
+            "vgg16_image": 400.5084112149533,
+            "vit_base_image": 73.56037151702786
+          },
+          "build_method": "exact_global_milp_aggregated",
+          "build_metrics": {
+            "aggregated_new_gpu_count": 0,
+            "cold_workload_gpu_incidence": null,
+            "configured_mip_gap": 0,
+            "current_gpu_count": 2,
+            "demand_count": 7,
+            "demand_type_count": 7,
+            "elapsed_time_sec": 0.00957798957824707,
+            "exact_preserve": 7,
+            "gpu_count": 2,
+            "gurobi_seed": 1,
+            "gurobi_threads": 8,
+            "indexed_new_gpu_count": 0,
+            "layout_count": 16,
+            "mig_preserve": 9,
+            "mip_gap": null,
+            "new_gpu_count": 0,
+            "num_constraints": 153,
+            "num_vars": 189,
+            "objective_mode": "transition_preservation",
+            "objective_order": [
+              "exact_workload"
+            ],
+            "optimality_proven": true,
+            "reused_current_gpu_count": 2,
+            "score_tuple": [
+              0,
+              7,
+              0,
+              9
+            ],
+            "selected_layouts": {
+              "0": "2+1+1+3",
+              "1": "1+1+1+1+3"
+            },
+            "solver_status": "OPTIMAL",
+            "upgrade_preserve": 0,
+            "whole_gpu_preserve": 0
+          },
+          "capacity_basis": "physical_profile_catalog",
+          "free_physical_gpu_pool": [
+            "node1-gpu1"
+          ],
+          "free_physical_gpu_pool_policy": "lifo",
+          "logical_capacity_assignments": [
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 77.565,
+              "slot": [
+                0,
+                2,
+                "2g"
+              ],
+              "workload": "vit_base_image"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 161.66,
+              "slot": [
+                2,
+                3,
+                "1g"
+              ],
+              "workload": "resnet50_image"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 42.524,
+              "slot": [
+                3,
+                4,
+                "1g"
+              ],
+              "workload": "vit_base_image"
+            },
+            {
+              "batch": 4,
+              "gpu_id": 0,
+              "logical_mu": 505.895,
+              "slot": [
+                4,
+                7,
+                "3g"
+              ],
+              "workload": "vgg16_image"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 1,
+              "logical_mu": 0.149,
+              "slot": [
+                2,
+                3,
+                "1g"
+              ],
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 1,
+              "logical_mu": 1.213,
+              "slot": [
+                3,
+                4,
+                "1g"
+              ],
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 1,
+              "logical_mu": 0.543,
+              "slot": [
+                4,
+                7,
+                "3g"
+              ],
+              "workload": "llama_p2048_o64"
+            }
+          ],
+          "next_physical_idx": 0,
+          "physical_id_map": {
+            "0": "node2-gpu0",
+            "1": "node1-gpu0"
+          },
+          "stage2_demand_count": 7,
+          "stage2_demand_type_count": 7
+        }
+      }
+    },
+    "targetGpuCount": 2,
+    "validationTargets": {
+      "targetAllocationPlan": {
+        "desiredRuntimes": [
+          {
+            "batchSize": 1,
+            "capacity": 0.149,
+            "gpu": "node1-gpu0",
+            "hostPort": 10683,
+            "model": "gpt2_p512_o512",
+            "modelKey": "gpt2_p512_o512",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "gpt2_p512_o512",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+            "runtimeModel": "gpt2_p512_o512",
+            "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+            "weight": 0.149
+          },
+          {
+            "batchSize": 1,
+            "capacity": 1.213,
+            "gpu": "node1-gpu0",
+            "hostPort": 10685,
+            "model": "gpt2_p64_o64",
+            "modelKey": "gpt2_p64_o64",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "gpt2_p64_o64",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "gpt2-p64-o64-node1-gpu0-s3-4-1g",
+            "runtimeModel": "gpt2_p64_o64",
+            "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+            "weight": 1.213
+          },
+          {
+            "batchSize": 1,
+            "capacity": 0.543,
+            "gpu": "node1-gpu0",
+            "hostPort": 10686,
+            "model": "llama_p2048_o64",
+            "modelKey": "llama_p2048_o64",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "llama_p2048_o64",
+            "profile": "3g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "llama-p2048-o64-node1-gpu0-s4-7-3g",
+            "runtimeModel": "llama_p2048_o64",
+            "slotResource": "or-sim.io/node1-gpu0-s4-8-3g",
+            "weight": 0.543
+          },
+          {
+            "batchSize": 1,
+            "capacity": 161.66,
+            "gpu": "node2-gpu0",
+            "hostPort": 10683,
+            "model": "resnet50_image",
+            "modelKey": "resnet50_image",
+            "node": "node2",
+            "outputTokens": null,
+            "placementGroup": "resnet50_image",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+            "runtimeModel": "resnet50_image",
+            "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+            "weight": 161.66
+          },
+          {
+            "batchSize": 4,
+            "capacity": 505.895,
+            "gpu": "node2-gpu0",
+            "hostPort": 10686,
+            "model": "vgg16_image",
+            "modelKey": "vgg16_image",
+            "node": "node2",
+            "outputTokens": null,
+            "placementGroup": "vgg16_image",
+            "profile": "3g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+            "runtimeModel": "vgg16_image",
+            "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+            "weight": 505.895
+          },
+          {
+            "batchSize": 1,
+            "capacity": 77.565,
+            "gpu": "node2-gpu0",
+            "hostPort": 10681,
+            "model": "vit_base_image",
+            "modelKey": "vit_base_image",
+            "node": "node2",
+            "outputTokens": null,
+            "placementGroup": "vit_base_image",
+            "profile": "2g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+            "runtimeModel": "vit_base_image",
+            "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+            "weight": 77.565
+          },
+          {
+            "batchSize": 1,
+            "capacity": 42.524,
+            "gpu": "node2-gpu0",
+            "hostPort": 10685,
+            "model": "vit_base_image",
+            "modelKey": "vit_base_image",
+            "node": "node2",
+            "outputTokens": null,
+            "placementGroup": "vit_base_image",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "vit-base-image-node2-gpu0-s3-4-1g",
+            "runtimeModel": "vit_base_image",
+            "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+            "weight": 42.524
+          }
+        ],
+        "targetState": {
+          "gpus": [
+            {
+              "gpuId": 0,
+              "instances": [
+                {
+                  "batch": 1,
+                  "end": 2,
+                  "modelKey": null,
+                  "mu": 77.565,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "2g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 0,
+                  "workload": "vit_base_image"
+                },
+                {
+                  "batch": 1,
+                  "end": 3,
+                  "modelKey": null,
+                  "mu": 161.66,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 2,
+                  "workload": "resnet50_image"
+                },
+                {
+                  "batch": 1,
+                  "end": 4,
+                  "modelKey": null,
+                  "mu": 42.524,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 3,
+                  "workload": "vit_base_image"
+                },
+                {
+                  "batch": 4,
+                  "end": 7,
+                  "modelKey": null,
+                  "mu": 505.895,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "3g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 4,
+                  "workload": "vgg16_image"
+                }
+              ],
+              "source": "planned"
+            },
+            {
+              "gpuId": 1,
+              "instances": [
+                {
+                  "batch": null,
+                  "end": 1,
+                  "modelKey": null,
+                  "mu": 0,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": false,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 0,
+                  "workload": null
+                },
+                {
+                  "batch": null,
+                  "end": 2,
+                  "modelKey": null,
+                  "mu": 0,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": false,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 1,
+                  "workload": null
+                },
+                {
+                  "batch": 1,
+                  "end": 3,
+                  "modelKey": null,
+                  "mu": 0.149,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 2,
+                  "workload": "gpt2_p512_o512"
+                },
+                {
+                  "batch": 1,
+                  "end": 4,
+                  "modelKey": null,
+                  "mu": 1.213,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 3,
+                  "workload": "gpt2_p64_o64"
+                },
+                {
+                  "batch": 1,
+                  "end": 7,
+                  "modelKey": null,
+                  "mu": 0.543,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "3g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 4,
+                  "workload": "llama_p2048_o64"
+                }
+              ],
+              "source": "planned"
+            }
+          ],
+          "metadata": {
+            "arrivals": {
+              "gpt2_p512_o512": 0,
+              "gpt2_p64_o64": 0,
+              "llama_p1024_o128": 0,
+              "llama_p2048_o64": 0.1795511221945137,
+              "resnet50_image": 147.12836721576207,
+              "vgg16_image": 400.5084112149533,
+              "vit_base_image": 73.56037151702786
+            },
+            "build_method": "exact_global_milp_aggregated",
+            "build_metrics": {
+              "aggregated_new_gpu_count": 0,
+              "cold_workload_gpu_incidence": null,
+              "configured_mip_gap": 0,
+              "current_gpu_count": 2,
+              "demand_count": 7,
+              "demand_type_count": 7,
+              "elapsed_time_sec": 0.00957798957824707,
+              "exact_preserve": 7,
+              "gpu_count": 2,
+              "gurobi_seed": 1,
+              "gurobi_threads": 8,
+              "indexed_new_gpu_count": 0,
+              "layout_count": 16,
+              "mig_preserve": 9,
+              "mip_gap": null,
+              "new_gpu_count": 0,
+              "num_constraints": 153,
+              "num_vars": 189,
+              "objective_mode": "transition_preservation",
+              "objective_order": [
+                "exact_workload"
+              ],
+              "optimality_proven": true,
+              "reused_current_gpu_count": 2,
+              "score_tuple": [
+                0,
+                7,
+                0,
+                9
+              ],
+              "selected_layouts": {
+                "0": "2+1+1+3",
+                "1": "1+1+1+1+3"
+              },
+              "solver_status": "OPTIMAL",
+              "upgrade_preserve": 0,
+              "whole_gpu_preserve": 0
+            },
+            "capacity_basis": "physical_profile_catalog",
+            "free_physical_gpu_pool": [
+              "node1-gpu1"
+            ],
+            "free_physical_gpu_pool_policy": "lifo",
+            "logical_capacity_assignments": [
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 77.565,
+                "slot": [
+                  0,
+                  2,
+                  "2g"
+                ],
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 161.66,
+                "slot": [
+                  2,
+                  3,
+                  "1g"
+                ],
+                "workload": "resnet50_image"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 42.524,
+                "slot": [
+                  3,
+                  4,
+                  "1g"
+                ],
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 4,
+                "gpu_id": 0,
+                "logical_mu": 505.895,
+                "slot": [
+                  4,
+                  7,
+                  "3g"
+                ],
+                "workload": "vgg16_image"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 1,
+                "logical_mu": 0.149,
+                "slot": [
+                  2,
+                  3,
+                  "1g"
+                ],
+                "workload": "gpt2_p512_o512"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 1,
+                "logical_mu": 1.213,
+                "slot": [
+                  3,
+                  4,
+                  "1g"
+                ],
+                "workload": "gpt2_p64_o64"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 1,
+                "logical_mu": 0.543,
+                "slot": [
+                  4,
+                  7,
+                  "3g"
+                ],
+                "workload": "llama_p2048_o64"
+              }
+            ],
+            "next_physical_idx": 0,
+            "physical_id_map": {
+              "0": "node2-gpu0",
+              "1": "node1-gpu0"
+            },
+            "stage2_demand_count": 7,
+            "stage2_demand_type_count": 7
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "actionStatuses": [],
+    "message": "empty action DAG validated by Go transition executor",
+    "phase": "Executed",
+    "transitionExecution": {
+      "cudaVerification": {},
+      "durationsSeconds": {
+        "total": 0.064957181
+      },
+      "metrics": {
+        "finalValidation": {
+          "actualMigSlotCount": 9,
+          "actualRuntimeCount": 7,
+          "expectedMigSlotCount": 9,
+          "expectedRuntimeCount": 7,
+          "extraMigSlots": [],
+          "extraRuntimeBindings": [],
+          "liveBatchFailures": [],
+          "missingMigSlots": [],
+          "missingRuntimeBindings": [],
+          "ok": true
+        },
+        "gpuCountBaseline": {
+          "source": 2,
+          "target": 2
+        },
+        "routerMonitor": {
+          "active": true,
+          "demandRatePolicy": "fixed_input_not_observed",
+          "generatedAt": "2026-10-06T12:52:54.792806713Z",
+          "latencySLOMs": {
+            "gpt2_p512_o512": 100,
+            "gpt2_p64_o64": 50,
+            "llama_p1024_o128": 180,
+            "llama_p2048_o64": 250,
+            "resnet50_image": 100,
+            "vgg16_image": 100,
+            "vit_base_image": 300
+          },
+          "models": {},
+          "planName": "plan-live-v2-20261006t124428605054z-r11",
+          "sourceArrival": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 109.74604911579873,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          },
+          "startedAt": "2026-10-06T12:52:54.792802174Z",
+          "targetArrival": {
+            "gpt2_p512_o512": 0,
+            "gpt2_p64_o64": 0,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0.1795511221945137,
+            "resnet50_image": 147.12836721576207,
+            "vgg16_image": 400.5084112149533,
+            "vit_base_image": 73.56037151702786
+          }
+        },
+        "routerSLO": {
+          "active": false,
+          "demandRatePolicy": "fixed_input_not_observed",
+          "finishedAt": "2026-10-06T12:52:54.83634496Z",
+          "generatedAt": "2026-10-06T12:52:54.836357263Z",
+          "latencySLOMs": {
+            "gpt2_p512_o512": 100,
+            "gpt2_p64_o64": 50,
+            "llama_p1024_o128": 180,
+            "llama_p2048_o64": 250,
+            "resnet50_image": 100,
+            "vgg16_image": 100,
+            "vit_base_image": 300
+          },
+          "models": {
+            "resnet50_image": {
+              "avgLatencyMs": 8.75,
+              "demandRate": 147.12836721576207,
+              "demandRatePolicy": "fixed_input_not_observed",
+              "demandRateSLOEvaluated": false,
+              "demandRateSLOViolated": false,
+              "errors": 0,
+              "latencySLOMs": 100,
+              "latencySLOViolated": false,
+              "latencySLOViolationSeconds": 0,
+              "latencyViolationCount": 0,
+              "maxLatencyMs": 12,
+              "requests": 4,
+              "sourceDemandRate": 109.74604911579873
+            },
+            "vgg16_image": {
+              "avgLatencyMs": 6.421,
+              "demandRate": 400.5084112149533,
+              "demandRatePolicy": "fixed_input_not_observed",
+              "demandRateSLOEvaluated": false,
+              "demandRateSLOViolated": false,
+              "errors": 0,
+              "latencySLOMs": 100,
+              "latencySLOViolated": false,
+              "latencySLOViolationSeconds": 0,
+              "latencyViolationCount": 0,
+              "maxLatencyMs": 8,
+              "requests": 19,
+              "sourceDemandRate": 444.6504672897196
+            },
+            "vit_base_image": {
+              "avgLatencyMs": 16.5,
+              "demandRate": 73.56037151702786,
+              "demandRatePolicy": "fixed_input_not_observed",
+              "demandRateSLOEvaluated": false,
+              "demandRateSLOViolated": false,
+              "errors": 0,
+              "latencySLOMs": 300,
+              "latencySLOViolated": false,
+              "latencySLOViolationSeconds": 0,
+              "latencyViolationCount": 0,
+              "maxLatencyMs": 21,
+              "requests": 2,
+              "sourceDemandRate": 73.56037151702786
+            }
+          },
+          "planName": "plan-live-v2-20261006t124428605054z-r11",
+          "sourceArrival": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 109.74604911579873,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          },
+          "startedAt": "2026-10-06T12:52:54.792802174Z",
+          "targetArrival": {
+            "gpt2_p512_o512": 0,
+            "gpt2_p64_o64": 0,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0.1795511221945137,
+            "resnet50_image": 147.12836721576207,
+            "vgg16_image": 400.5084112149533,
+            "vit_base_image": 73.56037151702786
+          }
+        }
+      },
+      "timestamps": {
+        "executorFinishedAt": "2026-10-06T12:52:54.83620149Z",
+        "executorStartedAt": "2026-10-06T12:52:54.771244319Z",
+        "finalValidationFinishedAt": "2026-10-06T12:52:54.83077929Z",
+        "finalValidationPassedAt": "2026-10-06T12:52:54.836200949Z",
+        "finalValidationStartedAt": "2026-10-06T12:52:54.793018802Z"
+      }
+    }
+  }
+}

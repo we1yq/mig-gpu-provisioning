@@ -1,0 +1,13 @@
+window,part,condition,layout,clock_lock,rep,runtime,role,workload,profile,batch,offered_rps,completed,errors,rate,gpu_ms_median,gpu_ms_p10,gpu_ms_p90,queue_ms_median,extra
+w001,catalogcheck,pin=core,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-resnet50,target,resnet50_image,1g,1,,6483,0,185.2286,5.182,5.061,5.31,4.574,"cpu=2,34 load=saturated"
+w002,catalogcheck,pin=single,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-resnet50,target,resnet50_image,1g,1,,6427,0,183.6286,5.224,5.099,5.345,4.633,cpu=2 load=saturated
+w003,catalogcheck,pin=core,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-resnet50,target,resnet50_image,1g,1,,6342,0,181.2,5.259,5.136,5.396,4.666,"cpu=2,34 load=saturated"
+w004,catalogcheck,pin=single,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-resnet50,target,resnet50_image,1g,1,,6530,0,186.5714,5.131,5.033,5.275,4.55,cpu=2 load=saturated
+w005,catalogcheck,pin=core,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-vit,target,vit_base_image,1g,1,,1748,0,49.9429,19.806,19.796,19.824,19.16,"cpu=2,34 load=saturated"
+w006,catalogcheck,pin=single,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-vit,target,vit_base_image,1g,1,,1748,0,49.9429,19.805,19.794,19.822,19.169,cpu=2 load=saturated
+w007,catalogcheck,pin=core,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-vit,target,vit_base_image,1g,1,,1746,0,49.8857,19.806,19.795,19.822,19.16,"cpu=2,34 load=saturated"
+w008,catalogcheck,pin=single,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-vit,target,vit_base_image,1g,1,,1747,0,49.9143,19.808,19.798,19.822,19.155,cpu=2 load=saturated
+w009,catalogcheck,pin=core,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-vgg16,target,vgg16_image,1g,1,,4178,0,119.3714,8.151,8.144,8.167,7.564,"cpu=2,34 load=saturated"
+w010,catalogcheck,pin=single,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-vgg16,target,vgg16_image,1g,1,,4183,0,119.5143,8.15,8.143,8.166,7.547,cpu=2 load=saturated
+w011,catalogcheck,pin=core,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-vgg16,target,vgg16_image,1g,1,,4180,0,119.4286,8.152,8.145,8.169,7.56,"cpu=2,34 load=saturated"
+w012,catalogcheck,pin=single,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-vgg16,target,vgg16_image,1g,1,,4181,0,119.4571,8.149,8.142,8.165,7.542,cpu=2 load=saturated

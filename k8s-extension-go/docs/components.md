@@ -84,10 +84,10 @@ choose the active, acceptingNew, non-draining endpoint with the lowest score
 This lets multiple runtime Pods for the same model share traffic according to
 their planned capacity while still reacting to instantaneous queue pressure.
 
-The current three-GPU cluster includes `ampere`, whose inbound firewall only
-allows ports `10600-10800`. Runtime Pods placed on ampere must therefore either
+The current three-GPU cluster includes `node1`, whose inbound firewall only
+allows ports `10600-10800`. Runtime Pods placed on node1 must therefore either
 use host-network ports in that range; ordinary cross-node Pod overlay traffic to
-Pods on ampere is not a reliable backend discovery path.
+Pods on node1 is not a reliable backend discovery path.
 
 ## Image Distribution
 

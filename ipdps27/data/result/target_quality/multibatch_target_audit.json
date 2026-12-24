@@ -1,0 +1,12 @@
+{
+  "targets_validated": 72,
+  "distinct_physical_options_used": 32,
+  "checks": [
+    "catalog membership including batch",
+    "physical mu",
+    "demand coverage",
+    "unique GPU ids",
+    "nonoverlapping occupied slots"
+  ],
+  "scope": "target feasibility only; not transition safety"
+}

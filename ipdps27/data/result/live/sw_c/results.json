@@ -1,0 +1,51 @@
+{
+  "artifact_validation_ok": true,
+  "completed_rounds": 12,
+  "expected_rounds": 12,
+  "experiment_mode": "e1_continuous_traffic",
+  "failure": null,
+  "first_round": 1,
+  "ok": true,
+  "r13_cleanup": {
+    "actionCount": 30,
+    "actionCounts": {
+      "clear_gpu_binding": 2,
+      "clear_template": 2,
+      "deactivate_instance_route": 8,
+      "delete_instance": 8,
+      "return_gpu": 2,
+      "wait_instance_drain": 8
+    },
+    "allActionsCompleted": true,
+    "errors": [],
+    "finalValidation": {
+      "errors": [],
+      "observedPhysicalIds": [
+        "node1-gpu0",
+        "node1-gpu1",
+        "node2-gpu0"
+      ],
+      "ok": true,
+      "routesObserved": 0,
+      "targetPhysicalIds": []
+    },
+    "includedInMeasuredTwelveRoundAggregate": false,
+    "makespanSeconds": 0.06301859766244888,
+    "ok": true,
+    "planName": "plan-live-v2-20261006t122915793242z-r13",
+    "planPhase": "Executed",
+    "purpose": "explicit-zero-demand-cleanup",
+    "queueCounts": {
+      "active": 0,
+      "available": 3,
+      "transitioning": 0
+    },
+    "round": 13,
+    "routeCount": 0,
+    "runId": "20261006T122915.793242Z",
+    "runtimePodCount": 0
+  },
+  "range_run": false,
+  "run_id": "20261006T122915.793242Z",
+  "stage3_variant": "sw-c"
+}

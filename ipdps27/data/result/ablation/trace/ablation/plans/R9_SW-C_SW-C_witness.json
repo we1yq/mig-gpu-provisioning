@@ -1,0 +1,88 @@
+[
+  {
+    "action": "a0014_apply_batch_SLOT-gpu30-4-7-3g",
+    "workload": "vgg16_image",
+    "minimum_prefix_capacity": 2253.5060000000003,
+    "required": 2303.9999999999995,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu30-0-4-4g",
+      "a0001_apply_batch_SLOT-gpu30-0-4-4g",
+      "a0004_patch_batch_config_SLOT-gpu30-4-7-3g",
+      "a0005_deactivate_instance_route_SLOT-gpu33-2-3-1g",
+      "a0006_wait_instance_drain_SLOT-gpu33-2-3-1g",
+      "a0010_patch_batch_config_SLOT-gpu33-3-4-1g",
+      "a0011_apply_batch_SLOT-gpu33-3-4-1g",
+      "a0014_apply_batch_SLOT-gpu30-4-7-3g",
+      "a0017_patch_batch_config_SLOT-gpu46-4-7-3g",
+      "a0018_apply_batch_SLOT-gpu46-4-7-3g",
+      "a0021_deactivate_instance_route_DELETE-gpu47",
+      "a0022_wait_instance_drain_DELETE-gpu47",
+      "a0023_deactivate_instance_route_DELETE-gpu47",
+      "a0024_wait_instance_drain_DELETE-gpu47",
+      "a0025_delete_instance_DELETE-gpu47",
+      "a0026_delete_instance_DELETE-gpu47"
+    ]
+  },
+  {
+    "action": "a0018_apply_batch_SLOT-gpu46-4-7-3g",
+    "workload": "vgg16_image",
+    "minimum_prefix_capacity": 2253.5060000000003,
+    "required": 2303.9999999999995,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu30-0-4-4g",
+      "a0001_apply_batch_SLOT-gpu30-0-4-4g",
+      "a0004_patch_batch_config_SLOT-gpu30-4-7-3g",
+      "a0005_deactivate_instance_route_SLOT-gpu33-2-3-1g",
+      "a0006_wait_instance_drain_SLOT-gpu33-2-3-1g",
+      "a0010_patch_batch_config_SLOT-gpu33-3-4-1g",
+      "a0011_apply_batch_SLOT-gpu33-3-4-1g",
+      "a0014_apply_batch_SLOT-gpu30-4-7-3g",
+      "a0017_patch_batch_config_SLOT-gpu46-4-7-3g",
+      "a0018_apply_batch_SLOT-gpu46-4-7-3g",
+      "a0021_deactivate_instance_route_DELETE-gpu47",
+      "a0022_wait_instance_drain_DELETE-gpu47",
+      "a0023_deactivate_instance_route_DELETE-gpu47",
+      "a0024_wait_instance_drain_DELETE-gpu47",
+      "a0025_delete_instance_DELETE-gpu47",
+      "a0026_delete_instance_DELETE-gpu47"
+    ]
+  },
+  {
+    "action": "a0021_deactivate_instance_route_DELETE-gpu47",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 219.512,
+    "required": 367.8018575851393,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu30-0-4-4g",
+      "a0001_apply_batch_SLOT-gpu30-0-4-4g",
+      "a0004_patch_batch_config_SLOT-gpu30-4-7-3g",
+      "a0005_deactivate_instance_route_SLOT-gpu33-2-3-1g",
+      "a0006_wait_instance_drain_SLOT-gpu33-2-3-1g",
+      "a0010_patch_batch_config_SLOT-gpu33-3-4-1g",
+      "a0011_apply_batch_SLOT-gpu33-3-4-1g",
+      "a0014_apply_batch_SLOT-gpu30-4-7-3g",
+      "a0021_deactivate_instance_route_DELETE-gpu47",
+      "a0023_deactivate_instance_route_DELETE-gpu47",
+      "a0024_wait_instance_drain_DELETE-gpu47",
+      "a0026_delete_instance_DELETE-gpu47"
+    ]
+  },
+  {
+    "action": "a0023_deactivate_instance_route_DELETE-gpu47",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 219.512,
+    "required": 367.8018575851393,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu30-0-4-4g",
+      "a0001_apply_batch_SLOT-gpu30-0-4-4g",
+      "a0004_patch_batch_config_SLOT-gpu30-4-7-3g",
+      "a0005_deactivate_instance_route_SLOT-gpu33-2-3-1g",
+      "a0006_wait_instance_drain_SLOT-gpu33-2-3-1g",
+      "a0010_patch_batch_config_SLOT-gpu33-3-4-1g",
+      "a0011_apply_batch_SLOT-gpu33-3-4-1g",
+      "a0014_apply_batch_SLOT-gpu30-4-7-3g",
+      "a0021_deactivate_instance_route_DELETE-gpu47",
+      "a0023_deactivate_instance_route_DELETE-gpu47"
+    ]
+  }
+]

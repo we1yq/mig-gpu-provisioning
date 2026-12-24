@@ -1,0 +1,9 @@
+window,method,cases,reached,safe
+30min,affinity_first_parvagpu,48,48,48
+30min,jormungandr,48,48,48
+30min,ours,48,48,48
+30min,parvagpu_mig,48,46,46
+60min,affinity_first_parvagpu,24,24,24
+60min,jormungandr,24,24,24
+60min,ours,24,24,24
+60min,parvagpu_mig,24,22,22

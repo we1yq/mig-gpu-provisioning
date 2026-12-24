@@ -1,0 +1,46 @@
+[
+  {
+    "time": 0,
+    "occupied": 15
+  },
+  {
+    "time": 0.0,
+    "occupied": 17
+  },
+  {
+    "time": 16.822128497,
+    "occupied": 17
+  },
+  {
+    "time": 30.680170997,
+    "occupied": 16
+  },
+  {
+    "time": 33.644256994,
+    "occupied": 16
+  },
+  {
+    "time": 50.466385491,
+    "occupied": 16
+  },
+  {
+    "time": 67.288513988,
+    "occupied": 16
+  },
+  {
+    "time": 83.852732988,
+    "occupied": 15
+  },
+  {
+    "time": 84.110642485,
+    "occupied": 15
+  },
+  {
+    "time": 100.674861485,
+    "occupied": 14
+  },
+  {
+    "time": 100.932770982,
+    "occupied": 13
+  }
+]

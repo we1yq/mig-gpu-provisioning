@@ -1,0 +1,12 @@
+{
+  "actionCount": 8,
+  "conservativePeakGpuCount": 1,
+  "errors": [],
+  "ok": true,
+  "physicalIds": [
+    "node1-gpu0"
+  ],
+  "plannerStatus": "OPTIMAL",
+  "stage3Variant": "sw-c",
+  "targetGpuCount": 1
+}

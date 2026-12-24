@@ -1,0 +1,30 @@
+[
+  {
+    "action": "a0019_apply_batch_SLOT-gpu13-4-7-3g",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 128.936,
+    "required": 152.5516355905364,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu5-2-4-2g",
+      "a0001_apply_batch_SLOT-gpu5-2-4-2g",
+      "a0004_patch_batch_config_SLOT-gpu13-0-1-1g",
+      "a0005_apply_batch_SLOT-gpu13-0-1-1g",
+      "a0008_patch_batch_config_SLOT-gpu13-1-2-1g",
+      "a0009_apply_batch_SLOT-gpu13-1-2-1g",
+      "a0012_patch_batch_config_SLOT-gpu13-4-7-3g",
+      "a0013_allocate_gpu_CREATE-gpu14",
+      "a0014_configure_full_template_CREATE-gpu14",
+      "a0015_bind_target_gpu_CREATE-gpu14",
+      "a0019_apply_batch_SLOT-gpu13-4-7-3g",
+      "a0022_allocate_gpu_CREATE-gpu15",
+      "a0023_configure_full_template_CREATE-gpu15",
+      "a0024_bind_target_gpu_CREATE-gpu15",
+      "a0030_allocate_gpu_CREATE-gpu16",
+      "a0031_configure_full_template_CREATE-gpu16",
+      "a0032_bind_target_gpu_CREATE-gpu16",
+      "a0040_allocate_gpu_CREATE-gpu17",
+      "a0041_configure_full_template_CREATE-gpu17",
+      "a0042_bind_target_gpu_CREATE-gpu17"
+    ]
+  }
+]

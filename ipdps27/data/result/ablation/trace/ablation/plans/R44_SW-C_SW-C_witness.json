@@ -1,0 +1,38 @@
+[
+  {
+    "action": "a0025_deactivate_instance_route_PARTIAL-RECONF-gpu109",
+    "workload": "llama_p1024_o128",
+    "minimum_prefix_capacity": 5.5100000000000025,
+    "required": 5.975103734439833,
+    "witness_prefix": [
+      "a0000_deactivate_instance_route_PARTIAL-RECONF-gpu102",
+      "a0002_deactivate_instance_route_PARTIAL-RECONF-gpu102",
+      "a0004_deactivate_instance_route_PARTIAL-RECONF-gpu102",
+      "a0013_deactivate_instance_route_PARTIAL-RECONF-gpu109",
+      "a0019_allocate_gpu_CREATE-gpu115",
+      "a0020_configure_full_template_CREATE-gpu115",
+      "a0021_bind_target_gpu_CREATE-gpu115",
+      "a0025_deactivate_instance_route_PARTIAL-RECONF-gpu109",
+      "a0034_deactivate_instance_route_PARTIAL-RECONF-gpu114",
+      "a0035_wait_instance_drain_PARTIAL-RECONF-gpu114",
+      "a0036_delete_instance_PARTIAL-RECONF-gpu114"
+    ]
+  },
+  {
+    "action": "a0034_deactivate_instance_route_PARTIAL-RECONF-gpu114",
+    "workload": "llama_p1024_o128",
+    "minimum_prefix_capacity": 5.5100000000000025,
+    "required": 5.975103734439833,
+    "witness_prefix": [
+      "a0000_deactivate_instance_route_PARTIAL-RECONF-gpu102",
+      "a0002_deactivate_instance_route_PARTIAL-RECONF-gpu102",
+      "a0004_deactivate_instance_route_PARTIAL-RECONF-gpu102",
+      "a0013_deactivate_instance_route_PARTIAL-RECONF-gpu109",
+      "a0019_allocate_gpu_CREATE-gpu115",
+      "a0020_configure_full_template_CREATE-gpu115",
+      "a0021_bind_target_gpu_CREATE-gpu115",
+      "a0025_deactivate_instance_route_PARTIAL-RECONF-gpu109",
+      "a0034_deactivate_instance_route_PARTIAL-RECONF-gpu114"
+    ]
+  }
+]

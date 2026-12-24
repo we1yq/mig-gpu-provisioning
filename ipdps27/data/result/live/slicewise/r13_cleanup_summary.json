@@ -1,0 +1,10 @@
+{
+  "errors": [
+    "kubectl get migactionplans/plan-live-v2-20261006t113814016358z-r13 -n or-sim-exp -o json failed (1): The connection to the server 203.0.113.13:6443 was refused - did you specify the right host or port?"
+  ],
+  "includedInMeasuredTwelveRoundAggregate": false,
+  "ok": false,
+  "purpose": "explicit-zero-demand-cleanup",
+  "round": 13,
+  "runId": "20261006T113814.016358Z"
+}

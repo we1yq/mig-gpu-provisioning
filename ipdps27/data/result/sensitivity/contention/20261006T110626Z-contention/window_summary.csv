@@ -1,0 +1,9 @@
+window,part,condition,layout,clock_lock,rep,runtime,role,workload,profile,batch,offered_rps,completed,errors,rate,gpu_ms_median,gpu_ms_p10,gpu_ms_p90,queue_ms_median,extra
+w001,catalogcheck,pin=core,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-gpt2,target,gpt2_p64_o64,1g,1,,49,0,1.4172,703.291,698.023,708.758,0.651,"cpu=2,34 load=saturated"
+w002,catalogcheck,pin=single,node2-gpu0 1g@0,,1,ctn-node2-g0-s0-1g-gpt2,target,gpt2_p64_o64,1g,1,,49,0,1.3842,720.397,714.395,727.18,0.628,cpu=2 load=saturated
+w003,catalogcheck,pin=core,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-gpt2,target,gpt2_p64_o64,1g,1,,49,0,1.3982,713.019,707.566,720.126,0.588,"cpu=2,34 load=saturated"
+w004,catalogcheck,pin=single,node2-gpu0 1g@0,,2,ctn-node2-g0-s0-1g-gpt2,target,gpt2_p64_o64,1g,1,,48,0,1.3715,727.212,720.242,732.533,0.625,cpu=2 load=saturated
+w005,catalogcheck,pin=core,node2-gpu0 2g@0,,1,ctn-node2-g0-s0-2g-llama,target,llama_p1024_o128,2g,1,,9,0,0.262,3812.433,3810.528,3813.836,3.108,"cpu=2,34 load=saturated"
+w006,catalogcheck,pin=single,node2-gpu0 2g@0,,1,ctn-node2-g0-s0-2g-llama,target,llama_p1024_o128,2g,1,,9,0,0.262,3812.261,3811.462,3815.388,3.177,cpu=2 load=saturated
+w007,catalogcheck,pin=core,node2-gpu0 2g@0,,2,ctn-node2-g0-s0-2g-llama,target,llama_p1024_o128,2g,1,,9,0,0.262,3812.613,3811.692,3815.277,3.107,"cpu=2,34 load=saturated"
+w008,catalogcheck,pin=single,node2-gpu0 2g@0,,2,ctn-node2-g0-s0-2g-llama,target,llama_p1024_o128,2g,1,,9,0,0.262,3812.882,3810.044,3817.683,3.009,cpu=2 load=saturated

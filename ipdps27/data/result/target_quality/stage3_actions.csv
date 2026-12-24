@@ -1,0 +1,73 @@
+repeat,transition,change,method,target_gpu_count,reached_target,created_pods,deleted_pods,created_mig_instances,deleted_mig_instances,created_instances,deleted_instances,reconfigured_gpus,instance_create,instance_delete,configuration_change,batch_change,bridge_workload_replacement,total_abstract_actions
+0,T0,Diurnal scale-up,ours,17,True,54,0,54,0,54,0,54,54,0,54,5,0,108
+0,T0,Diurnal scale-up,affinity_first_parvagpu,18,True,55,0,55,0,55,0,55,55,0,55,4,0,110
+0,T0,Diurnal scale-up,parvagpu_mig,18,True,60,8,55,3,60,8,58,60,8,58,0,0,126
+0,T0,Diurnal scale-up,jormungandr,19,True,71,9,66,4,71,9,70,71,9,70,0,0,150
+1,T0,Diurnal scale-up,ours,17,True,54,0,54,0,54,0,54,54,0,54,5,0,108
+1,T0,Diurnal scale-up,affinity_first_parvagpu,18,True,55,0,55,0,55,0,55,55,0,55,4,0,110
+1,T0,Diurnal scale-up,parvagpu_mig,18,True,60,8,55,3,60,8,58,60,8,58,0,0,126
+1,T0,Diurnal scale-up,jormungandr,19,True,71,9,66,4,71,9,70,71,9,70,0,0,150
+2,T0,Diurnal scale-up,ours,17,True,54,0,54,0,54,0,54,54,0,54,5,0,108
+2,T0,Diurnal scale-up,affinity_first_parvagpu,18,True,55,0,55,0,55,0,55,55,0,55,4,0,110
+2,T0,Diurnal scale-up,parvagpu_mig,18,True,60,8,55,3,60,8,58,60,8,58,0,0,126
+2,T0,Diurnal scale-up,jormungandr,19,True,71,9,66,4,71,9,70,71,9,70,0,0,150
+0,T1,Post-peak compaction,ours,5,True,4,57,2,55,4,57,57,4,57,57,4,0,118
+0,T1,Post-peak compaction,affinity_first_parvagpu,10,True,0,56,0,56,0,56,56,0,56,56,4,0,112
+0,T1,Post-peak compaction,parvagpu_mig,5,True,5,62,1,58,5,62,59,5,62,59,1,0,126
+0,T1,Post-peak compaction,jormungandr,8,True,12,51,8,47,12,51,55,12,51,55,1,0,118
+1,T1,Post-peak compaction,ours,5,True,4,57,2,55,4,57,57,4,57,57,4,0,118
+1,T1,Post-peak compaction,affinity_first_parvagpu,10,True,0,56,0,56,0,56,56,0,56,56,4,0,112
+1,T1,Post-peak compaction,parvagpu_mig,5,True,5,62,1,58,5,62,59,5,62,59,1,0,126
+1,T1,Post-peak compaction,jormungandr,8,True,12,51,8,47,12,51,55,12,51,55,1,0,118
+2,T1,Post-peak compaction,ours,5,True,4,57,2,55,4,57,57,4,57,57,4,0,118
+2,T1,Post-peak compaction,affinity_first_parvagpu,10,True,0,56,0,56,0,56,56,0,56,56,4,0,112
+2,T1,Post-peak compaction,parvagpu_mig,5,True,5,62,1,58,5,62,59,5,62,59,1,0,126
+2,T1,Post-peak compaction,jormungandr,8,True,12,51,8,47,12,51,55,12,51,55,1,0,118
+0,T2,Vision-to-LLM mix shift,ours,21,True,68,13,65,10,68,13,75,68,13,75,7,0,156
+0,T2,Vision-to-LLM mix shift,affinity_first_parvagpu,21,True,69,15,68,14,69,15,82,69,15,82,2,0,166
+0,T2,Vision-to-LLM mix shift,parvagpu_mig,21,True,74,24,69,19,74,24,88,74,24,88,1,0,186
+0,T2,Vision-to-LLM mix shift,jormungandr,24,True,93,20,85,12,93,20,97,93,20,97,1,0,210
+1,T2,Vision-to-LLM mix shift,ours,21,True,68,13,65,10,68,13,75,68,13,75,7,0,156
+1,T2,Vision-to-LLM mix shift,affinity_first_parvagpu,21,True,69,15,68,14,69,15,82,69,15,82,2,0,166
+1,T2,Vision-to-LLM mix shift,parvagpu_mig,21,True,74,24,69,19,74,24,88,74,24,88,1,0,186
+1,T2,Vision-to-LLM mix shift,jormungandr,24,True,93,20,85,12,93,20,97,93,20,97,1,0,210
+2,T2,Vision-to-LLM mix shift,ours,21,True,68,13,65,10,68,13,75,68,13,75,7,0,156
+2,T2,Vision-to-LLM mix shift,affinity_first_parvagpu,21,True,69,15,68,14,69,15,82,69,15,82,2,0,166
+2,T2,Vision-to-LLM mix shift,parvagpu_mig,21,True,74,24,69,19,74,24,88,74,24,88,1,0,186
+2,T2,Vision-to-LLM mix shift,jormungandr,24,True,93,20,85,12,93,20,97,93,20,97,1,0,210
+0,T3,LLM-to-vision mix shift,ours,6,True,8,71,7,70,8,71,77,8,71,77,4,0,156
+0,T3,LLM-to-vision mix shift,affinity_first_parvagpu,11,True,12,69,8,65,12,69,73,12,69,73,5,0,154
+0,T3,LLM-to-vision mix shift,parvagpu_mig,6,True,20,76,14,70,20,76,84,20,76,84,2,1,180
+0,T3,LLM-to-vision mix shift,jormungandr,8,True,33,79,23,69,33,79,92,33,79,92,2,3,204
+1,T3,LLM-to-vision mix shift,ours,6,True,8,71,7,70,8,71,77,8,71,77,4,0,156
+1,T3,LLM-to-vision mix shift,affinity_first_parvagpu,11,True,12,69,8,65,12,69,73,12,69,73,5,0,154
+1,T3,LLM-to-vision mix shift,parvagpu_mig,6,True,20,76,14,70,20,76,84,20,76,84,2,1,180
+1,T3,LLM-to-vision mix shift,jormungandr,8,True,33,79,23,69,33,79,92,33,79,92,2,3,204
+2,T3,LLM-to-vision mix shift,ours,6,True,8,71,7,70,8,71,77,8,71,77,4,0,156
+2,T3,LLM-to-vision mix shift,affinity_first_parvagpu,11,True,12,69,8,65,12,69,73,12,69,73,5,0,154
+2,T3,LLM-to-vision mix shift,parvagpu_mig,6,True,20,76,14,70,20,76,84,20,76,84,2,1,180
+2,T3,LLM-to-vision mix shift,jormungandr,8,True,33,79,23,69,33,79,92,33,79,92,2,3,204
+0,T4,Hot model arrival,ours,19,True,36,0,36,0,36,0,36,36,0,36,0,0,72
+0,T4,Hot model arrival,affinity_first_parvagpu,21,True,40,0,40,0,40,0,40,40,0,40,9,0,80
+0,T4,Hot model arrival,parvagpu_mig,19,True,52,15,51,14,52,15,65,52,15,65,2,0,132
+0,T4,Hot model arrival,jormungandr,22,True,58,9,54,5,58,9,59,58,9,59,3,0,126
+1,T4,Hot model arrival,ours,19,True,36,0,36,0,36,0,36,36,0,36,0,0,72
+1,T4,Hot model arrival,affinity_first_parvagpu,21,True,40,0,40,0,40,0,40,40,0,40,9,0,80
+1,T4,Hot model arrival,parvagpu_mig,19,True,52,15,51,14,52,15,65,52,15,65,2,0,132
+1,T4,Hot model arrival,jormungandr,22,True,58,9,54,5,58,9,59,58,9,59,3,0,126
+2,T4,Hot model arrival,ours,19,True,36,0,36,0,36,0,36,36,0,36,0,0,72
+2,T4,Hot model arrival,affinity_first_parvagpu,21,True,40,0,40,0,40,0,40,40,0,40,9,0,80
+2,T4,Hot model arrival,parvagpu_mig,19,True,52,15,51,14,52,15,65,52,15,65,2,0,132
+2,T4,Hot model arrival,jormungandr,22,True,58,9,54,5,58,9,59,58,9,59,3,0,126
+0,T5,Hot model departure,ours,7,True,11,51,10,50,11,51,60,11,51,60,1,0,122
+0,T5,Hot model departure,affinity_first_parvagpu,17,True,0,40,0,40,0,40,40,0,40,40,9,0,80
+0,T5,Hot model departure,parvagpu_mig,7,True,14,57,13,56,14,57,69,14,57,69,2,0,140
+0,T5,Hot model departure,jormungandr,10,True,24,48,21,45,24,48,66,24,48,66,3,0,138
+1,T5,Hot model departure,ours,7,True,11,51,10,50,11,51,60,11,51,60,1,0,122
+1,T5,Hot model departure,affinity_first_parvagpu,17,True,0,40,0,40,0,40,40,0,40,40,9,0,80
+1,T5,Hot model departure,parvagpu_mig,7,True,14,57,13,56,14,57,69,14,57,69,2,0,140
+1,T5,Hot model departure,jormungandr,10,True,24,48,21,45,24,48,66,24,48,66,3,0,138
+2,T5,Hot model departure,ours,7,True,11,51,10,50,11,51,60,11,51,60,1,0,122
+2,T5,Hot model departure,affinity_first_parvagpu,17,True,0,40,0,40,0,40,40,0,40,40,9,0,80
+2,T5,Hot model departure,parvagpu_mig,7,True,14,57,13,56,14,57,69,14,57,69,2,0,140
+2,T5,Hot model departure,jormungandr,10,True,24,48,21,45,24,48,66,24,48,66,3,0,138

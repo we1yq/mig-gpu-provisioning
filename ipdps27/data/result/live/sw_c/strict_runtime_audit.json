@@ -1,0 +1,390 @@
+{
+  "errors": [],
+  "ok": true,
+  "rounds": [
+    {
+      "actionCount": 38,
+      "actualRouteCount": 13,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 26.916076,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 1,
+      "sameGpuDistinctSlotPlaceOverlapCount": 23,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 13
+    },
+    {
+      "actionCount": 4,
+      "actualRouteCount": 13,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 1.363166,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 2,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 13
+    },
+    {
+      "actionCount": 9,
+      "actualRouteCount": 13,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 12.153809,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 3,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 13
+    },
+    {
+      "actionCount": 31,
+      "actualRouteCount": 9,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 25.141474,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 4,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 9
+    },
+    {
+      "actionCount": 33,
+      "actualRouteCount": 6,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 18.488993,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 5,
+      "sameGpuDistinctSlotPlaceOverlapCount": 1,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 6
+    },
+    {
+      "actionCount": 8,
+      "actualRouteCount": 6,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 1.672512,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 6,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 6
+    },
+    {
+      "actionCount": 8,
+      "actualRouteCount": 6,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 0.963028,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 7,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 6
+    },
+    {
+      "actionCount": 4,
+      "actualRouteCount": 6,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 0.75895,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 8,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 6
+    },
+    {
+      "actionCount": 10,
+      "actualRouteCount": 7,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 23.003557,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 9,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 7
+    },
+    {
+      "actionCount": 18,
+      "actualRouteCount": 6,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 7.921857,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 10,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 6
+    },
+    {
+      "actionCount": 6,
+      "actualRouteCount": 7,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 20.685718,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 11,
+      "sameGpuDistinctSlotPlaceOverlapCount": 0,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 7
+    },
+    {
+      "actionCount": 19,
+      "actualRouteCount": 8,
+      "allActionsCompleted": true,
+      "executorFinalValidationOk": true,
+      "makespanSeconds": 27.040904,
+      "mismatches": [],
+      "nonCompletedActions": [],
+      "round": 12,
+      "sameGpuDistinctSlotPlaceOverlapCount": 1,
+      "targetMatchesActual": true,
+      "targetRuntimeCount": 8
+    }
+  ],
+  "runId": "20261006T122915.793242Z",
+  "sameGpuDistinctSlotPlaceOverlaps": [
+    {
+      "actionA": "a0018_place_instance_CREATE-gpu1",
+      "actionB": "a0022_place_instance_CREATE-gpu1",
+      "gpu": "node1-gpu1",
+      "round": 1,
+      "seconds": 0.5935730000000001,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[4, 7, '3g']"
+    },
+    {
+      "actionA": "a0018_place_instance_CREATE-gpu1",
+      "actionB": "a0020_place_instance_CREATE-gpu1",
+      "gpu": "node1-gpu1",
+      "round": 1,
+      "seconds": 0.5794990000000002,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[2, 4, '2g']"
+    },
+    {
+      "actionA": "a0022_place_instance_CREATE-gpu1",
+      "actionB": "a0020_place_instance_CREATE-gpu1",
+      "gpu": "node1-gpu1",
+      "round": 1,
+      "seconds": 0.5794990000000002,
+      "slotA": "[4, 7, '3g']",
+      "slotB": "[2, 4, '2g']"
+    },
+    {
+      "actionA": "a0004_place_instance_CREATE-gpu0",
+      "actionB": "a0008_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7175849999999997,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[3, 4, '1g']"
+    },
+    {
+      "actionA": "a0004_place_instance_CREATE-gpu0",
+      "actionB": "a0012_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7498810000000002,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[6, 7, '1g']"
+    },
+    {
+      "actionA": "a0004_place_instance_CREATE-gpu0",
+      "actionB": "a0010_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7498670000000001,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[4, 6, '2g']"
+    },
+    {
+      "actionA": "a0004_place_instance_CREATE-gpu0",
+      "actionB": "a0006_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7075569999999995,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[2, 3, '1g']"
+    },
+    {
+      "actionA": "a0008_place_instance_CREATE-gpu0",
+      "actionB": "a0012_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7175840000000004,
+      "slotA": "[3, 4, '1g']",
+      "slotB": "[6, 7, '1g']"
+    },
+    {
+      "actionA": "a0008_place_instance_CREATE-gpu0",
+      "actionB": "a0010_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7175700000000003,
+      "slotA": "[3, 4, '1g']",
+      "slotB": "[4, 6, '2g']"
+    },
+    {
+      "actionA": "a0008_place_instance_CREATE-gpu0",
+      "actionB": "a0006_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7075569999999995,
+      "slotA": "[3, 4, '1g']",
+      "slotB": "[2, 3, '1g']"
+    },
+    {
+      "actionA": "a0012_place_instance_CREATE-gpu0",
+      "actionB": "a0010_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7543020000000009,
+      "slotA": "[6, 7, '1g']",
+      "slotB": "[4, 6, '2g']"
+    },
+    {
+      "actionA": "a0012_place_instance_CREATE-gpu0",
+      "actionB": "a0006_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7075569999999995,
+      "slotA": "[6, 7, '1g']",
+      "slotB": "[2, 3, '1g']"
+    },
+    {
+      "actionA": "a0010_place_instance_CREATE-gpu0",
+      "actionB": "a0006_place_instance_CREATE-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 1,
+      "seconds": 0.7075569999999995,
+      "slotA": "[4, 6, '2g']",
+      "slotB": "[2, 3, '1g']"
+    },
+    {
+      "actionA": "a0028_place_instance_CREATE-gpu2",
+      "actionB": "a0036_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.528160999999999,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[6, 7, '1g']"
+    },
+    {
+      "actionA": "a0028_place_instance_CREATE-gpu2",
+      "actionB": "a0032_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5288620000000002,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[4, 5, '1g']"
+    },
+    {
+      "actionA": "a0028_place_instance_CREATE-gpu2",
+      "actionB": "a0034_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5286450000000009,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[5, 6, '1g']"
+    },
+    {
+      "actionA": "a0028_place_instance_CREATE-gpu2",
+      "actionB": "a0030_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5297549999999998,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[2, 4, '2g']"
+    },
+    {
+      "actionA": "a0036_place_instance_CREATE-gpu2",
+      "actionB": "a0032_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5281359999999999,
+      "slotA": "[6, 7, '1g']",
+      "slotB": "[4, 5, '1g']"
+    },
+    {
+      "actionA": "a0036_place_instance_CREATE-gpu2",
+      "actionB": "a0034_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5281099999999999,
+      "slotA": "[6, 7, '1g']",
+      "slotB": "[5, 6, '1g']"
+    },
+    {
+      "actionA": "a0036_place_instance_CREATE-gpu2",
+      "actionB": "a0030_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5280869999999993,
+      "slotA": "[6, 7, '1g']",
+      "slotB": "[2, 4, '2g']"
+    },
+    {
+      "actionA": "a0032_place_instance_CREATE-gpu2",
+      "actionB": "a0034_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5286450000000009,
+      "slotA": "[4, 5, '1g']",
+      "slotB": "[5, 6, '1g']"
+    },
+    {
+      "actionA": "a0032_place_instance_CREATE-gpu2",
+      "actionB": "a0030_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5288129999999995,
+      "slotA": "[4, 5, '1g']",
+      "slotB": "[2, 4, '2g']"
+    },
+    {
+      "actionA": "a0034_place_instance_CREATE-gpu2",
+      "actionB": "a0030_place_instance_CREATE-gpu2",
+      "gpu": "node2-gpu0",
+      "round": 1,
+      "seconds": 0.5286220000000004,
+      "slotA": "[5, 6, '1g']",
+      "slotB": "[2, 4, '2g']"
+    },
+    {
+      "actionA": "a0025_place_instance_PARTIAL-RECONF-gpu0",
+      "actionB": "a0020_place_instance_PARTIAL-RECONF-gpu0",
+      "gpu": "node1-gpu0",
+      "round": 5,
+      "seconds": 0.353409000000001,
+      "slotA": "[1, 2, '1g']",
+      "slotB": "[0, 1, '1g']"
+    },
+    {
+      "actionA": "a0000_place_instance_SLOT-gpu1-0-2-2g",
+      "actionB": "a0002_place_instance_SLOT-gpu1-2-4-2g",
+      "gpu": "node1-gpu1",
+      "round": 12,
+      "seconds": 0.541269,
+      "slotA": "[0, 2, '2g']",
+      "slotB": "[2, 4, '2g']"
+    }
+  ]
+}

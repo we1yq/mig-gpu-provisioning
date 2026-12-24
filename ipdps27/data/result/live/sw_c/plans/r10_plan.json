@@ -1,0 +1,5790 @@
+{
+  "apiVersion": "mig.or-sim.io/v1alpha1",
+  "kind": "MigActionPlan",
+  "metadata": {
+    "creationTimestamp": "2026-10-06T12:36:50Z",
+    "generation": 1,
+    "labels": {
+      "app.kubernetes.io/name": "migrant-go",
+      "mig.or-sim.io/component": "planner-controller"
+    },
+    "name": "plan-live-v2-20261006t122915793242z-r10",
+    "namespace": "or-sim-exp",
+    "resourceVersion": "63784169",
+    "uid": "0dfb4fe1-19d5-45a1-80be-d4271938d97e"
+  },
+  "spec": {
+    "abstractActions": [
+      {
+        "abstractAction": "Patch Config",
+        "abstractRoot": "SLOT_gpu0_1_2_1g",
+        "actionKey": "0000:SLOT_gpu0_1_2_1g:patch_batch_config",
+        "gpu_id": 0,
+        "new_batch": 1,
+        "old_batch": 16,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          1,
+          2,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "patch_batch_config",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Apply Batch",
+        "abstractRoot": "SLOT_gpu0_1_2_1g",
+        "actionKey": "0001:SLOT_gpu0_1_2_1g:apply_batch",
+        "capacityGate": {
+          "consumedByWorkload": {
+            "vit_base_image": 13.046
+          },
+          "policy": "ready_capacity_after_removal_must_cover_required_rate",
+          "requiredRate": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 100.61363406976928,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          }
+        },
+        "consumesCapacity": [
+          {
+            "mu": 13.046,
+            "workload": "vit_base_image"
+          }
+        ],
+        "dependsOnActionKeys": [
+          "0000:SLOT_gpu0_1_2_1g:patch_batch_config"
+        ],
+        "gpu_id": 0,
+        "new_batch": 1,
+        "old_batch": 16,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          1,
+          2,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "apply_batch",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Verify Batch",
+        "abstractRoot": "SLOT_gpu0_1_2_1g",
+        "actionKey": "0002:SLOT_gpu0_1_2_1g:verify_batch",
+        "dependsOnActionKeys": [
+          "0001:SLOT_gpu0_1_2_1g:apply_batch"
+        ],
+        "gpu_id": 0,
+        "new_batch": 1,
+        "old_batch": 16,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          1,
+          2,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "verify_batch",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Activate Route",
+        "abstractRoot": "SLOT_gpu0_1_2_1g",
+        "actionKey": "0003:SLOT_gpu0_1_2_1g:activate_instance_route",
+        "dependsOnActionKeys": [
+          "0002:SLOT_gpu0_1_2_1g:verify_batch"
+        ],
+        "gpu_id": 0,
+        "physical_gpu_id": "node1-gpu0",
+        "routeEffect": {
+          "type": "activate_route"
+        },
+        "slot": [
+          1,
+          2,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "activate_instance_route",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Patch Config",
+        "abstractRoot": "SLOT_gpu0_3_4_1g",
+        "actionKey": "0004:SLOT_gpu0_3_4_1g:patch_batch_config",
+        "gpu_id": 0,
+        "new_batch": 1,
+        "old_batch": 16,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          3,
+          4,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "patch_batch_config",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Apply Batch",
+        "abstractRoot": "SLOT_gpu0_3_4_1g",
+        "actionKey": "0005:SLOT_gpu0_3_4_1g:apply_batch",
+        "capacityGate": {
+          "consumedByWorkload": {
+            "vit_base_image": 13.046
+          },
+          "policy": "ready_capacity_after_removal_must_cover_required_rate",
+          "requiredRate": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 100.61363406976928,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          }
+        },
+        "consumesCapacity": [
+          {
+            "mu": 13.046,
+            "workload": "vit_base_image"
+          }
+        ],
+        "dependsOnActionKeys": [
+          "0004:SLOT_gpu0_3_4_1g:patch_batch_config"
+        ],
+        "gpu_id": 0,
+        "new_batch": 1,
+        "old_batch": 16,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          3,
+          4,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "apply_batch",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Verify Batch",
+        "abstractRoot": "SLOT_gpu0_3_4_1g",
+        "actionKey": "0006:SLOT_gpu0_3_4_1g:verify_batch",
+        "dependsOnActionKeys": [
+          "0005:SLOT_gpu0_3_4_1g:apply_batch"
+        ],
+        "gpu_id": 0,
+        "new_batch": 1,
+        "old_batch": 16,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          3,
+          4,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "verify_batch",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Activate Route",
+        "abstractRoot": "SLOT_gpu0_3_4_1g",
+        "actionKey": "0007:SLOT_gpu0_3_4_1g:activate_instance_route",
+        "dependsOnActionKeys": [
+          "0006:SLOT_gpu0_3_4_1g:verify_batch"
+        ],
+        "gpu_id": 0,
+        "physical_gpu_id": "node1-gpu0",
+        "routeEffect": {
+          "type": "activate_route"
+        },
+        "slot": [
+          3,
+          4,
+          "1g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "activate_instance_route",
+        "workload": "vit_base_image"
+      },
+      {
+        "abstractAction": "Patch Config",
+        "abstractRoot": "SLOT_gpu0_4_6_2g",
+        "actionKey": "0008:SLOT_gpu0_4_6_2g:patch_batch_config",
+        "gpu_id": 0,
+        "new_batch": 16,
+        "old_batch": 32,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          4,
+          6,
+          "2g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "patch_batch_config",
+        "workload": "vgg16_image"
+      },
+      {
+        "abstractAction": "Apply Batch",
+        "abstractRoot": "SLOT_gpu0_4_6_2g",
+        "actionKey": "0009:SLOT_gpu0_4_6_2g:apply_batch",
+        "capacityGate": {
+          "consumedByWorkload": {
+            "vgg16_image": 18.61700000000002
+          },
+          "policy": "ready_capacity_after_removal_must_cover_required_rate",
+          "requiredRate": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 100.61363406976928,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          }
+        },
+        "consumesCapacity": [
+          {
+            "mu": 18.61700000000002,
+            "workload": "vgg16_image"
+          }
+        ],
+        "dependsOnActionKeys": [
+          "0008:SLOT_gpu0_4_6_2g:patch_batch_config"
+        ],
+        "gpu_id": 0,
+        "new_batch": 16,
+        "old_batch": 32,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          4,
+          6,
+          "2g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "apply_batch",
+        "workload": "vgg16_image"
+      },
+      {
+        "abstractAction": "Verify Batch",
+        "abstractRoot": "SLOT_gpu0_4_6_2g",
+        "actionKey": "0010:SLOT_gpu0_4_6_2g:verify_batch",
+        "dependsOnActionKeys": [
+          "0009:SLOT_gpu0_4_6_2g:apply_batch"
+        ],
+        "gpu_id": 0,
+        "new_batch": 16,
+        "old_batch": 32,
+        "physical_gpu_id": "node1-gpu0",
+        "slot": [
+          4,
+          6,
+          "2g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "verify_batch",
+        "workload": "vgg16_image"
+      },
+      {
+        "abstractAction": "Activate Route",
+        "abstractRoot": "SLOT_gpu0_4_6_2g",
+        "actionKey": "0011:SLOT_gpu0_4_6_2g:activate_instance_route",
+        "dependsOnActionKeys": [
+          "0010:SLOT_gpu0_4_6_2g:verify_batch"
+        ],
+        "gpu_id": 0,
+        "physical_gpu_id": "node1-gpu0",
+        "routeEffect": {
+          "type": "activate_route"
+        },
+        "slot": [
+          4,
+          6,
+          "2g"
+        ],
+        "transitionMode": "batch_change",
+        "type": "activate_instance_route",
+        "workload": "vgg16_image"
+      },
+      {
+        "abstractAction": "Stop Traffic",
+        "abstractRoot": "DELETE_gpu1",
+        "actionKey": "0012:DELETE_gpu1:deactivate_instance_route",
+        "capacityGate": {
+          "consumedByWorkload": {
+            "llama_p2048_o64": 0.639
+          },
+          "policy": "ready_capacity_after_removal_must_cover_required_rate",
+          "requiredRate": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 100.61363406976928,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          }
+        },
+        "consumesCapacity": [
+          {
+            "mu": 0.639,
+            "slot": [
+              4,
+              7,
+              "3g"
+            ],
+            "workload": "llama_p2048_o64"
+          }
+        ],
+        "gpu_id": 1,
+        "physical_gpu_id": "node1-gpu1",
+        "routeEffect": {
+          "type": "deactivate_instance_route"
+        },
+        "slot": [
+          4,
+          7,
+          "3g"
+        ],
+        "transitionMode": "delete_gpu",
+        "type": "deactivate_instance_route",
+        "workload": "llama_p2048_o64"
+      },
+      {
+        "abstractAction": "Wait Drain",
+        "abstractRoot": "DELETE_gpu1",
+        "actionKey": "0013:DELETE_gpu1:wait_instance_drain",
+        "capacitySafe": true,
+        "dependsOnActionKeys": [
+          "0012:DELETE_gpu1:deactivate_instance_route"
+        ],
+        "gpu_id": 1,
+        "inflight": 1,
+        "physical_gpu_id": "node1-gpu1",
+        "queued": 2,
+        "rounds": 3,
+        "slot": [
+          4,
+          7,
+          "3g"
+        ],
+        "transitionMode": "delete_gpu",
+        "type": "wait_instance_drain",
+        "workload": "llama_p2048_o64"
+      },
+      {
+        "abstractAction": "Delete Instance",
+        "abstractRoot": "DELETE_gpu1",
+        "actionKey": "0014:DELETE_gpu1:delete_instance",
+        "dependsOnActionKeys": [
+          "0013:DELETE_gpu1:wait_instance_drain"
+        ],
+        "gpu_id": 1,
+        "physical_gpu_id": "node1-gpu1",
+        "slot": [
+          4,
+          7,
+          "3g"
+        ],
+        "transitionMode": "delete_gpu",
+        "type": "delete_instance",
+        "workload": "llama_p2048_o64"
+      },
+      {
+        "abstractAction": "Clear GPU Binding",
+        "abstractRoot": "DELETE_gpu1",
+        "actionKey": "0015:DELETE_gpu1:clear_gpu_binding",
+        "clearsActiveLogicalGpuId": true,
+        "dependsOnActionKeys": [
+          "0014:DELETE_gpu1:delete_instance"
+        ],
+        "gpu_id": 1,
+        "logical_gpu_id": 1,
+        "pendingLogicalGpuId": 1,
+        "physical_gpu_id": "node1-gpu1",
+        "slots": [
+          [
+            4,
+            7,
+            "3g"
+          ]
+        ],
+        "transitionMode": "delete_gpu",
+        "type": "clear_gpu_binding"
+      },
+      {
+        "abstractAction": "Clear Template",
+        "abstractRoot": "DELETE_gpu1",
+        "actionKey": "0016:DELETE_gpu1:clear_template",
+        "deleteSlots": [
+          [
+            4,
+            7,
+            "3g"
+          ]
+        ],
+        "dependsOnActionKeys": [
+          "0015:DELETE_gpu1:clear_gpu_binding"
+        ],
+        "gpu_id": 1,
+        "migEffect": {
+          "template": "2+2+3",
+          "type": "delete_mig_slot"
+        },
+        "physical_gpu_id": "node1-gpu1",
+        "slotCount": 1,
+        "template": "2+2+3",
+        "transitionMode": "delete_gpu",
+        "type": "clear_template"
+      },
+      {
+        "abstractAction": "Return GPU",
+        "abstractRoot": "DELETE_gpu1",
+        "actionKey": "0017:DELETE_gpu1:return_gpu",
+        "clearsPendingLogicalGpuId": true,
+        "dependsOnActionKeys": [
+          "0016:DELETE_gpu1:clear_template"
+        ],
+        "gpu_id": 1,
+        "physicalGpuEffect": {
+          "physicalGpuId": "node1-gpu1",
+          "type": "release"
+        },
+        "physical_gpu_id": "node1-gpu1",
+        "transitionMode": "delete_gpu",
+        "type": "return_gpu"
+      }
+    ],
+    "actionCount": 18,
+    "actionDag": {
+      "actionCount": 18,
+      "criticalPathLength": 6,
+      "edgeCount": 14,
+      "name": "epoch-three-gpu-live-20260926-r10-final",
+      "nodeCount": 18,
+      "nodes": [
+        {
+          "action": {
+            "abstractAction": "Patch Config",
+            "abstractRoot": "SLOT_gpu0_1_2_1g",
+            "actionKey": "0000:SLOT_gpu0_1_2_1g:patch_batch_config",
+            "gpu_id": 0,
+            "new_batch": 1,
+            "old_batch": 16,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              1,
+              2,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "patch_batch_config",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [],
+          "id": "a0000_patch_batch_config_SLOT-gpu0-1-2-1g",
+          "index": 0,
+          "operationClass": "pod-lifecycle",
+          "phase": 0,
+          "resources": [
+            "slot:0:(1, 2, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_1_2_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Apply Batch",
+            "abstractRoot": "SLOT_gpu0_1_2_1g",
+            "actionKey": "0001:SLOT_gpu0_1_2_1g:apply_batch",
+            "capacityGate": {
+              "consumedByWorkload": {
+                "vit_base_image": 13.046
+              },
+              "policy": "ready_capacity_after_removal_must_cover_required_rate",
+              "requiredRate": {
+                "gpt2_p512_o512": 0.0853080568720379,
+                "gpt2_p64_o64": 0.232258064516129,
+                "llama_p1024_o128": 0,
+                "llama_p2048_o64": 0,
+                "resnet50_image": 100.61363406976928,
+                "vgg16_image": 444.6504672897196,
+                "vit_base_image": 73.56037151702786
+              }
+            },
+            "consumesCapacity": [
+              {
+                "mu": 13.046,
+                "workload": "vit_base_image"
+              }
+            ],
+            "dependsOnActionKeys": [
+              "0000:SLOT_gpu0_1_2_1g:patch_batch_config"
+            ],
+            "gpu_id": 0,
+            "new_batch": 1,
+            "old_batch": 16,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              1,
+              2,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "apply_batch",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [
+            "a0000_patch_batch_config_SLOT-gpu0-1-2-1g"
+          ],
+          "id": "a0001_apply_batch_SLOT-gpu0-1-2-1g",
+          "index": 1,
+          "operationClass": "pod-lifecycle",
+          "phase": 1,
+          "resources": [
+            "slot:0:(1, 2, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_1_2_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Verify Batch",
+            "abstractRoot": "SLOT_gpu0_1_2_1g",
+            "actionKey": "0002:SLOT_gpu0_1_2_1g:verify_batch",
+            "dependsOnActionKeys": [
+              "0001:SLOT_gpu0_1_2_1g:apply_batch"
+            ],
+            "gpu_id": 0,
+            "new_batch": 1,
+            "old_batch": 16,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              1,
+              2,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "verify_batch",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [
+            "a0001_apply_batch_SLOT-gpu0-1-2-1g"
+          ],
+          "id": "a0002_verify_batch_SLOT-gpu0-1-2-1g",
+          "index": 2,
+          "operationClass": "pod-lifecycle",
+          "phase": 2,
+          "resources": [
+            "slot:0:(1, 2, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_1_2_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Activate Route",
+            "abstractRoot": "SLOT_gpu0_1_2_1g",
+            "actionKey": "0003:SLOT_gpu0_1_2_1g:activate_instance_route",
+            "dependsOnActionKeys": [
+              "0002:SLOT_gpu0_1_2_1g:verify_batch"
+            ],
+            "gpu_id": 0,
+            "physical_gpu_id": "node1-gpu0",
+            "routeEffect": {
+              "type": "activate_route"
+            },
+            "slot": [
+              1,
+              2,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "activate_instance_route",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [
+            "a0002_verify_batch_SLOT-gpu0-1-2-1g"
+          ],
+          "id": "a0003_activate_instance_route_SLOT-gpu0-1-2-1g",
+          "index": 3,
+          "operationClass": "router-drain",
+          "phase": 3,
+          "resources": [
+            "slot:0:(1, 2, '1g')",
+            "traffic-slot:0:(1, 2, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_1_2_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Patch Config",
+            "abstractRoot": "SLOT_gpu0_3_4_1g",
+            "actionKey": "0004:SLOT_gpu0_3_4_1g:patch_batch_config",
+            "gpu_id": 0,
+            "new_batch": 1,
+            "old_batch": 16,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              3,
+              4,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "patch_batch_config",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [],
+          "id": "a0004_patch_batch_config_SLOT-gpu0-3-4-1g",
+          "index": 4,
+          "operationClass": "pod-lifecycle",
+          "phase": 0,
+          "resources": [
+            "slot:0:(3, 4, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_3_4_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Apply Batch",
+            "abstractRoot": "SLOT_gpu0_3_4_1g",
+            "actionKey": "0005:SLOT_gpu0_3_4_1g:apply_batch",
+            "capacityGate": {
+              "consumedByWorkload": {
+                "vit_base_image": 13.046
+              },
+              "policy": "ready_capacity_after_removal_must_cover_required_rate",
+              "requiredRate": {
+                "gpt2_p512_o512": 0.0853080568720379,
+                "gpt2_p64_o64": 0.232258064516129,
+                "llama_p1024_o128": 0,
+                "llama_p2048_o64": 0,
+                "resnet50_image": 100.61363406976928,
+                "vgg16_image": 444.6504672897196,
+                "vit_base_image": 73.56037151702786
+              }
+            },
+            "consumesCapacity": [
+              {
+                "mu": 13.046,
+                "workload": "vit_base_image"
+              }
+            ],
+            "dependsOnActionKeys": [
+              "0004:SLOT_gpu0_3_4_1g:patch_batch_config"
+            ],
+            "gpu_id": 0,
+            "new_batch": 1,
+            "old_batch": 16,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              3,
+              4,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "apply_batch",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [
+            "a0004_patch_batch_config_SLOT-gpu0-3-4-1g"
+          ],
+          "id": "a0005_apply_batch_SLOT-gpu0-3-4-1g",
+          "index": 5,
+          "operationClass": "pod-lifecycle",
+          "phase": 1,
+          "resources": [
+            "slot:0:(3, 4, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_3_4_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Verify Batch",
+            "abstractRoot": "SLOT_gpu0_3_4_1g",
+            "actionKey": "0006:SLOT_gpu0_3_4_1g:verify_batch",
+            "dependsOnActionKeys": [
+              "0005:SLOT_gpu0_3_4_1g:apply_batch"
+            ],
+            "gpu_id": 0,
+            "new_batch": 1,
+            "old_batch": 16,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              3,
+              4,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "verify_batch",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [
+            "a0005_apply_batch_SLOT-gpu0-3-4-1g"
+          ],
+          "id": "a0006_verify_batch_SLOT-gpu0-3-4-1g",
+          "index": 6,
+          "operationClass": "pod-lifecycle",
+          "phase": 2,
+          "resources": [
+            "slot:0:(3, 4, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_3_4_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Activate Route",
+            "abstractRoot": "SLOT_gpu0_3_4_1g",
+            "actionKey": "0007:SLOT_gpu0_3_4_1g:activate_instance_route",
+            "dependsOnActionKeys": [
+              "0006:SLOT_gpu0_3_4_1g:verify_batch"
+            ],
+            "gpu_id": 0,
+            "physical_gpu_id": "node1-gpu0",
+            "routeEffect": {
+              "type": "activate_route"
+            },
+            "slot": [
+              3,
+              4,
+              "1g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "activate_instance_route",
+            "workload": "vit_base_image"
+          },
+          "dependsOn": [
+            "a0006_verify_batch_SLOT-gpu0-3-4-1g"
+          ],
+          "id": "a0007_activate_instance_route_SLOT-gpu0-3-4-1g",
+          "index": 7,
+          "operationClass": "router-drain",
+          "phase": 3,
+          "resources": [
+            "slot:0:(3, 4, '1g')",
+            "traffic-slot:0:(3, 4, '1g')"
+          ],
+          "rootId": "SLOT_gpu0_3_4_1g"
+        },
+        {
+          "action": {
+            "abstractAction": "Patch Config",
+            "abstractRoot": "SLOT_gpu0_4_6_2g",
+            "actionKey": "0008:SLOT_gpu0_4_6_2g:patch_batch_config",
+            "gpu_id": 0,
+            "new_batch": 16,
+            "old_batch": 32,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              4,
+              6,
+              "2g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "patch_batch_config",
+            "workload": "vgg16_image"
+          },
+          "dependsOn": [],
+          "id": "a0008_patch_batch_config_SLOT-gpu0-4-6-2g",
+          "index": 8,
+          "operationClass": "pod-lifecycle",
+          "phase": 0,
+          "resources": [
+            "slot:0:(4, 6, '2g')"
+          ],
+          "rootId": "SLOT_gpu0_4_6_2g"
+        },
+        {
+          "action": {
+            "abstractAction": "Apply Batch",
+            "abstractRoot": "SLOT_gpu0_4_6_2g",
+            "actionKey": "0009:SLOT_gpu0_4_6_2g:apply_batch",
+            "capacityGate": {
+              "consumedByWorkload": {
+                "vgg16_image": 18.61700000000002
+              },
+              "policy": "ready_capacity_after_removal_must_cover_required_rate",
+              "requiredRate": {
+                "gpt2_p512_o512": 0.0853080568720379,
+                "gpt2_p64_o64": 0.232258064516129,
+                "llama_p1024_o128": 0,
+                "llama_p2048_o64": 0,
+                "resnet50_image": 100.61363406976928,
+                "vgg16_image": 444.6504672897196,
+                "vit_base_image": 73.56037151702786
+              }
+            },
+            "consumesCapacity": [
+              {
+                "mu": 18.61700000000002,
+                "workload": "vgg16_image"
+              }
+            ],
+            "dependsOnActionKeys": [
+              "0008:SLOT_gpu0_4_6_2g:patch_batch_config"
+            ],
+            "gpu_id": 0,
+            "new_batch": 16,
+            "old_batch": 32,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              4,
+              6,
+              "2g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "apply_batch",
+            "workload": "vgg16_image"
+          },
+          "dependsOn": [
+            "a0008_patch_batch_config_SLOT-gpu0-4-6-2g"
+          ],
+          "id": "a0009_apply_batch_SLOT-gpu0-4-6-2g",
+          "index": 9,
+          "operationClass": "pod-lifecycle",
+          "phase": 1,
+          "resources": [
+            "slot:0:(4, 6, '2g')"
+          ],
+          "rootId": "SLOT_gpu0_4_6_2g"
+        },
+        {
+          "action": {
+            "abstractAction": "Verify Batch",
+            "abstractRoot": "SLOT_gpu0_4_6_2g",
+            "actionKey": "0010:SLOT_gpu0_4_6_2g:verify_batch",
+            "dependsOnActionKeys": [
+              "0009:SLOT_gpu0_4_6_2g:apply_batch"
+            ],
+            "gpu_id": 0,
+            "new_batch": 16,
+            "old_batch": 32,
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              4,
+              6,
+              "2g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "verify_batch",
+            "workload": "vgg16_image"
+          },
+          "dependsOn": [
+            "a0009_apply_batch_SLOT-gpu0-4-6-2g"
+          ],
+          "id": "a0010_verify_batch_SLOT-gpu0-4-6-2g",
+          "index": 10,
+          "operationClass": "pod-lifecycle",
+          "phase": 2,
+          "resources": [
+            "slot:0:(4, 6, '2g')"
+          ],
+          "rootId": "SLOT_gpu0_4_6_2g"
+        },
+        {
+          "action": {
+            "abstractAction": "Activate Route",
+            "abstractRoot": "SLOT_gpu0_4_6_2g",
+            "actionKey": "0011:SLOT_gpu0_4_6_2g:activate_instance_route",
+            "dependsOnActionKeys": [
+              "0010:SLOT_gpu0_4_6_2g:verify_batch"
+            ],
+            "gpu_id": 0,
+            "physical_gpu_id": "node1-gpu0",
+            "routeEffect": {
+              "type": "activate_route"
+            },
+            "slot": [
+              4,
+              6,
+              "2g"
+            ],
+            "transitionMode": "batch_change",
+            "type": "activate_instance_route",
+            "workload": "vgg16_image"
+          },
+          "dependsOn": [
+            "a0010_verify_batch_SLOT-gpu0-4-6-2g"
+          ],
+          "id": "a0011_activate_instance_route_SLOT-gpu0-4-6-2g",
+          "index": 11,
+          "operationClass": "router-drain",
+          "phase": 3,
+          "resources": [
+            "slot:0:(4, 6, '2g')",
+            "traffic-slot:0:(4, 6, '2g')"
+          ],
+          "rootId": "SLOT_gpu0_4_6_2g"
+        },
+        {
+          "action": {
+            "abstractAction": "Stop Traffic",
+            "abstractRoot": "DELETE_gpu1",
+            "actionKey": "0012:DELETE_gpu1:deactivate_instance_route",
+            "capacityGate": {
+              "consumedByWorkload": {
+                "llama_p2048_o64": 0.639
+              },
+              "policy": "ready_capacity_after_removal_must_cover_required_rate",
+              "requiredRate": {
+                "gpt2_p512_o512": 0.0853080568720379,
+                "gpt2_p64_o64": 0.232258064516129,
+                "llama_p1024_o128": 0,
+                "llama_p2048_o64": 0,
+                "resnet50_image": 100.61363406976928,
+                "vgg16_image": 444.6504672897196,
+                "vit_base_image": 73.56037151702786
+              }
+            },
+            "consumesCapacity": [
+              {
+                "mu": 0.639,
+                "slot": [
+                  4,
+                  7,
+                  "3g"
+                ],
+                "workload": "llama_p2048_o64"
+              }
+            ],
+            "gpu_id": 1,
+            "physical_gpu_id": "node1-gpu1",
+            "routeEffect": {
+              "type": "deactivate_instance_route"
+            },
+            "slot": [
+              4,
+              7,
+              "3g"
+            ],
+            "transitionMode": "delete_gpu",
+            "type": "deactivate_instance_route",
+            "workload": "llama_p2048_o64"
+          },
+          "dependsOn": [],
+          "id": "a0012_deactivate_instance_route_DELETE-gpu1",
+          "index": 12,
+          "operationClass": "router-drain",
+          "phase": 0,
+          "resources": [
+            "slot:1:(4, 7, '3g')",
+            "traffic-slot:1:(4, 7, '3g')"
+          ],
+          "rootId": "DELETE_gpu1"
+        },
+        {
+          "action": {
+            "abstractAction": "Wait Drain",
+            "abstractRoot": "DELETE_gpu1",
+            "actionKey": "0013:DELETE_gpu1:wait_instance_drain",
+            "capacitySafe": true,
+            "dependsOnActionKeys": [
+              "0012:DELETE_gpu1:deactivate_instance_route"
+            ],
+            "gpu_id": 1,
+            "inflight": 1,
+            "physical_gpu_id": "node1-gpu1",
+            "queued": 2,
+            "rounds": 3,
+            "slot": [
+              4,
+              7,
+              "3g"
+            ],
+            "transitionMode": "delete_gpu",
+            "type": "wait_instance_drain",
+            "workload": "llama_p2048_o64"
+          },
+          "dependsOn": [
+            "a0012_deactivate_instance_route_DELETE-gpu1"
+          ],
+          "id": "a0013_wait_instance_drain_DELETE-gpu1",
+          "index": 13,
+          "operationClass": "router-drain",
+          "phase": 1,
+          "resources": [
+            "slot:1:(4, 7, '3g')",
+            "traffic-slot:1:(4, 7, '3g')"
+          ],
+          "rootId": "DELETE_gpu1"
+        },
+        {
+          "action": {
+            "abstractAction": "Delete Instance",
+            "abstractRoot": "DELETE_gpu1",
+            "actionKey": "0014:DELETE_gpu1:delete_instance",
+            "dependsOnActionKeys": [
+              "0013:DELETE_gpu1:wait_instance_drain"
+            ],
+            "gpu_id": 1,
+            "physical_gpu_id": "node1-gpu1",
+            "slot": [
+              4,
+              7,
+              "3g"
+            ],
+            "transitionMode": "delete_gpu",
+            "type": "delete_instance",
+            "workload": "llama_p2048_o64"
+          },
+          "dependsOn": [
+            "a0013_wait_instance_drain_DELETE-gpu1"
+          ],
+          "id": "a0014_delete_instance_DELETE-gpu1",
+          "index": 14,
+          "operationClass": "cleanup",
+          "phase": 2,
+          "resources": [
+            "slot:1:(4, 7, '3g')",
+            "traffic-slot:1:(4, 7, '3g')"
+          ],
+          "rootId": "DELETE_gpu1"
+        },
+        {
+          "action": {
+            "abstractAction": "Clear GPU Binding",
+            "abstractRoot": "DELETE_gpu1",
+            "actionKey": "0015:DELETE_gpu1:clear_gpu_binding",
+            "clearsActiveLogicalGpuId": true,
+            "dependsOnActionKeys": [
+              "0014:DELETE_gpu1:delete_instance"
+            ],
+            "gpu_id": 1,
+            "logical_gpu_id": 1,
+            "pendingLogicalGpuId": 1,
+            "physical_gpu_id": "node1-gpu1",
+            "slots": [
+              [
+                4,
+                7,
+                "3g"
+              ]
+            ],
+            "transitionMode": "delete_gpu",
+            "type": "clear_gpu_binding"
+          },
+          "dependsOn": [
+            "a0014_delete_instance_DELETE-gpu1"
+          ],
+          "id": "a0015_clear_gpu_binding_DELETE-gpu1",
+          "index": 15,
+          "operationClass": "binding-state",
+          "phase": 3,
+          "resources": [
+            "logical-binding:1",
+            "physical:node1-gpu1",
+            "slot:1:(4, 7, '3g')"
+          ],
+          "rootId": "DELETE_gpu1"
+        },
+        {
+          "action": {
+            "abstractAction": "Clear Template",
+            "abstractRoot": "DELETE_gpu1",
+            "actionKey": "0016:DELETE_gpu1:clear_template",
+            "deleteSlots": [
+              [
+                4,
+                7,
+                "3g"
+              ]
+            ],
+            "dependsOnActionKeys": [
+              "0015:DELETE_gpu1:clear_gpu_binding"
+            ],
+            "gpu_id": 1,
+            "migEffect": {
+              "template": "2+2+3",
+              "type": "delete_mig_slot"
+            },
+            "physical_gpu_id": "node1-gpu1",
+            "slotCount": 1,
+            "template": "2+2+3",
+            "transitionMode": "delete_gpu",
+            "type": "clear_template"
+          },
+          "dependsOn": [
+            "a0015_clear_gpu_binding_DELETE-gpu1"
+          ],
+          "id": "a0016_clear_template_DELETE-gpu1",
+          "index": 16,
+          "operationClass": "cleanup",
+          "phase": 4,
+          "resources": [
+            "physical:node1-gpu1",
+            "slot:1:(4, 7, '3g')"
+          ],
+          "rootId": "DELETE_gpu1"
+        },
+        {
+          "action": {
+            "abstractAction": "Return GPU",
+            "abstractRoot": "DELETE_gpu1",
+            "actionKey": "0017:DELETE_gpu1:return_gpu",
+            "clearsPendingLogicalGpuId": true,
+            "dependsOnActionKeys": [
+              "0016:DELETE_gpu1:clear_template"
+            ],
+            "gpu_id": 1,
+            "physicalGpuEffect": {
+              "physicalGpuId": "node1-gpu1",
+              "type": "release"
+            },
+            "physical_gpu_id": "node1-gpu1",
+            "transitionMode": "delete_gpu",
+            "type": "return_gpu"
+          },
+          "dependsOn": [
+            "a0016_clear_template_DELETE-gpu1"
+          ],
+          "id": "a0017_return_gpu_DELETE-gpu1",
+          "index": 17,
+          "operationClass": "binding-state",
+          "phase": 5,
+          "resources": [
+            "physical:node1-gpu1"
+          ],
+          "rootId": "DELETE_gpu1"
+        }
+      ],
+      "phaseCount": 6,
+      "phases": [
+        {
+          "actionCountsByType": {
+            "deactivate_instance_route": 1,
+            "patch_batch_config": 3
+          },
+          "name": "phase-00",
+          "nodeCount": 4,
+          "nodeIds": [
+            "a0000_patch_batch_config_SLOT-gpu0-1-2-1g",
+            "a0004_patch_batch_config_SLOT-gpu0-3-4-1g",
+            "a0008_patch_batch_config_SLOT-gpu0-4-6-2g",
+            "a0012_deactivate_instance_route_DELETE-gpu1"
+          ],
+          "operationClasses": {
+            "pod-lifecycle": 3,
+            "router-drain": 1
+          },
+          "phase": 0,
+          "rootIds": [
+            "DELETE_gpu1",
+            "SLOT_gpu0_1_2_1g",
+            "SLOT_gpu0_3_4_1g",
+            "SLOT_gpu0_4_6_2g"
+          ]
+        },
+        {
+          "actionCountsByType": {
+            "apply_batch": 3,
+            "wait_instance_drain": 1
+          },
+          "name": "phase-01",
+          "nodeCount": 4,
+          "nodeIds": [
+            "a0001_apply_batch_SLOT-gpu0-1-2-1g",
+            "a0005_apply_batch_SLOT-gpu0-3-4-1g",
+            "a0009_apply_batch_SLOT-gpu0-4-6-2g",
+            "a0013_wait_instance_drain_DELETE-gpu1"
+          ],
+          "operationClasses": {
+            "pod-lifecycle": 3,
+            "router-drain": 1
+          },
+          "phase": 1,
+          "rootIds": [
+            "DELETE_gpu1",
+            "SLOT_gpu0_1_2_1g",
+            "SLOT_gpu0_3_4_1g",
+            "SLOT_gpu0_4_6_2g"
+          ]
+        },
+        {
+          "actionCountsByType": {
+            "delete_instance": 1,
+            "verify_batch": 3
+          },
+          "name": "phase-02",
+          "nodeCount": 4,
+          "nodeIds": [
+            "a0002_verify_batch_SLOT-gpu0-1-2-1g",
+            "a0006_verify_batch_SLOT-gpu0-3-4-1g",
+            "a0010_verify_batch_SLOT-gpu0-4-6-2g",
+            "a0014_delete_instance_DELETE-gpu1"
+          ],
+          "operationClasses": {
+            "cleanup": 1,
+            "pod-lifecycle": 3
+          },
+          "phase": 2,
+          "rootIds": [
+            "DELETE_gpu1",
+            "SLOT_gpu0_1_2_1g",
+            "SLOT_gpu0_3_4_1g",
+            "SLOT_gpu0_4_6_2g"
+          ]
+        },
+        {
+          "actionCountsByType": {
+            "activate_instance_route": 3,
+            "clear_gpu_binding": 1
+          },
+          "name": "phase-03",
+          "nodeCount": 4,
+          "nodeIds": [
+            "a0003_activate_instance_route_SLOT-gpu0-1-2-1g",
+            "a0007_activate_instance_route_SLOT-gpu0-3-4-1g",
+            "a0011_activate_instance_route_SLOT-gpu0-4-6-2g",
+            "a0015_clear_gpu_binding_DELETE-gpu1"
+          ],
+          "operationClasses": {
+            "binding-state": 1,
+            "router-drain": 3
+          },
+          "phase": 3,
+          "rootIds": [
+            "DELETE_gpu1",
+            "SLOT_gpu0_1_2_1g",
+            "SLOT_gpu0_3_4_1g",
+            "SLOT_gpu0_4_6_2g"
+          ]
+        },
+        {
+          "actionCountsByType": {
+            "clear_template": 1
+          },
+          "name": "phase-04",
+          "nodeCount": 1,
+          "nodeIds": [
+            "a0016_clear_template_DELETE-gpu1"
+          ],
+          "operationClasses": {
+            "cleanup": 1
+          },
+          "phase": 4,
+          "rootIds": [
+            "DELETE_gpu1"
+          ]
+        },
+        {
+          "actionCountsByType": {
+            "return_gpu": 1
+          },
+          "name": "phase-05",
+          "nodeCount": 1,
+          "nodeIds": [
+            "a0017_return_gpu_DELETE-gpu1"
+          ],
+          "operationClasses": {
+            "binding-state": 1
+          },
+          "phase": 5,
+          "rootIds": [
+            "DELETE_gpu1"
+          ]
+        }
+      ],
+      "representation": "migrant.phased-action-dag/v1",
+      "roots": [
+        {
+          "nodeIds": [
+            "a0012_deactivate_instance_route_DELETE-gpu1",
+            "a0013_wait_instance_drain_DELETE-gpu1",
+            "a0014_delete_instance_DELETE-gpu1",
+            "a0015_clear_gpu_binding_DELETE-gpu1",
+            "a0016_clear_template_DELETE-gpu1",
+            "a0017_return_gpu_DELETE-gpu1"
+          ],
+          "phaseSpan": {
+            "first": 0,
+            "last": 5
+          },
+          "planItem": {
+            "blocked_by": null,
+            "current_phase": "final_dag",
+            "gpu_id": 1,
+            "id": "DELETE_gpu1",
+            "physical_gpu_id": "node1-gpu1",
+            "status": "ready",
+            "type": "delete_gpu"
+          },
+          "rootId": "DELETE_gpu1"
+        },
+        {
+          "nodeIds": [
+            "a0000_patch_batch_config_SLOT-gpu0-1-2-1g",
+            "a0001_apply_batch_SLOT-gpu0-1-2-1g",
+            "a0002_verify_batch_SLOT-gpu0-1-2-1g",
+            "a0003_activate_instance_route_SLOT-gpu0-1-2-1g"
+          ],
+          "phaseSpan": {
+            "first": 0,
+            "last": 3
+          },
+          "planItem": {
+            "blocked_by": null,
+            "current_phase": "final_dag",
+            "gpu_id": 0,
+            "id": "SLOT_gpu0_1_2_1g",
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              1,
+              2,
+              "1g"
+            ],
+            "status": "ready",
+            "type": "batch_update",
+            "workload": "vit_base_image"
+          },
+          "rootId": "SLOT_gpu0_1_2_1g"
+        },
+        {
+          "nodeIds": [
+            "a0004_patch_batch_config_SLOT-gpu0-3-4-1g",
+            "a0005_apply_batch_SLOT-gpu0-3-4-1g",
+            "a0006_verify_batch_SLOT-gpu0-3-4-1g",
+            "a0007_activate_instance_route_SLOT-gpu0-3-4-1g"
+          ],
+          "phaseSpan": {
+            "first": 0,
+            "last": 3
+          },
+          "planItem": {
+            "blocked_by": null,
+            "current_phase": "final_dag",
+            "gpu_id": 0,
+            "id": "SLOT_gpu0_3_4_1g",
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              3,
+              4,
+              "1g"
+            ],
+            "status": "ready",
+            "type": "batch_update",
+            "workload": "vit_base_image"
+          },
+          "rootId": "SLOT_gpu0_3_4_1g"
+        },
+        {
+          "nodeIds": [
+            "a0008_patch_batch_config_SLOT-gpu0-4-6-2g",
+            "a0009_apply_batch_SLOT-gpu0-4-6-2g",
+            "a0010_verify_batch_SLOT-gpu0-4-6-2g",
+            "a0011_activate_instance_route_SLOT-gpu0-4-6-2g"
+          ],
+          "phaseSpan": {
+            "first": 0,
+            "last": 3
+          },
+          "planItem": {
+            "blocked_by": null,
+            "current_phase": "final_dag",
+            "gpu_id": 0,
+            "id": "SLOT_gpu0_4_6_2g",
+            "physical_gpu_id": "node1-gpu0",
+            "slot": [
+              4,
+              6,
+              "2g"
+            ],
+            "status": "ready",
+            "type": "batch_update",
+            "workload": "vgg16_image"
+          },
+          "rootId": "SLOT_gpu0_4_6_2g"
+        }
+      ]
+    },
+    "currentAllocationRef": "physicalgpuregistries/default",
+    "executor": "go-transition-executor",
+    "phaseGate": "manual",
+    "plannerMetadata": {
+      "metrics": {
+        "actionCount": 18,
+        "elapsedSec": 0.004456706345081329,
+        "feasibleOptionBuildElapsedSec": 0.10456504672765732,
+        "finalActiveGpu": 1,
+        "gpuCount": 1,
+        "iterationCount": 1,
+        "milpElapsedSec": 0.043520450592041016,
+        "peakActiveGpu": 2,
+        "plannerMakespanSec": 0.05628747493028641,
+        "sourceActiveGpu": 2,
+        "stage1ElapsedSec": 0.043520450592041016,
+        "stage2ElapsedSec": 0.008310317993164062,
+        "stage3ElapsedSec": 0.004456706345081329,
+        "targetBuildElapsedSec": 0.008310317993164062,
+        "transitionPlanningElapsedSec": 0.004456706345081329
+      },
+      "pipeline": "source -> feasible-options -> milp -> target-build -> effect_aware_dag -> canonical-next-state",
+      "planner": "original-gurobi-milp-exact-stage2-effect-aware-dag",
+      "plannerEngineElapsedSec": 0.18354666978120804,
+      "plannerMessage": "epoch-three-gpu-live-20260926-r10: planned with real MILP target builder and effect_aware_dag transition planner",
+      "plannerPhase": "ReachedTarget",
+      "planningTrace": {
+        "canonicalization": {
+          "canonicalGpuCount": 1,
+          "canonicalPhysicalIds": {
+            "0": "node1-gpu0"
+          },
+          "freePhysicalGpuPool": [
+            "node2-gpu0",
+            "node1-gpu1"
+          ],
+          "note": "Planner-engine canonicalization predicts the post-action state. The transition-executor validates the actual post-action GPU/MIG state after hardware execution."
+        },
+        "currentStateFeasibility": {
+          "a100ValidLayout": true,
+          "capacityByWorkload": {
+            "gpt2_p512_o512": 0.175,
+            "gpt2_p64_o64": 1.427,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0.639,
+            "resnet50_image": 190.188,
+            "vgg16_image": 493.386,
+            "vit_base_image": 126.148
+          },
+          "feasible": true,
+          "gpuModel": "A100",
+          "phase": "CurrentStateSatisfiesDemand",
+          "reasons": [],
+          "recommendedAction": "no-op",
+          "safetyFactor": 1,
+          "targetByWorkload": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 109.74604911579873,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          },
+          "workloads": [
+            {
+              "currentCapacity": 190.188,
+              "requiredWithSafetyFactor": 109.74604911579873,
+              "satisfied": true,
+              "targetArrival": 109.74604911579873,
+              "workload": "resnet50_image"
+            },
+            {
+              "currentCapacity": 493.386,
+              "requiredWithSafetyFactor": 444.6504672897196,
+              "satisfied": true,
+              "targetArrival": 444.6504672897196,
+              "workload": "vgg16_image"
+            },
+            {
+              "currentCapacity": 126.148,
+              "requiredWithSafetyFactor": 73.56037151702786,
+              "satisfied": true,
+              "targetArrival": 73.56037151702786,
+              "workload": "vit_base_image"
+            },
+            {
+              "currentCapacity": 1.427,
+              "requiredWithSafetyFactor": 0.232258064516129,
+              "satisfied": true,
+              "targetArrival": 0.232258064516129,
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "currentCapacity": 0.175,
+              "requiredWithSafetyFactor": 0.0853080568720379,
+              "satisfied": true,
+              "targetArrival": 0.0853080568720379,
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "currentCapacity": 0,
+              "requiredWithSafetyFactor": 0,
+              "satisfied": true,
+              "targetArrival": 0,
+              "workload": "llama_p1024_o128"
+            },
+            {
+              "currentCapacity": 0.639,
+              "requiredWithSafetyFactor": 0,
+              "satisfied": true,
+              "targetArrival": 0,
+              "workload": "llama_p2048_o64"
+            }
+          ]
+        },
+        "feasibleOptions": {
+          "byProfile": [
+            {
+              "optionCount": 12,
+              "profile": "1g"
+            },
+            {
+              "optionCount": 16,
+              "profile": "2g"
+            },
+            {
+              "optionCount": 18,
+              "profile": "3g"
+            },
+            {
+              "optionCount": 19,
+              "profile": "4g"
+            },
+            {
+              "optionCount": 19,
+              "profile": "7g"
+            }
+          ],
+          "byWorkload": [
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 0.184,
+              "optionCount": 5,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 1.491,
+              "optionCount": 5,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 0.363,
+              "optionCount": 4,
+              "profiles": [
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "llama_p1024_o128"
+            },
+            {
+              "batches": [
+                1
+              ],
+              "maxMu": 0.694,
+              "optionCount": 3,
+              "profiles": [
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "llama_p2048_o64"
+            },
+            {
+              "batches": [
+                1,
+                4,
+                16,
+                32,
+                64
+              ],
+              "maxMu": 2607.61,
+              "optionCount": 24,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "resnet50_image"
+            },
+            {
+              "batches": [
+                1,
+                4,
+                16,
+                32,
+                64
+              ],
+              "maxMu": 1562.868,
+              "optionCount": 22,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "vgg16_image"
+            },
+            {
+              "batches": [
+                1,
+                4,
+                16,
+                32,
+                64
+              ],
+              "maxMu": 384.035,
+              "optionCount": 21,
+              "profiles": [
+                "1g",
+                "2g",
+                "3g",
+                "4g",
+                "7g"
+              ],
+              "workload": "vit_base_image"
+            }
+          ],
+          "elapsedSec": 0.10456504672765732,
+          "optionCount": 84,
+          "runtimeProfileCorrectionApplied": 0
+        },
+        "inputs": {
+          "sourceGpuCount": 2,
+          "sourcePhysicalIds": {
+            "0": "node1-gpu0",
+            "1": "node1-gpu1"
+          },
+          "sourceStateRef": "/app/mock/gpu-states/migrant-empty-9-a100.yaml",
+          "targetStateRef": "target0",
+          "workloadCount": 7,
+          "workloads": [
+            {
+              "delta": 9.13241504602945,
+              "name": "resnet50_image",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/resnet50_image.yaml",
+              "sourceArrival": 100.61363406976928,
+              "targetArrival": 109.74604911579873,
+              "workloadRef": "/app/manifests/examples/workloadrequests/resnet50_image.yaml"
+            },
+            {
+              "delta": -30.145794392523385,
+              "name": "vgg16_image",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/vgg16_image.yaml",
+              "sourceArrival": 474.79626168224297,
+              "targetArrival": 444.6504672897196,
+              "workloadRef": "/app/manifests/examples/workloadrequests/vgg16_image.yaml"
+            },
+            {
+              "delta": -49.04024767801856,
+              "name": "vit_base_image",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/vit_base_image.yaml",
+              "sourceArrival": 122.60061919504642,
+              "targetArrival": 73.56037151702786,
+              "workloadRef": "/app/manifests/examples/workloadrequests/vit_base_image.yaml"
+            },
+            {
+              "delta": 0,
+              "name": "gpt2_p64_o64",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/gpt2_p64_o64.yaml",
+              "sourceArrival": 0.232258064516129,
+              "targetArrival": 0.232258064516129,
+              "workloadRef": "/app/manifests/examples/workloadrequests/gpt2_p64_o64.yaml"
+            },
+            {
+              "delta": 0,
+              "name": "gpt2_p512_o512",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/gpt2_p512_o512.yaml",
+              "sourceArrival": 0.0853080568720379,
+              "targetArrival": 0.0853080568720379,
+              "workloadRef": "/app/manifests/examples/workloadrequests/gpt2_p512_o512.yaml"
+            },
+            {
+              "delta": 0,
+              "name": "llama_p1024_o128",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/llama_p1024_o128.yaml",
+              "sourceArrival": 0,
+              "targetArrival": 0,
+              "workloadRef": "/app/manifests/examples/workloadrequests/llama_p1024_o128.yaml"
+            },
+            {
+              "delta": -0.1795511221945137,
+              "name": "llama_p2048_o64",
+              "profileCatalogConfigMap": null,
+              "profileCatalogRef": "/app/mock/profile-catalogs/llama_p2048_o64.yaml",
+              "sourceArrival": 0.1795511221945137,
+              "targetArrival": 0,
+              "workloadRef": "/app/manifests/examples/workloadrequests/llama_p2048_o64.yaml"
+            }
+          ]
+        },
+        "milp": {
+          "KTotal": {
+            "1g": 5,
+            "2g": 1,
+            "3g": 0,
+            "4g": 0,
+            "7g": 0
+          },
+          "allocSummary": [
+            {
+              "arrival": 109.74604911579873,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 190.188,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 190.188,
+              "slack": 80.44195088420126,
+              "workload": "resnet50_image"
+            },
+            {
+              "arrival": 444.6504672897196,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 16,
+                  "count": 1,
+                  "mu": 474.769,
+                  "profile": "2g"
+                }
+              ],
+              "provided": 474.769,
+              "slack": 30.11853271028042,
+              "workload": "vgg16_image"
+            },
+            {
+              "arrival": 73.56037151702786,
+              "instanceCount": 2,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 2,
+                  "mu": 50.028,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 100.056,
+              "slack": 26.495628482972137,
+              "workload": "vit_base_image"
+            },
+            {
+              "arrival": 0.232258064516129,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 1.427,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 1.427,
+              "slack": 1.194741935483871,
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "arrival": 0.0853080568720379,
+              "instanceCount": 1,
+              "instances": [
+                {
+                  "batch": 1,
+                  "count": 1,
+                  "mu": 0.175,
+                  "profile": "1g"
+                }
+              ],
+              "provided": 0.175,
+              "slack": 0.0896919431279621,
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "arrival": 0,
+              "instanceCount": 0,
+              "instances": [],
+              "provided": 0,
+              "slack": 0,
+              "workload": "llama_p1024_o128"
+            },
+            {
+              "arrival": 0,
+              "instanceCount": 0,
+              "instances": [],
+              "provided": 0,
+              "slack": 0,
+              "workload": "llama_p2048_o64"
+            }
+          ],
+          "chosenTemplates": [
+            "2+1+1+1+1+1"
+          ],
+          "elapsedSec": 0.043520450592041016,
+          "feasible": true,
+          "gpuCount": 1,
+          "method": "MILP-Gurobi(batch)",
+          "objectiveGpuCount": 1,
+          "stage1ObjectiveMode": "logical_delta",
+          "status": "OPTIMAL",
+          "totalElasticSlack": 227.676,
+          "totalInstances": 6,
+          "totalLogicalDelta": 1,
+          "totalRemainingSlots": 0,
+          "totalSlack": 138.3405459560656,
+          "usedProfileTypes": 2,
+          "warmStart": {
+            "available": true,
+            "source": "currentAllocation",
+            "templateMissCount": 0,
+            "templateMisses": [],
+            "unmatchedInstanceCount": 0,
+            "unmatchedInstances": [],
+            "xSolCount": 7,
+            "ySolCount": 2
+          }
+        },
+        "pipeline": "source -> feasible-options -> milp -> target-build -> effect_aware_dag -> canonical-next-state",
+        "plannerTiming": {
+          "excludedCommonPreprocessingSec": 0.10456504672765732,
+          "plannerMakespanSec": 0.05628747493028641,
+          "stage1ElapsedSec": 0.043520450592041016,
+          "stage1Name": "target_allocation_milp",
+          "stage2ElapsedSec": 0.008310317993164062,
+          "stage2Name": "exact_global_stage2_milp",
+          "stage3ElapsedSec": 0.004456706345081329,
+          "stage3Name": "effect_aware_dag"
+        },
+        "runtimeProfileCorrection": {
+          "available": false,
+          "observationCount": 0
+        },
+        "scenario": "epoch-three-gpu-live-20260926-r10",
+        "targetBuild": {
+          "elapsedSec": 0.008310317993164062,
+          "method": "exact_global_milp_aggregated",
+          "orderedPhysicalTemplates": [],
+          "physicalTemplateCount": 0,
+          "preservation": {
+            "collocatePairs": null,
+            "exact": 6,
+            "mixedGpuCount": null,
+            "sameGpu": null,
+            "scoreTuple": [
+              0,
+              6,
+              0,
+              6
+            ],
+            "upgrade": 0
+          },
+          "targetGpuCount": 1,
+          "targetPhysicalIds": {
+            "0": "node1-gpu0"
+          }
+        },
+        "transition": {
+          "actionCount": 18,
+          "actionCountsByType": {
+            "activate_instance_route": 3,
+            "apply_batch": 3,
+            "clear_gpu_binding": 1,
+            "clear_template": 1,
+            "deactivate_instance_route": 1,
+            "delete_instance": 1,
+            "patch_batch_config": 3,
+            "return_gpu": 1,
+            "verify_batch": 3,
+            "wait_instance_drain": 1
+          },
+          "candidateDecisions": [
+            {
+              "candidates": [
+                {
+                  "actionTypes": [
+                    "patch_batch_config",
+                    "apply_batch",
+                    "verify_batch",
+                    "activate_instance_route",
+                    "patch_batch_config",
+                    "apply_batch",
+                    "verify_batch",
+                    "activate_instance_route",
+                    "patch_batch_config",
+                    "apply_batch",
+                    "verify_batch",
+                    "activate_instance_route"
+                  ],
+                  "chosen": true,
+                  "feasible": true,
+                  "mode": "instance_diff",
+                  "rank": 0
+                }
+              ],
+              "chosenMode": "instance_diff",
+              "gpuId": 0,
+              "type": "instance_diff"
+            },
+            {
+              "candidates": [
+                {
+                  "actionTypes": [
+                    "deactivate_instance_route",
+                    "wait_instance_drain",
+                    "delete_instance",
+                    "clear_gpu_binding",
+                    "clear_template",
+                    "return_gpu"
+                  ],
+                  "chosen": true,
+                  "feasible": true,
+                  "mode": "remove_gpu",
+                  "rank": 0
+                }
+              ],
+              "chosenMode": "remove_gpu",
+              "gpuId": 1,
+              "type": "remove_gpu"
+            }
+          ],
+          "capacityDependenciesEnforced": false,
+          "elapsedSec": 0.004456706345081329,
+          "executedPhysicalIds": {
+            "0": "node1-gpu0"
+          },
+          "finalActiveGpu": 1,
+          "finalCoarseActions": [],
+          "finalPlanItems": [
+            {
+              "blocked_by": null,
+              "current_phase": "final_dag",
+              "gpu_id": 0,
+              "id": "SLOT_gpu0_1_2_1g",
+              "physical_gpu_id": "node1-gpu0",
+              "slot": [
+                1,
+                2,
+                "1g"
+              ],
+              "status": "ready",
+              "type": "batch_update",
+              "workload": "vit_base_image"
+            },
+            {
+              "blocked_by": null,
+              "current_phase": "final_dag",
+              "gpu_id": 0,
+              "id": "SLOT_gpu0_3_4_1g",
+              "physical_gpu_id": "node1-gpu0",
+              "slot": [
+                3,
+                4,
+                "1g"
+              ],
+              "status": "ready",
+              "type": "batch_update",
+              "workload": "vit_base_image"
+            },
+            {
+              "blocked_by": null,
+              "current_phase": "final_dag",
+              "gpu_id": 0,
+              "id": "SLOT_gpu0_4_6_2g",
+              "physical_gpu_id": "node1-gpu0",
+              "slot": [
+                4,
+                6,
+                "2g"
+              ],
+              "status": "ready",
+              "type": "batch_update",
+              "workload": "vgg16_image"
+            },
+            {
+              "blocked_by": null,
+              "current_phase": "final_dag",
+              "gpu_id": 1,
+              "id": "DELETE_gpu1",
+              "physical_gpu_id": "node1-gpu1",
+              "status": "ready",
+              "type": "delete_gpu"
+            }
+          ],
+          "iterationCount": 1,
+          "iterations": [
+            {
+              "actionCountsByType": {
+                "activate_instance_route": 3,
+                "apply_batch": 3,
+                "clear_gpu_binding": 1,
+                "clear_template": 1,
+                "deactivate_instance_route": 1,
+                "delete_instance": 1,
+                "patch_batch_config": 3,
+                "return_gpu": 1,
+                "verify_batch": 3,
+                "wait_instance_drain": 1
+              },
+              "activeGpuAfter": 0,
+              "candidateActionCount": 18,
+              "candidateActionCountsByType": {
+                "activate_instance_route": 3,
+                "apply_batch": 3,
+                "clear_gpu_binding": 1,
+                "clear_template": 1,
+                "deactivate_instance_route": 1,
+                "delete_instance": 1,
+                "patch_batch_config": 3,
+                "return_gpu": 1,
+                "verify_batch": 3,
+                "wait_instance_drain": 1
+              },
+              "candidateActions": [
+                {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0000:SLOT_gpu0_1_2_1g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0001:SLOT_gpu0_1_2_1g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vit_base_image": 13.046
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 13.046,
+                      "workload": "vit_base_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0000:SLOT_gpu0_1_2_1g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0002:SLOT_gpu0_1_2_1g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0001:SLOT_gpu0_1_2_1g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0003:SLOT_gpu0_1_2_1g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0002:SLOT_gpu0_1_2_1g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0004:SLOT_gpu0_3_4_1g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0005:SLOT_gpu0_3_4_1g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vit_base_image": 13.046
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 13.046,
+                      "workload": "vit_base_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0004:SLOT_gpu0_3_4_1g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0006:SLOT_gpu0_3_4_1g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0005:SLOT_gpu0_3_4_1g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0007:SLOT_gpu0_3_4_1g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0006:SLOT_gpu0_3_4_1g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0008:SLOT_gpu0_4_6_2g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0009:SLOT_gpu0_4_6_2g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vgg16_image": 18.61700000000002
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 18.61700000000002,
+                      "workload": "vgg16_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0008:SLOT_gpu0_4_6_2g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0010:SLOT_gpu0_4_6_2g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0009:SLOT_gpu0_4_6_2g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0011:SLOT_gpu0_4_6_2g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0010:SLOT_gpu0_4_6_2g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Stop Traffic",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0012:DELETE_gpu1:deactivate_instance_route",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "llama_p2048_o64": 0.639
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 0.639,
+                      "slot": [
+                        4,
+                        7,
+                        "3g"
+                      ],
+                      "workload": "llama_p2048_o64"
+                    }
+                  ],
+                  "gpu_id": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "routeEffect": {
+                    "type": "deactivate_instance_route"
+                  },
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "deactivate_instance_route",
+                  "workload": "llama_p2048_o64"
+                },
+                {
+                  "abstractAction": "Wait Drain",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0013:DELETE_gpu1:wait_instance_drain",
+                  "capacitySafe": true,
+                  "dependsOnActionKeys": [
+                    "0012:DELETE_gpu1:deactivate_instance_route"
+                  ],
+                  "gpu_id": 1,
+                  "inflight": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "queued": 2,
+                  "rounds": 3,
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "wait_instance_drain",
+                  "workload": "llama_p2048_o64"
+                },
+                {
+                  "abstractAction": "Delete Instance",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0014:DELETE_gpu1:delete_instance",
+                  "dependsOnActionKeys": [
+                    "0013:DELETE_gpu1:wait_instance_drain"
+                  ],
+                  "gpu_id": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "delete_instance",
+                  "workload": "llama_p2048_o64"
+                },
+                {
+                  "abstractAction": "Clear GPU Binding",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0015:DELETE_gpu1:clear_gpu_binding",
+                  "clearsActiveLogicalGpuId": true,
+                  "dependsOnActionKeys": [
+                    "0014:DELETE_gpu1:delete_instance"
+                  ],
+                  "gpu_id": 1,
+                  "logical_gpu_id": 1,
+                  "pendingLogicalGpuId": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "slots": [
+                    [
+                      4,
+                      7,
+                      "3g"
+                    ]
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "clear_gpu_binding"
+                },
+                {
+                  "abstractAction": "Clear Template",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0016:DELETE_gpu1:clear_template",
+                  "deleteSlots": [
+                    [
+                      4,
+                      7,
+                      "3g"
+                    ]
+                  ],
+                  "dependsOnActionKeys": [
+                    "0015:DELETE_gpu1:clear_gpu_binding"
+                  ],
+                  "gpu_id": 1,
+                  "migEffect": {
+                    "template": "2+2+3",
+                    "type": "delete_mig_slot"
+                  },
+                  "physical_gpu_id": "node1-gpu1",
+                  "slotCount": 1,
+                  "template": "2+2+3",
+                  "transitionMode": "delete_gpu",
+                  "type": "clear_template"
+                },
+                {
+                  "abstractAction": "Return GPU",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0017:DELETE_gpu1:return_gpu",
+                  "clearsPendingLogicalGpuId": true,
+                  "dependsOnActionKeys": [
+                    "0016:DELETE_gpu1:clear_template"
+                  ],
+                  "gpu_id": 1,
+                  "physicalGpuEffect": {
+                    "physicalGpuId": "node1-gpu1",
+                    "type": "release"
+                  },
+                  "physical_gpu_id": "node1-gpu1",
+                  "transitionMode": "delete_gpu",
+                  "type": "return_gpu"
+                }
+              ],
+              "candidateDecisions": [
+                {
+                  "candidates": [
+                    {
+                      "actionTypes": [
+                        "patch_batch_config",
+                        "apply_batch",
+                        "verify_batch",
+                        "activate_instance_route",
+                        "patch_batch_config",
+                        "apply_batch",
+                        "verify_batch",
+                        "activate_instance_route",
+                        "patch_batch_config",
+                        "apply_batch",
+                        "verify_batch",
+                        "activate_instance_route"
+                      ],
+                      "chosen": true,
+                      "feasible": true,
+                      "mode": "instance_diff",
+                      "rank": 0
+                    }
+                  ],
+                  "chosenMode": "instance_diff",
+                  "gpuId": 0,
+                  "type": "instance_diff"
+                },
+                {
+                  "candidates": [
+                    {
+                      "actionTypes": [
+                        "deactivate_instance_route",
+                        "wait_instance_drain",
+                        "delete_instance",
+                        "clear_gpu_binding",
+                        "clear_template",
+                        "return_gpu"
+                      ],
+                      "chosen": true,
+                      "feasible": true,
+                      "mode": "remove_gpu",
+                      "rank": 0
+                    }
+                  ],
+                  "chosenMode": "remove_gpu",
+                  "gpuId": 1,
+                  "type": "remove_gpu"
+                }
+              ],
+              "chosenActionCount": 18,
+              "chosenActions": [
+                {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0000:SLOT_gpu0_1_2_1g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0001:SLOT_gpu0_1_2_1g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vit_base_image": 13.046
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 13.046,
+                      "workload": "vit_base_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0000:SLOT_gpu0_1_2_1g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0002:SLOT_gpu0_1_2_1g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0001:SLOT_gpu0_1_2_1g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0003:SLOT_gpu0_1_2_1g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0002:SLOT_gpu0_1_2_1g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0004:SLOT_gpu0_3_4_1g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0005:SLOT_gpu0_3_4_1g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vit_base_image": 13.046
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 13.046,
+                      "workload": "vit_base_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0004:SLOT_gpu0_3_4_1g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0006:SLOT_gpu0_3_4_1g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0005:SLOT_gpu0_3_4_1g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0007:SLOT_gpu0_3_4_1g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0006:SLOT_gpu0_3_4_1g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vit_base_image"
+                },
+                {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0008:SLOT_gpu0_4_6_2g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0009:SLOT_gpu0_4_6_2g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vgg16_image": 18.61700000000002
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 18.61700000000002,
+                      "workload": "vgg16_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0008:SLOT_gpu0_4_6_2g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0010:SLOT_gpu0_4_6_2g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0009:SLOT_gpu0_4_6_2g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0011:SLOT_gpu0_4_6_2g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0010:SLOT_gpu0_4_6_2g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vgg16_image"
+                },
+                {
+                  "abstractAction": "Stop Traffic",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0012:DELETE_gpu1:deactivate_instance_route",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "llama_p2048_o64": 0.639
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 0.639,
+                      "slot": [
+                        4,
+                        7,
+                        "3g"
+                      ],
+                      "workload": "llama_p2048_o64"
+                    }
+                  ],
+                  "gpu_id": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "routeEffect": {
+                    "type": "deactivate_instance_route"
+                  },
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "deactivate_instance_route",
+                  "workload": "llama_p2048_o64"
+                },
+                {
+                  "abstractAction": "Wait Drain",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0013:DELETE_gpu1:wait_instance_drain",
+                  "capacitySafe": true,
+                  "dependsOnActionKeys": [
+                    "0012:DELETE_gpu1:deactivate_instance_route"
+                  ],
+                  "gpu_id": 1,
+                  "inflight": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "queued": 2,
+                  "rounds": 3,
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "wait_instance_drain",
+                  "workload": "llama_p2048_o64"
+                },
+                {
+                  "abstractAction": "Delete Instance",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0014:DELETE_gpu1:delete_instance",
+                  "dependsOnActionKeys": [
+                    "0013:DELETE_gpu1:wait_instance_drain"
+                  ],
+                  "gpu_id": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "delete_instance",
+                  "workload": "llama_p2048_o64"
+                },
+                {
+                  "abstractAction": "Clear GPU Binding",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0015:DELETE_gpu1:clear_gpu_binding",
+                  "clearsActiveLogicalGpuId": true,
+                  "dependsOnActionKeys": [
+                    "0014:DELETE_gpu1:delete_instance"
+                  ],
+                  "gpu_id": 1,
+                  "logical_gpu_id": 1,
+                  "pendingLogicalGpuId": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "slots": [
+                    [
+                      4,
+                      7,
+                      "3g"
+                    ]
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "clear_gpu_binding"
+                },
+                {
+                  "abstractAction": "Clear Template",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0016:DELETE_gpu1:clear_template",
+                  "deleteSlots": [
+                    [
+                      4,
+                      7,
+                      "3g"
+                    ]
+                  ],
+                  "dependsOnActionKeys": [
+                    "0015:DELETE_gpu1:clear_gpu_binding"
+                  ],
+                  "gpu_id": 1,
+                  "migEffect": {
+                    "template": "2+2+3",
+                    "type": "delete_mig_slot"
+                  },
+                  "physical_gpu_id": "node1-gpu1",
+                  "slotCount": 1,
+                  "template": "2+2+3",
+                  "transitionMode": "delete_gpu",
+                  "type": "clear_template"
+                },
+                {
+                  "abstractAction": "Return GPU",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0017:DELETE_gpu1:return_gpu",
+                  "clearsPendingLogicalGpuId": true,
+                  "dependsOnActionKeys": [
+                    "0016:DELETE_gpu1:clear_template"
+                  ],
+                  "gpu_id": 1,
+                  "physicalGpuEffect": {
+                    "physicalGpuId": "node1-gpu1",
+                    "type": "release"
+                  },
+                  "physical_gpu_id": "node1-gpu1",
+                  "transitionMode": "delete_gpu",
+                  "type": "return_gpu"
+                }
+              ],
+              "chosenRootCount": 0,
+              "chosenRoots": [],
+              "iterPeakActiveGpu": 0,
+              "iteration": 1,
+              "madeProgress": true,
+              "phasedActionPlan": {
+                "actionCount": 18,
+                "criticalPathLength": 6,
+                "edgeCount": 14,
+                "nodeCount": 18,
+                "phaseCount": 6,
+                "phases": [
+                  {
+                    "actionCountsByType": {
+                      "deactivate_instance_route": 1,
+                      "patch_batch_config": 3
+                    },
+                    "nodeCount": 4,
+                    "phase": 0,
+                    "rootIds": [
+                      "DELETE_gpu1",
+                      "SLOT_gpu0_1_2_1g",
+                      "SLOT_gpu0_3_4_1g",
+                      "SLOT_gpu0_4_6_2g"
+                    ]
+                  },
+                  {
+                    "actionCountsByType": {
+                      "apply_batch": 3,
+                      "wait_instance_drain": 1
+                    },
+                    "nodeCount": 4,
+                    "phase": 1,
+                    "rootIds": [
+                      "DELETE_gpu1",
+                      "SLOT_gpu0_1_2_1g",
+                      "SLOT_gpu0_3_4_1g",
+                      "SLOT_gpu0_4_6_2g"
+                    ]
+                  },
+                  {
+                    "actionCountsByType": {
+                      "delete_instance": 1,
+                      "verify_batch": 3
+                    },
+                    "nodeCount": 4,
+                    "phase": 2,
+                    "rootIds": [
+                      "DELETE_gpu1",
+                      "SLOT_gpu0_1_2_1g",
+                      "SLOT_gpu0_3_4_1g",
+                      "SLOT_gpu0_4_6_2g"
+                    ]
+                  },
+                  {
+                    "actionCountsByType": {
+                      "activate_instance_route": 3,
+                      "clear_gpu_binding": 1
+                    },
+                    "nodeCount": 4,
+                    "phase": 3,
+                    "rootIds": [
+                      "DELETE_gpu1",
+                      "SLOT_gpu0_1_2_1g",
+                      "SLOT_gpu0_3_4_1g",
+                      "SLOT_gpu0_4_6_2g"
+                    ]
+                  },
+                  {
+                    "actionCountsByType": {
+                      "clear_template": 1
+                    },
+                    "nodeCount": 1,
+                    "phase": 4,
+                    "rootIds": [
+                      "DELETE_gpu1"
+                    ]
+                  },
+                  {
+                    "actionCountsByType": {
+                      "return_gpu": 1
+                    },
+                    "nodeCount": 1,
+                    "phase": 5,
+                    "rootIds": [
+                      "DELETE_gpu1"
+                    ]
+                  }
+                ],
+                "representation": "migrant.phased-action-dag/v1"
+              },
+              "reachedTarget": true,
+              "stateAfter": {
+                "gpus": [
+                  {
+                    "gpuId": 0,
+                    "instances": [
+                      {
+                        "batch": 1,
+                        "end": 1,
+                        "modelKey": null,
+                        "mu": 1.427,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": true,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 0,
+                        "workload": "gpt2_p64_o64"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 50.028,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": true,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 1,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 3,
+                        "modelKey": null,
+                        "mu": 0.175,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": true,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 2,
+                        "workload": "gpt2_p512_o512"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 50.028,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": true,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 3,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 16,
+                        "end": 6,
+                        "modelKey": null,
+                        "mu": 474.769,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": true,
+                        "profile": "2g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 4,
+                        "workload": "vgg16_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 190.188,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": true,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 6,
+                        "workload": "resnet50_image"
+                      }
+                    ],
+                    "source": "planned"
+                  }
+                ],
+                "metadata": {
+                  "active_serving_routes": {
+                    "0": {
+                      "physical_gpu_id": "node1-gpu0",
+                      "status": "active"
+                    }
+                  },
+                  "free_physical_gpu_pool": [
+                    "node2-gpu0",
+                    "node1-gpu1"
+                  ],
+                  "free_physical_gpu_pool_policy": "lifo",
+                  "logical_id_map": {
+                    "0": 0,
+                    "1": 1
+                  },
+                  "next_physical_idx": 0,
+                  "physicalGpuBindings": {
+                    "node1-gpu0": {
+                      "deviceIndex": 0,
+                      "nodeName": "node1"
+                    },
+                    "node1-gpu1": {
+                      "deviceIndex": 1,
+                      "nodeName": "node1"
+                    }
+                  },
+                  "physical_id_map": {
+                    "0": "node1-gpu0"
+                  },
+                  "source": "go-cluster-state-manager-canonical",
+                  "transition_draining_instances": {},
+                  "transition_reconfig_targets": {},
+                  "transition_runtime_instances": {
+                    "0:0:1:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:1:2:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:2:3:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:3:4:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:4:6:2g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:6:7:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    }
+                  }
+                }
+              },
+              "stateBefore": {
+                "gpus": [
+                  {
+                    "gpuId": 0,
+                    "instances": [
+                      {
+                        "batch": 1,
+                        "end": 1,
+                        "modelKey": null,
+                        "mu": 1.427,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "gpt2",
+                        "start": 0,
+                        "workload": "gpt2_p64_o64"
+                      },
+                      {
+                        "batch": 16,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 63.074,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vit_base",
+                        "start": 1,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 3,
+                        "modelKey": null,
+                        "mu": 0.175,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "gpt2",
+                        "start": 2,
+                        "workload": "gpt2_p512_o512"
+                      },
+                      {
+                        "batch": 16,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 63.074,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vit_base",
+                        "start": 3,
+                        "workload": "vit_base_image"
+                      },
+                      {
+                        "batch": 32,
+                        "end": 6,
+                        "modelKey": null,
+                        "mu": 493.386,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "2g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "vgg16",
+                        "start": 4,
+                        "workload": "vgg16_image"
+                      },
+                      {
+                        "batch": 1,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 190.188,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "1g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "resnet50",
+                        "start": 6,
+                        "workload": "resnet50_image"
+                      }
+                    ],
+                    "source": "planned"
+                  },
+                  {
+                    "gpuId": 1,
+                    "instances": [
+                      {
+                        "batch": null,
+                        "end": 2,
+                        "modelKey": null,
+                        "mu": 0,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "2g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 0,
+                        "workload": null
+                      },
+                      {
+                        "batch": null,
+                        "end": 4,
+                        "modelKey": null,
+                        "mu": 0,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "2g",
+                        "promptLen": null,
+                        "requestClass": null,
+                        "runtimeModel": null,
+                        "start": 2,
+                        "workload": null
+                      },
+                      {
+                        "batch": 1,
+                        "end": 7,
+                        "modelKey": null,
+                        "mu": 0.639,
+                        "outputTokens": null,
+                        "placementGroup": null,
+                        "preserved": false,
+                        "profile": "3g",
+                        "promptLen": null,
+                        "requestClass": "x",
+                        "runtimeModel": "llama",
+                        "start": 4,
+                        "workload": "llama_p2048_o64"
+                      }
+                    ],
+                    "source": "planned"
+                  }
+                ],
+                "metadata": {
+                  "free_physical_gpu_pool": [
+                    "node2-gpu0"
+                  ],
+                  "free_physical_gpu_pool_policy": "lifo",
+                  "logical_id_map": {
+                    "0": 0,
+                    "1": 1
+                  },
+                  "next_physical_idx": 0,
+                  "physicalGpuBindings": {
+                    "node1-gpu0": {
+                      "deviceIndex": 0,
+                      "nodeName": "node1"
+                    },
+                    "node1-gpu1": {
+                      "deviceIndex": 1,
+                      "nodeName": "node1"
+                    }
+                  },
+                  "physical_id_map": {
+                    "0": "node1-gpu0",
+                    "1": "node1-gpu1"
+                  },
+                  "source": "go-cluster-state-manager-canonical",
+                  "transition_draining_instances": {},
+                  "transition_reconfig_targets": {},
+                  "transition_runtime_instances": {
+                    "0:0:1:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:1:2:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:2:3:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:3:4:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:4:6:2g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "0:6:7:1g": {
+                      "accepting_new": true,
+                      "inflight": 0,
+                      "queued": 0,
+                      "rerouted_to": null
+                    },
+                    "1:4:7:3g": {
+                      "accepting_new": true,
+                      "inflight": 1,
+                      "queued": 2,
+                      "rerouted_to": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "peakActiveGpu": 2,
+          "phasedActionPlan": {
+            "actionCount": 18,
+            "criticalPathLength": 6,
+            "edgeCount": 14,
+            "name": "epoch-three-gpu-live-20260926-r10-final",
+            "nodeCount": 18,
+            "nodes": [
+              {
+                "action": {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0000:SLOT_gpu0_1_2_1g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [],
+                "id": "a0000_patch_batch_config_SLOT-gpu0-1-2-1g",
+                "index": 0,
+                "operationClass": "pod-lifecycle",
+                "phase": 0,
+                "resources": [
+                  "slot:0:(1, 2, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_1_2_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0001:SLOT_gpu0_1_2_1g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vit_base_image": 13.046
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 13.046,
+                      "workload": "vit_base_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0000:SLOT_gpu0_1_2_1g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [
+                  "a0000_patch_batch_config_SLOT-gpu0-1-2-1g"
+                ],
+                "id": "a0001_apply_batch_SLOT-gpu0-1-2-1g",
+                "index": 1,
+                "operationClass": "pod-lifecycle",
+                "phase": 1,
+                "resources": [
+                  "slot:0:(1, 2, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_1_2_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0002:SLOT_gpu0_1_2_1g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0001:SLOT_gpu0_1_2_1g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [
+                  "a0001_apply_batch_SLOT-gpu0-1-2-1g"
+                ],
+                "id": "a0002_verify_batch_SLOT-gpu0-1-2-1g",
+                "index": 2,
+                "operationClass": "pod-lifecycle",
+                "phase": 2,
+                "resources": [
+                  "slot:0:(1, 2, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_1_2_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_1_2_1g",
+                  "actionKey": "0003:SLOT_gpu0_1_2_1g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0002:SLOT_gpu0_1_2_1g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [
+                  "a0002_verify_batch_SLOT-gpu0-1-2-1g"
+                ],
+                "id": "a0003_activate_instance_route_SLOT-gpu0-1-2-1g",
+                "index": 3,
+                "operationClass": "router-drain",
+                "phase": 3,
+                "resources": [
+                  "slot:0:(1, 2, '1g')",
+                  "traffic-slot:0:(1, 2, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_1_2_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0004:SLOT_gpu0_3_4_1g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [],
+                "id": "a0004_patch_batch_config_SLOT-gpu0-3-4-1g",
+                "index": 4,
+                "operationClass": "pod-lifecycle",
+                "phase": 0,
+                "resources": [
+                  "slot:0:(3, 4, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_3_4_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0005:SLOT_gpu0_3_4_1g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vit_base_image": 13.046
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 13.046,
+                      "workload": "vit_base_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0004:SLOT_gpu0_3_4_1g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [
+                  "a0004_patch_batch_config_SLOT-gpu0-3-4-1g"
+                ],
+                "id": "a0005_apply_batch_SLOT-gpu0-3-4-1g",
+                "index": 5,
+                "operationClass": "pod-lifecycle",
+                "phase": 1,
+                "resources": [
+                  "slot:0:(3, 4, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_3_4_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0006:SLOT_gpu0_3_4_1g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0005:SLOT_gpu0_3_4_1g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 1,
+                  "old_batch": 16,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [
+                  "a0005_apply_batch_SLOT-gpu0-3-4-1g"
+                ],
+                "id": "a0006_verify_batch_SLOT-gpu0-3-4-1g",
+                "index": 6,
+                "operationClass": "pod-lifecycle",
+                "phase": 2,
+                "resources": [
+                  "slot:0:(3, 4, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_3_4_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_3_4_1g",
+                  "actionKey": "0007:SLOT_gpu0_3_4_1g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0006:SLOT_gpu0_3_4_1g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vit_base_image"
+                },
+                "dependsOn": [
+                  "a0006_verify_batch_SLOT-gpu0-3-4-1g"
+                ],
+                "id": "a0007_activate_instance_route_SLOT-gpu0-3-4-1g",
+                "index": 7,
+                "operationClass": "router-drain",
+                "phase": 3,
+                "resources": [
+                  "slot:0:(3, 4, '1g')",
+                  "traffic-slot:0:(3, 4, '1g')"
+                ],
+                "rootId": "SLOT_gpu0_3_4_1g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Patch Config",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0008:SLOT_gpu0_4_6_2g:patch_batch_config",
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "patch_batch_config",
+                  "workload": "vgg16_image"
+                },
+                "dependsOn": [],
+                "id": "a0008_patch_batch_config_SLOT-gpu0-4-6-2g",
+                "index": 8,
+                "operationClass": "pod-lifecycle",
+                "phase": 0,
+                "resources": [
+                  "slot:0:(4, 6, '2g')"
+                ],
+                "rootId": "SLOT_gpu0_4_6_2g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Apply Batch",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0009:SLOT_gpu0_4_6_2g:apply_batch",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "vgg16_image": 18.61700000000002
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 18.61700000000002,
+                      "workload": "vgg16_image"
+                    }
+                  ],
+                  "dependsOnActionKeys": [
+                    "0008:SLOT_gpu0_4_6_2g:patch_batch_config"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "apply_batch",
+                  "workload": "vgg16_image"
+                },
+                "dependsOn": [
+                  "a0008_patch_batch_config_SLOT-gpu0-4-6-2g"
+                ],
+                "id": "a0009_apply_batch_SLOT-gpu0-4-6-2g",
+                "index": 9,
+                "operationClass": "pod-lifecycle",
+                "phase": 1,
+                "resources": [
+                  "slot:0:(4, 6, '2g')"
+                ],
+                "rootId": "SLOT_gpu0_4_6_2g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Verify Batch",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0010:SLOT_gpu0_4_6_2g:verify_batch",
+                  "dependsOnActionKeys": [
+                    "0009:SLOT_gpu0_4_6_2g:apply_batch"
+                  ],
+                  "gpu_id": 0,
+                  "new_batch": 16,
+                  "old_batch": 32,
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "verify_batch",
+                  "workload": "vgg16_image"
+                },
+                "dependsOn": [
+                  "a0009_apply_batch_SLOT-gpu0-4-6-2g"
+                ],
+                "id": "a0010_verify_batch_SLOT-gpu0-4-6-2g",
+                "index": 10,
+                "operationClass": "pod-lifecycle",
+                "phase": 2,
+                "resources": [
+                  "slot:0:(4, 6, '2g')"
+                ],
+                "rootId": "SLOT_gpu0_4_6_2g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Activate Route",
+                  "abstractRoot": "SLOT_gpu0_4_6_2g",
+                  "actionKey": "0011:SLOT_gpu0_4_6_2g:activate_instance_route",
+                  "dependsOnActionKeys": [
+                    "0010:SLOT_gpu0_4_6_2g:verify_batch"
+                  ],
+                  "gpu_id": 0,
+                  "physical_gpu_id": "node1-gpu0",
+                  "routeEffect": {
+                    "type": "activate_route"
+                  },
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "transitionMode": "batch_change",
+                  "type": "activate_instance_route",
+                  "workload": "vgg16_image"
+                },
+                "dependsOn": [
+                  "a0010_verify_batch_SLOT-gpu0-4-6-2g"
+                ],
+                "id": "a0011_activate_instance_route_SLOT-gpu0-4-6-2g",
+                "index": 11,
+                "operationClass": "router-drain",
+                "phase": 3,
+                "resources": [
+                  "slot:0:(4, 6, '2g')",
+                  "traffic-slot:0:(4, 6, '2g')"
+                ],
+                "rootId": "SLOT_gpu0_4_6_2g"
+              },
+              {
+                "action": {
+                  "abstractAction": "Stop Traffic",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0012:DELETE_gpu1:deactivate_instance_route",
+                  "capacityGate": {
+                    "consumedByWorkload": {
+                      "llama_p2048_o64": 0.639
+                    },
+                    "policy": "ready_capacity_after_removal_must_cover_required_rate",
+                    "requiredRate": {
+                      "gpt2_p512_o512": 0.0853080568720379,
+                      "gpt2_p64_o64": 0.232258064516129,
+                      "llama_p1024_o128": 0,
+                      "llama_p2048_o64": 0,
+                      "resnet50_image": 100.61363406976928,
+                      "vgg16_image": 444.6504672897196,
+                      "vit_base_image": 73.56037151702786
+                    }
+                  },
+                  "consumesCapacity": [
+                    {
+                      "mu": 0.639,
+                      "slot": [
+                        4,
+                        7,
+                        "3g"
+                      ],
+                      "workload": "llama_p2048_o64"
+                    }
+                  ],
+                  "gpu_id": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "routeEffect": {
+                    "type": "deactivate_instance_route"
+                  },
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "deactivate_instance_route",
+                  "workload": "llama_p2048_o64"
+                },
+                "dependsOn": [],
+                "id": "a0012_deactivate_instance_route_DELETE-gpu1",
+                "index": 12,
+                "operationClass": "router-drain",
+                "phase": 0,
+                "resources": [
+                  "slot:1:(4, 7, '3g')",
+                  "traffic-slot:1:(4, 7, '3g')"
+                ],
+                "rootId": "DELETE_gpu1"
+              },
+              {
+                "action": {
+                  "abstractAction": "Wait Drain",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0013:DELETE_gpu1:wait_instance_drain",
+                  "capacitySafe": true,
+                  "dependsOnActionKeys": [
+                    "0012:DELETE_gpu1:deactivate_instance_route"
+                  ],
+                  "gpu_id": 1,
+                  "inflight": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "queued": 2,
+                  "rounds": 3,
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "wait_instance_drain",
+                  "workload": "llama_p2048_o64"
+                },
+                "dependsOn": [
+                  "a0012_deactivate_instance_route_DELETE-gpu1"
+                ],
+                "id": "a0013_wait_instance_drain_DELETE-gpu1",
+                "index": 13,
+                "operationClass": "router-drain",
+                "phase": 1,
+                "resources": [
+                  "slot:1:(4, 7, '3g')",
+                  "traffic-slot:1:(4, 7, '3g')"
+                ],
+                "rootId": "DELETE_gpu1"
+              },
+              {
+                "action": {
+                  "abstractAction": "Delete Instance",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0014:DELETE_gpu1:delete_instance",
+                  "dependsOnActionKeys": [
+                    "0013:DELETE_gpu1:wait_instance_drain"
+                  ],
+                  "gpu_id": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "slot": [
+                    4,
+                    7,
+                    "3g"
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "delete_instance",
+                  "workload": "llama_p2048_o64"
+                },
+                "dependsOn": [
+                  "a0013_wait_instance_drain_DELETE-gpu1"
+                ],
+                "id": "a0014_delete_instance_DELETE-gpu1",
+                "index": 14,
+                "operationClass": "cleanup",
+                "phase": 2,
+                "resources": [
+                  "slot:1:(4, 7, '3g')",
+                  "traffic-slot:1:(4, 7, '3g')"
+                ],
+                "rootId": "DELETE_gpu1"
+              },
+              {
+                "action": {
+                  "abstractAction": "Clear GPU Binding",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0015:DELETE_gpu1:clear_gpu_binding",
+                  "clearsActiveLogicalGpuId": true,
+                  "dependsOnActionKeys": [
+                    "0014:DELETE_gpu1:delete_instance"
+                  ],
+                  "gpu_id": 1,
+                  "logical_gpu_id": 1,
+                  "pendingLogicalGpuId": 1,
+                  "physical_gpu_id": "node1-gpu1",
+                  "slots": [
+                    [
+                      4,
+                      7,
+                      "3g"
+                    ]
+                  ],
+                  "transitionMode": "delete_gpu",
+                  "type": "clear_gpu_binding"
+                },
+                "dependsOn": [
+                  "a0014_delete_instance_DELETE-gpu1"
+                ],
+                "id": "a0015_clear_gpu_binding_DELETE-gpu1",
+                "index": 15,
+                "operationClass": "binding-state",
+                "phase": 3,
+                "resources": [
+                  "logical-binding:1",
+                  "physical:node1-gpu1",
+                  "slot:1:(4, 7, '3g')"
+                ],
+                "rootId": "DELETE_gpu1"
+              },
+              {
+                "action": {
+                  "abstractAction": "Clear Template",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0016:DELETE_gpu1:clear_template",
+                  "deleteSlots": [
+                    [
+                      4,
+                      7,
+                      "3g"
+                    ]
+                  ],
+                  "dependsOnActionKeys": [
+                    "0015:DELETE_gpu1:clear_gpu_binding"
+                  ],
+                  "gpu_id": 1,
+                  "migEffect": {
+                    "template": "2+2+3",
+                    "type": "delete_mig_slot"
+                  },
+                  "physical_gpu_id": "node1-gpu1",
+                  "slotCount": 1,
+                  "template": "2+2+3",
+                  "transitionMode": "delete_gpu",
+                  "type": "clear_template"
+                },
+                "dependsOn": [
+                  "a0015_clear_gpu_binding_DELETE-gpu1"
+                ],
+                "id": "a0016_clear_template_DELETE-gpu1",
+                "index": 16,
+                "operationClass": "cleanup",
+                "phase": 4,
+                "resources": [
+                  "physical:node1-gpu1",
+                  "slot:1:(4, 7, '3g')"
+                ],
+                "rootId": "DELETE_gpu1"
+              },
+              {
+                "action": {
+                  "abstractAction": "Return GPU",
+                  "abstractRoot": "DELETE_gpu1",
+                  "actionKey": "0017:DELETE_gpu1:return_gpu",
+                  "clearsPendingLogicalGpuId": true,
+                  "dependsOnActionKeys": [
+                    "0016:DELETE_gpu1:clear_template"
+                  ],
+                  "gpu_id": 1,
+                  "physicalGpuEffect": {
+                    "physicalGpuId": "node1-gpu1",
+                    "type": "release"
+                  },
+                  "physical_gpu_id": "node1-gpu1",
+                  "transitionMode": "delete_gpu",
+                  "type": "return_gpu"
+                },
+                "dependsOn": [
+                  "a0016_clear_template_DELETE-gpu1"
+                ],
+                "id": "a0017_return_gpu_DELETE-gpu1",
+                "index": 17,
+                "operationClass": "binding-state",
+                "phase": 5,
+                "resources": [
+                  "physical:node1-gpu1"
+                ],
+                "rootId": "DELETE_gpu1"
+              }
+            ],
+            "phaseCount": 6,
+            "phases": [
+              {
+                "actionCountsByType": {
+                  "deactivate_instance_route": 1,
+                  "patch_batch_config": 3
+                },
+                "name": "phase-00",
+                "nodeCount": 4,
+                "nodeIds": [
+                  "a0000_patch_batch_config_SLOT-gpu0-1-2-1g",
+                  "a0004_patch_batch_config_SLOT-gpu0-3-4-1g",
+                  "a0008_patch_batch_config_SLOT-gpu0-4-6-2g",
+                  "a0012_deactivate_instance_route_DELETE-gpu1"
+                ],
+                "operationClasses": {
+                  "pod-lifecycle": 3,
+                  "router-drain": 1
+                },
+                "phase": 0,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "apply_batch": 3,
+                  "wait_instance_drain": 1
+                },
+                "name": "phase-01",
+                "nodeCount": 4,
+                "nodeIds": [
+                  "a0001_apply_batch_SLOT-gpu0-1-2-1g",
+                  "a0005_apply_batch_SLOT-gpu0-3-4-1g",
+                  "a0009_apply_batch_SLOT-gpu0-4-6-2g",
+                  "a0013_wait_instance_drain_DELETE-gpu1"
+                ],
+                "operationClasses": {
+                  "pod-lifecycle": 3,
+                  "router-drain": 1
+                },
+                "phase": 1,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "delete_instance": 1,
+                  "verify_batch": 3
+                },
+                "name": "phase-02",
+                "nodeCount": 4,
+                "nodeIds": [
+                  "a0002_verify_batch_SLOT-gpu0-1-2-1g",
+                  "a0006_verify_batch_SLOT-gpu0-3-4-1g",
+                  "a0010_verify_batch_SLOT-gpu0-4-6-2g",
+                  "a0014_delete_instance_DELETE-gpu1"
+                ],
+                "operationClasses": {
+                  "cleanup": 1,
+                  "pod-lifecycle": 3
+                },
+                "phase": 2,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "activate_instance_route": 3,
+                  "clear_gpu_binding": 1
+                },
+                "name": "phase-03",
+                "nodeCount": 4,
+                "nodeIds": [
+                  "a0003_activate_instance_route_SLOT-gpu0-1-2-1g",
+                  "a0007_activate_instance_route_SLOT-gpu0-3-4-1g",
+                  "a0011_activate_instance_route_SLOT-gpu0-4-6-2g",
+                  "a0015_clear_gpu_binding_DELETE-gpu1"
+                ],
+                "operationClasses": {
+                  "binding-state": 1,
+                  "router-drain": 3
+                },
+                "phase": 3,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "clear_template": 1
+                },
+                "name": "phase-04",
+                "nodeCount": 1,
+                "nodeIds": [
+                  "a0016_clear_template_DELETE-gpu1"
+                ],
+                "operationClasses": {
+                  "cleanup": 1
+                },
+                "phase": 4,
+                "rootIds": [
+                  "DELETE_gpu1"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "return_gpu": 1
+                },
+                "name": "phase-05",
+                "nodeCount": 1,
+                "nodeIds": [
+                  "a0017_return_gpu_DELETE-gpu1"
+                ],
+                "operationClasses": {
+                  "binding-state": 1
+                },
+                "phase": 5,
+                "rootIds": [
+                  "DELETE_gpu1"
+                ]
+              }
+            ],
+            "representation": "migrant.phased-action-dag/v1",
+            "roots": [
+              {
+                "nodeIds": [
+                  "a0012_deactivate_instance_route_DELETE-gpu1",
+                  "a0013_wait_instance_drain_DELETE-gpu1",
+                  "a0014_delete_instance_DELETE-gpu1",
+                  "a0015_clear_gpu_binding_DELETE-gpu1",
+                  "a0016_clear_template_DELETE-gpu1",
+                  "a0017_return_gpu_DELETE-gpu1"
+                ],
+                "phaseSpan": {
+                  "first": 0,
+                  "last": 5
+                },
+                "planItem": {
+                  "blocked_by": null,
+                  "current_phase": "final_dag",
+                  "gpu_id": 1,
+                  "id": "DELETE_gpu1",
+                  "physical_gpu_id": "node1-gpu1",
+                  "status": "ready",
+                  "type": "delete_gpu"
+                },
+                "rootId": "DELETE_gpu1"
+              },
+              {
+                "nodeIds": [
+                  "a0000_patch_batch_config_SLOT-gpu0-1-2-1g",
+                  "a0001_apply_batch_SLOT-gpu0-1-2-1g",
+                  "a0002_verify_batch_SLOT-gpu0-1-2-1g",
+                  "a0003_activate_instance_route_SLOT-gpu0-1-2-1g"
+                ],
+                "phaseSpan": {
+                  "first": 0,
+                  "last": 3
+                },
+                "planItem": {
+                  "blocked_by": null,
+                  "current_phase": "final_dag",
+                  "gpu_id": 0,
+                  "id": "SLOT_gpu0_1_2_1g",
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    1,
+                    2,
+                    "1g"
+                  ],
+                  "status": "ready",
+                  "type": "batch_update",
+                  "workload": "vit_base_image"
+                },
+                "rootId": "SLOT_gpu0_1_2_1g"
+              },
+              {
+                "nodeIds": [
+                  "a0004_patch_batch_config_SLOT-gpu0-3-4-1g",
+                  "a0005_apply_batch_SLOT-gpu0-3-4-1g",
+                  "a0006_verify_batch_SLOT-gpu0-3-4-1g",
+                  "a0007_activate_instance_route_SLOT-gpu0-3-4-1g"
+                ],
+                "phaseSpan": {
+                  "first": 0,
+                  "last": 3
+                },
+                "planItem": {
+                  "blocked_by": null,
+                  "current_phase": "final_dag",
+                  "gpu_id": 0,
+                  "id": "SLOT_gpu0_3_4_1g",
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    3,
+                    4,
+                    "1g"
+                  ],
+                  "status": "ready",
+                  "type": "batch_update",
+                  "workload": "vit_base_image"
+                },
+                "rootId": "SLOT_gpu0_3_4_1g"
+              },
+              {
+                "nodeIds": [
+                  "a0008_patch_batch_config_SLOT-gpu0-4-6-2g",
+                  "a0009_apply_batch_SLOT-gpu0-4-6-2g",
+                  "a0010_verify_batch_SLOT-gpu0-4-6-2g",
+                  "a0011_activate_instance_route_SLOT-gpu0-4-6-2g"
+                ],
+                "phaseSpan": {
+                  "first": 0,
+                  "last": 3
+                },
+                "planItem": {
+                  "blocked_by": null,
+                  "current_phase": "final_dag",
+                  "gpu_id": 0,
+                  "id": "SLOT_gpu0_4_6_2g",
+                  "physical_gpu_id": "node1-gpu0",
+                  "slot": [
+                    4,
+                    6,
+                    "2g"
+                  ],
+                  "status": "ready",
+                  "type": "batch_update",
+                  "workload": "vgg16_image"
+                },
+                "rootId": "SLOT_gpu0_4_6_2g"
+              }
+            ]
+          },
+          "phasedActionPlanSummary": {
+            "actionCount": 18,
+            "criticalPathLength": 6,
+            "edgeCount": 14,
+            "nodeCount": 18,
+            "phaseCount": 6,
+            "phases": [
+              {
+                "actionCountsByType": {
+                  "deactivate_instance_route": 1,
+                  "patch_batch_config": 3
+                },
+                "nodeCount": 4,
+                "phase": 0,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "apply_batch": 3,
+                  "wait_instance_drain": 1
+                },
+                "nodeCount": 4,
+                "phase": 1,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "delete_instance": 1,
+                  "verify_batch": 3
+                },
+                "nodeCount": 4,
+                "phase": 2,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "activate_instance_route": 3,
+                  "clear_gpu_binding": 1
+                },
+                "nodeCount": 4,
+                "phase": 3,
+                "rootIds": [
+                  "DELETE_gpu1",
+                  "SLOT_gpu0_1_2_1g",
+                  "SLOT_gpu0_3_4_1g",
+                  "SLOT_gpu0_4_6_2g"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "clear_template": 1
+                },
+                "nodeCount": 1,
+                "phase": 4,
+                "rootIds": [
+                  "DELETE_gpu1"
+                ]
+              },
+              {
+                "actionCountsByType": {
+                  "return_gpu": 1
+                },
+                "nodeCount": 1,
+                "phase": 5,
+                "rootIds": [
+                  "DELETE_gpu1"
+                ]
+              }
+            ],
+            "representation": "migrant.phased-action-dag/v1"
+          },
+          "planner": "effect_aware_dag",
+          "plannerModule": "transition.effect_aware_dag",
+          "reachedTarget": true,
+          "removedCapacityDependencyCount": 0,
+          "runtimeAssumptions": {
+            "capacityDependenciesEnforced": false,
+            "committedDemandPolicy": "component-wise min(source demand, target demand)",
+            "defaultInflight": 1,
+            "defaultQueued": 2,
+            "overrideExistingChangedSlots": false,
+            "removedCapacityDependencyCount": 0,
+            "removedCapacityDependencyCountByKind": {
+              "capacityGate": 0,
+              "temporaryCapacityCleanup": 0
+            },
+            "stage3Variant": "sw-c",
+            "transitionDemandPolicy": "min"
+          },
+          "sourceActiveGpu": 2,
+          "stage3Variant": "sw-c",
+          "stageName": "epoch-three-gpu-live-20260926-r10"
+        }
+      },
+      "reachedTarget": true,
+      "requestedPlanner": "ours"
+    },
+    "planningInput": {
+      "calibrationOverlayRef": "physicalgpuregistry/default",
+      "conservative3gMu": true,
+      "currentAllocationRef": "physicalgpuregistry/default",
+      "epoch": "three-gpu-live-20260926-r10",
+      "forceReplan": true,
+      "mode": "target",
+      "observedAt": "2026-10-06T12:36:49.616Z",
+      "planner": "ours",
+      "profileCatalogRef": "default",
+      "registeredSLOMs": {
+        "gpt2_p512_o512": 100,
+        "gpt2_p64_o64": 50,
+        "llama_p1024_o128": 180,
+        "llama_p2048_o64": 250,
+        "resnet50_image": 100,
+        "vgg16_image": 100,
+        "vit_base_image": 300
+      },
+      "scenarioPath": "mock/scenarios/real8gpu.yaml",
+      "slo": {
+        "gpt2_p512_o512": {
+          "tpotMs": 20,
+          "ttftMs": 100
+        },
+        "gpt2_p64_o64": {
+          "tpotMs": 20,
+          "ttftMs": 50
+        },
+        "llama_p1024_o128": {
+          "tpotMs": 35,
+          "ttftMs": 180
+        },
+        "llama_p2048_o64": {
+          "tpotMs": 35,
+          "ttftMs": 250
+        },
+        "resnet50_image": {
+          "e2eMs": 100,
+          "latencyMs": 100
+        },
+        "vgg16_image": {
+          "e2eMs": 100,
+          "latencyMs": 100
+        },
+        "vit_base_image": {
+          "e2eMs": 300,
+          "latencyMs": 300
+        }
+      },
+      "source": "three-gpu-live-20260926-v2",
+      "sourceArrival": {
+        "gpt2_p512_o512": 0.0853080568720379,
+        "gpt2_p64_o64": 0.232258064516129,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0.1795511221945137,
+        "resnet50_image": 100.61363406976928,
+        "vgg16_image": 474.79626168224297,
+        "vit_base_image": 122.60061919504642
+      },
+      "stage3Variant": "sw-c",
+      "targetArrival": {
+        "gpt2_p512_o512": 0.0853080568720379,
+        "gpt2_p64_o64": 0.232258064516129,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0,
+        "resnet50_image": 109.74604911579873,
+        "vgg16_image": 444.6504672897196,
+        "vit_base_image": 73.56037151702786
+      },
+      "transitionDemandPolicy": "min",
+      "triggerReason": "frozen-selected-demand",
+      "unit": "requestsPerSecond",
+      "windowSeconds": 60
+    },
+    "summary": {
+      "arrivalSnapshotRef": "live-v2-20261006t122915793242z-r10",
+      "desiredRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.175,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.175
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.427,
+          "gpu": "node1-gpu0",
+          "hostPort": 10681,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s0-1-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s0-1-1g",
+          "weight": 1.427
+        },
+        {
+          "batchSize": 1,
+          "capacity": 190.188,
+          "gpu": "node1-gpu0",
+          "hostPort": 10688,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node1-gpu0-s6-7-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node1-gpu0-s6-7-1g",
+          "weight": 190.188
+        },
+        {
+          "batchSize": 16,
+          "capacity": 474.769,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node1-gpu0-s4-6-2g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node1-gpu0-s4-6-2g",
+          "weight": 474.769
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10682,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s1-2-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s1-2-1g",
+          "weight": 50.028
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 50.028
+        }
+      ],
+      "executionRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.175,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.175
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.427,
+          "gpu": "node1-gpu0",
+          "hostPort": 10681,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s0-1-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s0-1-1g",
+          "weight": 1.427
+        },
+        {
+          "batchSize": 1,
+          "capacity": 190.188,
+          "gpu": "node1-gpu0",
+          "hostPort": 10688,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node1-gpu0-s6-7-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node1-gpu0-s6-7-1g",
+          "weight": 190.188
+        },
+        {
+          "batchSize": 16,
+          "capacity": 474.769,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node1-gpu0-s4-6-2g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node1-gpu0-s4-6-2g",
+          "weight": 474.769
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10682,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s1-2-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s1-2-1g",
+          "weight": 50.028
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 50.028
+        }
+      ],
+      "finalDesiredRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.175,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.175
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.427,
+          "gpu": "node1-gpu0",
+          "hostPort": 10681,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s0-1-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s0-1-1g",
+          "weight": 1.427
+        },
+        {
+          "batchSize": 1,
+          "capacity": 190.188,
+          "gpu": "node1-gpu0",
+          "hostPort": 10688,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node1-gpu0-s6-7-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node1-gpu0-s6-7-1g",
+          "weight": 190.188
+        },
+        {
+          "batchSize": 16,
+          "capacity": 474.769,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node1-gpu0-s4-6-2g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node1-gpu0-s4-6-2g",
+          "weight": 474.769
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10682,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s1-2-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s1-2-1g",
+          "weight": 50.028
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 50.028
+        }
+      ],
+      "planner": "ours",
+      "plannerMakespanSec": 0.05628747493028641,
+      "sourceArrival": {
+        "gpt2_p512_o512": 0.0853080568720379,
+        "gpt2_p64_o64": 0.232258064516129,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0.1795511221945137,
+        "resnet50_image": 100.61363406976928,
+        "vgg16_image": 474.79626168224297,
+        "vit_base_image": 122.60061919504642
+      },
+      "sourceGpuCount": 2,
+      "targetArrival": {
+        "gpt2_p512_o512": 0.0853080568720379,
+        "gpt2_p64_o64": 0.232258064516129,
+        "llama_p1024_o128": 0,
+        "llama_p2048_o64": 0,
+        "resnet50_image": 109.74604911579873,
+        "vgg16_image": 444.6504672897196,
+        "vit_base_image": 73.56037151702786
+      },
+      "targetGpuCount": 1
+    },
+    "targetAllocationPlan": {
+      "desiredRuntimes": [
+        {
+          "batchSize": 1,
+          "capacity": 0.175,
+          "gpu": "node1-gpu0",
+          "hostPort": 10683,
+          "model": "gpt2_p512_o512",
+          "modelKey": "gpt2_p512_o512",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p512_o512",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+          "runtimeModel": "gpt2_p512_o512",
+          "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+          "weight": 0.175
+        },
+        {
+          "batchSize": 1,
+          "capacity": 1.427,
+          "gpu": "node1-gpu0",
+          "hostPort": 10681,
+          "model": "gpt2_p64_o64",
+          "modelKey": "gpt2_p64_o64",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "gpt2_p64_o64",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "gpt2-p64-o64-node1-gpu0-s0-1-1g",
+          "runtimeModel": "gpt2_p64_o64",
+          "slotResource": "or-sim.io/node1-gpu0-s0-1-1g",
+          "weight": 1.427
+        },
+        {
+          "batchSize": 1,
+          "capacity": 190.188,
+          "gpu": "node1-gpu0",
+          "hostPort": 10688,
+          "model": "resnet50_image",
+          "modelKey": "resnet50_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "resnet50_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "resnet50-image-node1-gpu0-s6-7-1g",
+          "runtimeModel": "resnet50_image",
+          "slotResource": "or-sim.io/node1-gpu0-s6-7-1g",
+          "weight": 190.188
+        },
+        {
+          "batchSize": 16,
+          "capacity": 474.769,
+          "gpu": "node1-gpu0",
+          "hostPort": 10686,
+          "model": "vgg16_image",
+          "modelKey": "vgg16_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vgg16_image",
+          "profile": "2g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vgg16-image-node1-gpu0-s4-6-2g",
+          "runtimeModel": "vgg16_image",
+          "slotResource": "or-sim.io/node1-gpu0-s4-6-2g",
+          "weight": 474.769
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10682,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s1-2-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s1-2-1g",
+          "weight": 50.028
+        },
+        {
+          "batchSize": 1,
+          "capacity": 50.028,
+          "gpu": "node1-gpu0",
+          "hostPort": 10685,
+          "model": "vit_base_image",
+          "modelKey": "vit_base_image",
+          "node": "node1",
+          "outputTokens": null,
+          "placementGroup": "vit_base_image",
+          "profile": "1g",
+          "promptLen": null,
+          "requestClass": null,
+          "runtimeId": "vit-base-image-node1-gpu0-s3-4-1g",
+          "runtimeModel": "vit_base_image",
+          "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+          "weight": 50.028
+        }
+      ],
+      "milp": {
+        "KTotal": {
+          "1g": 5,
+          "2g": 1,
+          "3g": 0,
+          "4g": 0,
+          "7g": 0
+        },
+        "alloc": [
+          {
+            "arrival": 109.74604911579873,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 190.188,
+                "profile": "1g"
+              }
+            ],
+            "provided": 190.188,
+            "slack": 80.44195088420126,
+            "workload": "resnet50_image"
+          },
+          {
+            "arrival": 444.6504672897196,
+            "instances": [
+              {
+                "batch": 16,
+                "count": 1,
+                "mu": 474.769,
+                "profile": "2g"
+              }
+            ],
+            "provided": 474.769,
+            "slack": 30.11853271028042,
+            "workload": "vgg16_image"
+          },
+          {
+            "arrival": 73.56037151702786,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 2,
+                "mu": 50.028,
+                "profile": "1g"
+              }
+            ],
+            "provided": 100.056,
+            "slack": 26.495628482972137,
+            "workload": "vit_base_image"
+          },
+          {
+            "arrival": 0.232258064516129,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 1.427,
+                "profile": "1g"
+              }
+            ],
+            "provided": 1.427,
+            "slack": 1.194741935483871,
+            "workload": "gpt2_p64_o64"
+          },
+          {
+            "arrival": 0.0853080568720379,
+            "instances": [
+              {
+                "batch": 1,
+                "count": 1,
+                "mu": 0.175,
+                "profile": "1g"
+              }
+            ],
+            "provided": 0.175,
+            "slack": 0.0896919431279621,
+            "workload": "gpt2_p512_o512"
+          },
+          {
+            "arrival": 0,
+            "instances": [],
+            "provided": 0,
+            "slack": 0,
+            "workload": "llama_p1024_o128"
+          },
+          {
+            "arrival": 0,
+            "instances": [],
+            "provided": 0,
+            "slack": 0,
+            "workload": "llama_p2048_o64"
+          }
+        ],
+        "capacityHeadroomEffective": 0,
+        "capacityHeadroomRequested": 0,
+        "chosenTemplates": [
+          "2+1+1+1+1+1"
+        ],
+        "conservative3gMu": true,
+        "gpuCount": 1,
+        "rawSolution": {
+          "x_sol": {
+            "28": 1,
+            "3": 1,
+            "48": 2,
+            "67": 1,
+            "72": 1
+          },
+          "y_sol": {
+            "12": 1
+          }
+        },
+        "status": "OPTIMAL",
+        "warmStart": {
+          "available": true,
+          "source": "currentAllocation",
+          "templateMissCount": 0,
+          "templateMisses": [],
+          "unmatchedInstanceCount": 0,
+          "unmatchedInstances": [],
+          "xSolCount": 7,
+          "ySolCount": 2
+        }
+      },
+      "objective": "Gurobi MILP target allocation followed by exact global Stage 2 materialization",
+      "planner": "original-gurobi-milp-exact-stage2-effect-aware-dag",
+      "targetState": {
+        "gpus": [
+          {
+            "gpuId": 0,
+            "instances": [
+              {
+                "batch": 1,
+                "end": 1,
+                "modelKey": null,
+                "mu": 1.427,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 0,
+                "workload": "gpt2_p64_o64"
+              },
+              {
+                "batch": 1,
+                "end": 2,
+                "modelKey": null,
+                "mu": 50.028,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 1,
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 1,
+                "end": 3,
+                "modelKey": null,
+                "mu": 0.175,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 2,
+                "workload": "gpt2_p512_o512"
+              },
+              {
+                "batch": 1,
+                "end": 4,
+                "modelKey": null,
+                "mu": 50.028,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 3,
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 16,
+                "end": 6,
+                "modelKey": null,
+                "mu": 474.769,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "2g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 4,
+                "workload": "vgg16_image"
+              },
+              {
+                "batch": 1,
+                "end": 7,
+                "modelKey": null,
+                "mu": 190.188,
+                "outputTokens": null,
+                "placementGroup": null,
+                "preserved": true,
+                "profile": "1g",
+                "promptLen": null,
+                "requestClass": null,
+                "runtimeModel": null,
+                "start": 6,
+                "workload": "resnet50_image"
+              }
+            ],
+            "source": "planned"
+          }
+        ],
+        "metadata": {
+          "arrivals": {
+            "gpt2_p512_o512": 0.0853080568720379,
+            "gpt2_p64_o64": 0.232258064516129,
+            "llama_p1024_o128": 0,
+            "llama_p2048_o64": 0,
+            "resnet50_image": 109.74604911579873,
+            "vgg16_image": 444.6504672897196,
+            "vit_base_image": 73.56037151702786
+          },
+          "build_method": "exact_global_milp_aggregated",
+          "build_metrics": {
+            "aggregated_new_gpu_count": 0,
+            "cold_workload_gpu_incidence": null,
+            "configured_mip_gap": 0,
+            "current_gpu_count": 2,
+            "demand_count": 6,
+            "demand_type_count": 5,
+            "elapsed_time_sec": 0.008310317993164062,
+            "exact_preserve": 6,
+            "gpu_count": 1,
+            "gurobi_seed": 1,
+            "gurobi_threads": 8,
+            "indexed_new_gpu_count": 0,
+            "layout_count": 16,
+            "mig_preserve": 6,
+            "mip_gap": null,
+            "new_gpu_count": 0,
+            "num_constraints": 149,
+            "num_vars": 164,
+            "objective_mode": "transition_preservation",
+            "objective_order": [
+              "exact_workload"
+            ],
+            "optimality_proven": true,
+            "reused_current_gpu_count": 1,
+            "score_tuple": [
+              0,
+              6,
+              0,
+              6
+            ],
+            "selected_layouts": {
+              "0": "1+1+1+1+2+1"
+            },
+            "solver_status": "OPTIMAL",
+            "upgrade_preserve": 0,
+            "whole_gpu_preserve": 0
+          },
+          "capacity_basis": "physical_profile_catalog",
+          "free_physical_gpu_pool": [
+            "node2-gpu0"
+          ],
+          "free_physical_gpu_pool_policy": "lifo",
+          "logical_capacity_assignments": [
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 1.427,
+              "slot": [
+                0,
+                1,
+                "1g"
+              ],
+              "workload": "gpt2_p64_o64"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 50.028,
+              "slot": [
+                1,
+                2,
+                "1g"
+              ],
+              "workload": "vit_base_image"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 0.175,
+              "slot": [
+                2,
+                3,
+                "1g"
+              ],
+              "workload": "gpt2_p512_o512"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 50.028,
+              "slot": [
+                3,
+                4,
+                "1g"
+              ],
+              "workload": "vit_base_image"
+            },
+            {
+              "batch": 16,
+              "gpu_id": 0,
+              "logical_mu": 474.769,
+              "slot": [
+                4,
+                6,
+                "2g"
+              ],
+              "workload": "vgg16_image"
+            },
+            {
+              "batch": 1,
+              "gpu_id": 0,
+              "logical_mu": 190.188,
+              "slot": [
+                6,
+                7,
+                "1g"
+              ],
+              "workload": "resnet50_image"
+            }
+          ],
+          "next_physical_idx": 0,
+          "physical_id_map": {
+            "0": "node1-gpu0"
+          },
+          "stage2_demand_count": 6,
+          "stage2_demand_type_count": 5
+        }
+      }
+    },
+    "targetGpuCount": 1,
+    "validationTargets": {
+      "targetAllocationPlan": {
+        "desiredRuntimes": [
+          {
+            "batchSize": 1,
+            "capacity": 0.175,
+            "gpu": "node1-gpu0",
+            "hostPort": 10683,
+            "model": "gpt2_p512_o512",
+            "modelKey": "gpt2_p512_o512",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "gpt2_p512_o512",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "gpt2-p512-o512-node1-gpu0-s2-3-1g",
+            "runtimeModel": "gpt2_p512_o512",
+            "slotResource": "or-sim.io/node1-gpu0-s2-3-1g",
+            "weight": 0.175
+          },
+          {
+            "batchSize": 1,
+            "capacity": 1.427,
+            "gpu": "node1-gpu0",
+            "hostPort": 10681,
+            "model": "gpt2_p64_o64",
+            "modelKey": "gpt2_p64_o64",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "gpt2_p64_o64",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "gpt2-p64-o64-node1-gpu0-s0-1-1g",
+            "runtimeModel": "gpt2_p64_o64",
+            "slotResource": "or-sim.io/node1-gpu0-s0-1-1g",
+            "weight": 1.427
+          },
+          {
+            "batchSize": 1,
+            "capacity": 190.188,
+            "gpu": "node1-gpu0",
+            "hostPort": 10688,
+            "model": "resnet50_image",
+            "modelKey": "resnet50_image",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "resnet50_image",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "resnet50-image-node1-gpu0-s6-7-1g",
+            "runtimeModel": "resnet50_image",
+            "slotResource": "or-sim.io/node1-gpu0-s6-7-1g",
+            "weight": 190.188
+          },
+          {
+            "batchSize": 16,
+            "capacity": 474.769,
+            "gpu": "node1-gpu0",
+            "hostPort": 10686,
+            "model": "vgg16_image",
+            "modelKey": "vgg16_image",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "vgg16_image",
+            "profile": "2g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "vgg16-image-node1-gpu0-s4-6-2g",
+            "runtimeModel": "vgg16_image",
+            "slotResource": "or-sim.io/node1-gpu0-s4-6-2g",
+            "weight": 474.769
+          },
+          {
+            "batchSize": 1,
+            "capacity": 50.028,
+            "gpu": "node1-gpu0",
+            "hostPort": 10682,
+            "model": "vit_base_image",
+            "modelKey": "vit_base_image",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "vit_base_image",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "vit-base-image-node1-gpu0-s1-2-1g",
+            "runtimeModel": "vit_base_image",
+            "slotResource": "or-sim.io/node1-gpu0-s1-2-1g",
+            "weight": 50.028
+          },
+          {
+            "batchSize": 1,
+            "capacity": 50.028,
+            "gpu": "node1-gpu0",
+            "hostPort": 10685,
+            "model": "vit_base_image",
+            "modelKey": "vit_base_image",
+            "node": "node1",
+            "outputTokens": null,
+            "placementGroup": "vit_base_image",
+            "profile": "1g",
+            "promptLen": null,
+            "requestClass": null,
+            "runtimeId": "vit-base-image-node1-gpu0-s3-4-1g",
+            "runtimeModel": "vit_base_image",
+            "slotResource": "or-sim.io/node1-gpu0-s3-4-1g",
+            "weight": 50.028
+          }
+        ],
+        "targetState": {
+          "gpus": [
+            {
+              "gpuId": 0,
+              "instances": [
+                {
+                  "batch": 1,
+                  "end": 1,
+                  "modelKey": null,
+                  "mu": 1.427,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 0,
+                  "workload": "gpt2_p64_o64"
+                },
+                {
+                  "batch": 1,
+                  "end": 2,
+                  "modelKey": null,
+                  "mu": 50.028,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 1,
+                  "workload": "vit_base_image"
+                },
+                {
+                  "batch": 1,
+                  "end": 3,
+                  "modelKey": null,
+                  "mu": 0.175,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 2,
+                  "workload": "gpt2_p512_o512"
+                },
+                {
+                  "batch": 1,
+                  "end": 4,
+                  "modelKey": null,
+                  "mu": 50.028,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 3,
+                  "workload": "vit_base_image"
+                },
+                {
+                  "batch": 16,
+                  "end": 6,
+                  "modelKey": null,
+                  "mu": 474.769,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "2g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 4,
+                  "workload": "vgg16_image"
+                },
+                {
+                  "batch": 1,
+                  "end": 7,
+                  "modelKey": null,
+                  "mu": 190.188,
+                  "outputTokens": null,
+                  "placementGroup": null,
+                  "preserved": true,
+                  "profile": "1g",
+                  "promptLen": null,
+                  "requestClass": null,
+                  "runtimeModel": null,
+                  "start": 6,
+                  "workload": "resnet50_image"
+                }
+              ],
+              "source": "planned"
+            }
+          ],
+          "metadata": {
+            "arrivals": {
+              "gpt2_p512_o512": 0.0853080568720379,
+              "gpt2_p64_o64": 0.232258064516129,
+              "llama_p1024_o128": 0,
+              "llama_p2048_o64": 0,
+              "resnet50_image": 109.74604911579873,
+              "vgg16_image": 444.6504672897196,
+              "vit_base_image": 73.56037151702786
+            },
+            "build_method": "exact_global_milp_aggregated",
+            "build_metrics": {
+              "aggregated_new_gpu_count": 0,
+              "cold_workload_gpu_incidence": null,
+              "configured_mip_gap": 0,
+              "current_gpu_count": 2,
+              "demand_count": 6,
+              "demand_type_count": 5,
+              "elapsed_time_sec": 0.008310317993164062,
+              "exact_preserve": 6,
+              "gpu_count": 1,
+              "gurobi_seed": 1,
+              "gurobi_threads": 8,
+              "indexed_new_gpu_count": 0,
+              "layout_count": 16,
+              "mig_preserve": 6,
+              "mip_gap": null,
+              "new_gpu_count": 0,
+              "num_constraints": 149,
+              "num_vars": 164,
+              "objective_mode": "transition_preservation",
+              "objective_order": [
+                "exact_workload"
+              ],
+              "optimality_proven": true,
+              "reused_current_gpu_count": 1,
+              "score_tuple": [
+                0,
+                6,
+                0,
+                6
+              ],
+              "selected_layouts": {
+                "0": "1+1+1+1+2+1"
+              },
+              "solver_status": "OPTIMAL",
+              "upgrade_preserve": 0,
+              "whole_gpu_preserve": 0
+            },
+            "capacity_basis": "physical_profile_catalog",
+            "free_physical_gpu_pool": [
+              "node2-gpu0"
+            ],
+            "free_physical_gpu_pool_policy": "lifo",
+            "logical_capacity_assignments": [
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 1.427,
+                "slot": [
+                  0,
+                  1,
+                  "1g"
+                ],
+                "workload": "gpt2_p64_o64"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 50.028,
+                "slot": [
+                  1,
+                  2,
+                  "1g"
+                ],
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 0.175,
+                "slot": [
+                  2,
+                  3,
+                  "1g"
+                ],
+                "workload": "gpt2_p512_o512"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 50.028,
+                "slot": [
+                  3,
+                  4,
+                  "1g"
+                ],
+                "workload": "vit_base_image"
+              },
+              {
+                "batch": 16,
+                "gpu_id": 0,
+                "logical_mu": 474.769,
+                "slot": [
+                  4,
+                  6,
+                  "2g"
+                ],
+                "workload": "vgg16_image"
+              },
+              {
+                "batch": 1,
+                "gpu_id": 0,
+                "logical_mu": 190.188,
+                "slot": [
+                  6,
+                  7,
+                  "1g"
+                ],
+                "workload": "resnet50_image"
+              }
+            ],
+            "next_physical_idx": 0,
+            "physical_id_map": {
+              "0": "node1-gpu0"
+            },
+            "stage2_demand_count": 6,
+            "stage2_demand_type_count": 5
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "message": "planned by planner-engine using planner=ours",
+    "phase": "Planned"
+  }
+}

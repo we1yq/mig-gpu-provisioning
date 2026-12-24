@@ -1,0 +1,16 @@
+{
+  "planner_runs": 63,
+  "all_checks_passed": true,
+  "exhaustive_witnesses_validated": 12,
+  "crossover_status_counts": {
+    "COMPLETED": 36,
+    "OPTIMAL": 12,
+    "TIME_LIMIT": 6,
+    "NOT_RUN_AFTER_TIMEOUT": 18
+  },
+  "source_code_sha256": {
+    "run_scalability_final.py": "bdf4d83a9a7870a5c83d72951a7c2648ba1a819e07961fcc2a4675ae9f6b88cf",
+    "scalability_pilot.py": "24a341e8e5faa129b70a7a7ced97a82ca031dc9b6befcebf2d1cdb1fb6ed627b",
+    "report_scalability_final.py": "339d4305a3e3796c283ab8e66acf7922bb92f8d626e00855662dc1b431631e99"
+  }
+}

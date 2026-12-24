@@ -1,0 +1,9 @@
+{
+  "targets": 48,
+  "records": 192,
+  "expected_records": 192,
+  "saved_SW_cache": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace_refresh/audit/30min/plans",
+  "complete": true,
+  "paired_action_capacity_signatures": true,
+  "note": "SW rows use the exact saved audit plan dict; missing cache is recorded as a failure."
+}

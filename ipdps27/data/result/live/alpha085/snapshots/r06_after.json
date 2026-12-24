@@ -1,0 +1,4149 @@
+{
+  "pods": {
+    "apiVersion": "v1",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "cni.projectcalico.org/containerID": "18a68650c529108b74b0c294c7aacb55beca6065ae9205fdced8ea03a8fd368a",
+            "cni.projectcalico.org/podIP": "10.42.0.142/32",
+            "cni.projectcalico.org/podIPs": "10.42.0.142/32",
+            "kubectl.kubernetes.io/restartedAt": "2026-07-15T15:02:28+09:00",
+            "or-sim.io/rebuilt-images-at": "2026-07-13T03:57:19Z"
+          },
+          "creationTimestamp": "2026-09-28T08:34:48Z",
+          "generateName": "cluster-state-manager-5769b5954f-",
+          "labels": {
+            "app.kubernetes.io/component": "cluster-state-manager",
+            "app.kubernetes.io/name": "migrant-go-control-plane",
+            "pod-template-hash": "5769b5954f"
+          },
+          "name": "cluster-state-manager-5769b5954f-rbdq7",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "cluster-state-manager-5769b5954f",
+              "uid": "1e8ed064-c0d2-4b53-83de-30c754e3c3bb"
+            }
+          ],
+          "resourceVersion": "63732541",
+          "uid": "01130a7c-14e8-44de-9891-b727464ff045"
+        },
+        "spec": {
+          "containers": [
+            {
+              "command": [
+                "/cluster-state-manager"
+              ],
+              "env": [
+                {
+                  "name": "NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "ROUTER_URL",
+                  "value": "http://runtime-router:8080"
+                }
+              ],
+              "image": "localhost:10690/migrant-control-plane:batch-state-concurrency-20260928",
+              "imagePullPolicy": "Always",
+              "name": "controller",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 8080,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-96dk6",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "or-sim-control-plane",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "or-sim-control-plane"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "migrant-go-control-plane",
+          "serviceAccountName": "migrant-go-control-plane",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-96dk6",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-28T08:34:49Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-28T08:34:48Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-28T08:34:48Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://92402b55862dda9ae8729cb97a1cc9d9e0ed56dee0b921a5bb0221b9122d6017",
+              "image": "localhost:10690/migrant-control-plane:batch-state-concurrency-20260928",
+              "imageID": "localhost:10690/migrant-control-plane@sha256:2917fa29ec74954bfb583e2f70c1f094c328a20b80fee5ad6cc543054d78ae93",
+              "lastState": {},
+              "name": "controller",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-09-28T08:34:49Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-96dk6",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.13",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.13"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "10.42.0.142",
+          "podIPs": [
+            {
+              "ip": "10.42.0.142"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-09-28T08:34:48Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+            "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+            "migrant.io/capacity": "1.213",
+            "migrant.io/device-resource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "migrant.io/expected-mig-uuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "migrant.io/long-term-identity": "logical-slot",
+            "migrant.io/route-weight": "1.213",
+            "migrant.io/slot-resource": "or-sim.io/node2-gpu0-s3-4-1g"
+          },
+          "creationTimestamp": "2026-10-06T12:48:50Z",
+          "generateName": "gpt2-p64-o64-node2-gpu0-s3-4-1g-runtime-99c7878f7-",
+          "labels": {
+            "app.kubernetes.io/name": "migrant-model-runtime",
+            "migrant.io/gpu": "node2-gpu0",
+            "migrant.io/model": "gpt2_p64_o64",
+            "migrant.io/output-tokens": "0",
+            "migrant.io/profile": "1g",
+            "migrant.io/prompt-len": "0",
+            "migrant.io/request-class": "x",
+            "migrant.io/runtime-id": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+            "migrant.io/runtime-model": "gpt2",
+            "pod-template-hash": "99c7878f7"
+          },
+          "name": "gpt2-p64-o64-node2-gpu0-s3-4-1g-runtime-99c7878f7-fph5j",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "gpt2-p64-o64-node2-gpu0-s3-4-1g-runtime-99c7878f7",
+              "uid": "46acf917-52c3-498d-bb81-0ed189148e52"
+            }
+          ],
+          "resourceVersion": "63789064",
+          "uid": "ec11aafb-97d9-48c3-81d1-cb71df47a2a2"
+        },
+        "spec": {
+          "containers": [
+            {
+              "args": [
+                "--addr=:10685"
+              ],
+              "env": [
+                {
+                  "name": "MODEL_NAME",
+                  "value": "gpt2"
+                },
+                {
+                  "name": "OR_SIM_WORKLOAD",
+                  "value": "gpt2_p64_o64"
+                },
+                {
+                  "name": "OR_SIM_REQUEST_CLASS"
+                },
+                {
+                  "name": "PROMPT_LEN",
+                  "value": "0"
+                },
+                {
+                  "name": "OUTPUT_TOKENS",
+                  "value": "0"
+                },
+                {
+                  "name": "RUNTIME_MODE",
+                  "value": "transformers"
+                },
+                {
+                  "name": "TORCHVISION_WEIGHTS",
+                  "value": "default"
+                },
+                {
+                  "name": "TORCH_HOME",
+                  "value": "/opt/torch-cache"
+                },
+                {
+                  "name": "XDG_CACHE_HOME",
+                  "value": "/opt/cache"
+                },
+                {
+                  "name": "OR_SIM_RUNTIME_ID",
+                  "value": "gpt2-p64-o64-node2-gpu0-s3-4-1g"
+                },
+                {
+                  "name": "BATCH_SIZE",
+                  "value": "1"
+                },
+                {
+                  "name": "OR_SIM_GPU",
+                  "value": "node2-gpu0"
+                },
+                {
+                  "name": "OR_SIM_PROFILE",
+                  "value": "1g"
+                },
+                {
+                  "name": "OR_SIM_SLOT_RESOURCE",
+                  "value": "or-sim.io/node2-gpu0-s3-4-1g"
+                },
+                {
+                  "name": "OR_SIM_DEVICE_RESOURCE",
+                  "value": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c"
+                },
+                {
+                  "name": "OR_SIM_EXPECTED_MIG_UUID",
+                  "value": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c"
+                },
+                {
+                  "name": "OR_SIM_CPU_SET",
+                  "value": "8,40"
+                },
+                {
+                  "name": "OR_SIM_CPU_EXCLUDE",
+                  "value": "1,33"
+                },
+                {
+                  "name": "OR_SIM_FRONTEND_CPU_SET",
+                  "value": "18,50,20,52"
+                },
+                {
+                  "name": "MODEL_ID",
+                  "value": "/opt/models/gpt2-medium"
+                },
+                {
+                  "name": "HF_HOME",
+                  "value": "/opt/hf-cache"
+                },
+                {
+                  "name": "HUGGINGFACE_HUB_CACHE",
+                  "value": "/opt/hf-cache/hub"
+                },
+                {
+                  "name": "TRANSFORMERS_CACHE",
+                  "value": "/opt/hf-cache/hub"
+                },
+                {
+                  "name": "HF_TOKEN",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "HF_TOKEN",
+                      "name": "hf-token",
+                      "optional": true
+                    }
+                  }
+                }
+              ],
+              "image": "localhost:10690/migrant-model-runtime:gpt2-medium-fast3-20260930",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "runtime",
+              "ports": [
+                {
+                  "containerPort": 10685,
+                  "hostPort": 10685,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 10685,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "limits": {
+                  "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c": "1"
+                },
+                "requests": {
+                  "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c": "1"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/opt/hf-cache",
+                  "name": "hf-cache"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-bwrmw",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirstWithHostNet",
+          "enableServiceLinks": true,
+          "hostNetwork": true,
+          "initContainers": [
+            {
+              "command": [
+                "sh",
+                "-c",
+                "mkdir -p /cache/hub && chown -R 65532:65532 /cache"
+              ],
+              "image": "busybox:1.36",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "prepare-hf-cache",
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/cache",
+                  "name": "hf-cache"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-bwrmw",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "nodeName": "node2",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "node2"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "runtimeClassName": "nvidia",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 2,
+          "tolerations": [
+            {
+              "operator": "Exists"
+            }
+          ],
+          "volumes": [
+            {
+              "hostPath": {
+                "path": "/var/lib/or-sim/hf-cache",
+                "type": "DirectoryOrCreate"
+              },
+              "name": "hf-cache"
+            },
+            {
+              "name": "kube-api-access-bwrmw",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:48:51Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:48:51Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:48:56Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:48:56Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:48:50Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://7b1526b52e81e7712caa9e084f33fd634126a3bfa8c2086ecaf82c9e3232a330",
+              "image": "localhost:10690/migrant-model-runtime:gpt2-medium-fast3-20260930",
+              "imageID": "localhost:10690/migrant-model-runtime@sha256:1e87400bab996430133540dee68c44738d900c9ea3d1f5a779608adf3ede964b",
+              "lastState": {},
+              "name": "runtime",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-10-06T12:48:52Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/opt/hf-cache",
+                  "name": "hf-cache"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-bwrmw",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.12",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "containerID": "containerd://3cb14407e8e51705c41d25afa2706dd5b1a1174b55bbe5d8a5b9ea35d97c294b",
+              "image": "docker.io/library/busybox:1.36",
+              "imageID": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+              "lastState": {},
+              "name": "prepare-hf-cache",
+              "ready": true,
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://3cb14407e8e51705c41d25afa2706dd5b1a1174b55bbe5d8a5b9ea35d97c294b",
+                  "exitCode": 0,
+                  "finishedAt": "2026-10-06T12:48:51Z",
+                  "reason": "Completed",
+                  "startedAt": "2026-10-06T12:48:51Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/cache",
+                  "name": "hf-cache"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-bwrmw",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "phase": "Running",
+          "podIP": "203.0.113.12",
+          "podIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-10-06T12:48:50Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "cni.projectcalico.org/containerID": "1e0da74514b41ddeee8b04079fbddbaba7f79e1bbff781f7b8e406d0fc613c5d",
+            "cni.projectcalico.org/podIP": "10.42.0.164/32",
+            "cni.projectcalico.org/podIPs": "10.42.0.164/32",
+            "kubectl.kubernetes.io/restartedAt": "2026-09-26T17:57:18+09:00",
+            "or-sim.io/rebuilt-images-at": "2026-07-13T03:57:19Z"
+          },
+          "creationTimestamp": "2026-09-29T14:30:08Z",
+          "generateName": "planner-controller-d5f476f99-",
+          "labels": {
+            "app.kubernetes.io/component": "planner-controller",
+            "app.kubernetes.io/name": "migrant-go-control-plane",
+            "pod-template-hash": "d5f476f99"
+          },
+          "name": "planner-controller-d5f476f99-z9zkh",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "planner-controller-d5f476f99",
+              "uid": "1989ff8e-d35f-423e-a48c-b71fa0687edc"
+            }
+          ],
+          "resourceVersion": "63732538",
+          "uid": "8c0ad311-5f76-425f-9aad-0ac4d39b1825"
+        },
+        "spec": {
+          "containers": [
+            {
+              "command": [
+                "/planner-controller"
+              ],
+              "env": [
+                {
+                  "name": "NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "PLANNER_ENGINE_URL",
+                  "value": "http://planner-engine:8080"
+                }
+              ],
+              "image": "localhost:10690/migrant-control-plane:headroom-20260929",
+              "imagePullPolicy": "Always",
+              "name": "controller",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 8080,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ld7pt",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "or-sim-control-plane",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "or-sim-control-plane"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "migrant-go-control-plane",
+          "serviceAccountName": "migrant-go-control-plane",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-ld7pt",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-29T14:30:09Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-29T14:30:08Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-29T14:30:08Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://7570f7bdab41f66e018d2baae40f3edd10578142cce20c8b8d82f63726265bac",
+              "image": "localhost:10690/migrant-control-plane:headroom-20260929",
+              "imageID": "localhost:10690/migrant-control-plane@sha256:f0be52030a1ec200dd4905e6ccb58597a347bafb673be35602274f4b6bebd96b",
+              "lastState": {},
+              "name": "controller",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-09-29T14:30:09Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ld7pt",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.13",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.13"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "10.42.0.164",
+          "podIPs": [
+            {
+              "ip": "10.42.0.164"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-09-29T14:30:08Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "cni.projectcalico.org/containerID": "b9a48ba007efcef5745a2983faf377eabe1d7e04bc5a1d968abb3ae061a8e1a4",
+            "cni.projectcalico.org/podIP": "10.42.0.184/32",
+            "cni.projectcalico.org/podIPs": "10.42.0.184/32",
+            "kubectl.kubernetes.io/restartedAt": "2026-09-27T00:38:44+09:00",
+            "or-sim.io/rebuilt-images-at": "2026-07-13T03:57:19Z"
+          },
+          "creationTimestamp": "2026-10-06T12:44:16Z",
+          "generateName": "planner-engine-76b9c666b5-",
+          "labels": {
+            "app.kubernetes.io/name": "migrant-planner-engine",
+            "pod-template-hash": "76b9c666b5"
+          },
+          "name": "planner-engine-76b9c666b5-nskhp",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "planner-engine-76b9c666b5",
+              "uid": "70a2125a-b345-408d-969e-28503df93be3"
+            }
+          ],
+          "resourceVersion": "63786569",
+          "uid": "14626bce-22ad-427b-8af8-1c1dacf32bb0"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "localhost:10690/migrant-planner-engine:mu085-20261006",
+              "imagePullPolicy": "Always",
+              "name": "planner-engine",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 8080,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-qwjqf",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "or-sim-control-plane",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "or-sim-control-plane"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-qwjqf",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:44:20Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:44:16Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:44:21Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:44:21Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:44:16Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://fd0dc42f52cad62e00e17a2e82ba2a9eada9b71f80c18255eb00ee134a7b2a84",
+              "image": "localhost:10690/migrant-planner-engine:mu085-20261006",
+              "imageID": "localhost:10690/migrant-planner-engine@sha256:7d5c4b42be021d562932937c19924bed936bc5727f0fafede57cfe4171b9d251",
+              "lastState": {},
+              "name": "planner-engine",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-10-06T12:44:20Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-qwjqf",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.13",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.13"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "10.42.0.184",
+          "podIPs": [
+            {
+              "ip": "10.42.0.184"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-10-06T12:44:16Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+            "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+            "migrant.io/capacity": "161.66",
+            "migrant.io/device-resource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "migrant.io/expected-mig-uuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "migrant.io/long-term-identity": "logical-slot",
+            "migrant.io/route-weight": "161.66",
+            "migrant.io/slot-resource": "or-sim.io/node2-gpu0-s2-3-1g"
+          },
+          "creationTimestamp": "2026-10-06T12:45:11Z",
+          "generateName": "resnet50-image-node2-gpu0-s2-3-1g-runtime-6dfbd7d999-",
+          "labels": {
+            "app.kubernetes.io/name": "migrant-model-runtime",
+            "migrant.io/gpu": "node2-gpu0",
+            "migrant.io/model": "resnet50_image",
+            "migrant.io/output-tokens": "0",
+            "migrant.io/profile": "1g",
+            "migrant.io/prompt-len": "0",
+            "migrant.io/request-class": "x",
+            "migrant.io/runtime-id": "resnet50-image-node2-gpu0-s2-3-1g",
+            "migrant.io/runtime-model": "resnet50",
+            "pod-template-hash": "6dfbd7d999"
+          },
+          "name": "resnet50-image-node2-gpu0-s2-3-1g-runtime-6dfbd7d999gdp8v",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "resnet50-image-node2-gpu0-s2-3-1g-runtime-6dfbd7d999",
+              "uid": "a5ee9448-54e0-449f-8ced-2cbd53b41433"
+            }
+          ],
+          "resourceVersion": "63787532",
+          "uid": "79ae27e4-5e25-42d8-a59d-06a1d34996f0"
+        },
+        "spec": {
+          "containers": [
+            {
+              "args": [
+                "--addr=:10683"
+              ],
+              "env": [
+                {
+                  "name": "MODEL_NAME",
+                  "value": "resnet50"
+                },
+                {
+                  "name": "OR_SIM_WORKLOAD",
+                  "value": "resnet50_image"
+                },
+                {
+                  "name": "OR_SIM_REQUEST_CLASS"
+                },
+                {
+                  "name": "PROMPT_LEN",
+                  "value": "0"
+                },
+                {
+                  "name": "OUTPUT_TOKENS",
+                  "value": "0"
+                },
+                {
+                  "name": "RUNTIME_MODE",
+                  "value": "torchvision"
+                },
+                {
+                  "name": "TORCHVISION_WEIGHTS",
+                  "value": "default"
+                },
+                {
+                  "name": "TORCH_HOME",
+                  "value": "/opt/torch-cache"
+                },
+                {
+                  "name": "XDG_CACHE_HOME",
+                  "value": "/opt/cache"
+                },
+                {
+                  "name": "OR_SIM_RUNTIME_ID",
+                  "value": "resnet50-image-node2-gpu0-s2-3-1g"
+                },
+                {
+                  "name": "BATCH_SIZE",
+                  "value": "1"
+                },
+                {
+                  "name": "OR_SIM_GPU",
+                  "value": "node2-gpu0"
+                },
+                {
+                  "name": "OR_SIM_PROFILE",
+                  "value": "1g"
+                },
+                {
+                  "name": "OR_SIM_SLOT_RESOURCE",
+                  "value": "or-sim.io/node2-gpu0-s2-3-1g"
+                },
+                {
+                  "name": "OR_SIM_DEVICE_RESOURCE",
+                  "value": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919"
+                },
+                {
+                  "name": "OR_SIM_EXPECTED_MIG_UUID",
+                  "value": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919"
+                },
+                {
+                  "name": "OR_SIM_CPU_SET",
+                  "value": "6"
+                },
+                {
+                  "name": "OR_SIM_CPU_EXCLUDE",
+                  "value": "1,33"
+                },
+                {
+                  "name": "OR_SIM_FRONTEND_CPU_SET",
+                  "value": "18,50,20,52"
+                }
+              ],
+              "image": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "runtime",
+              "ports": [
+                {
+                  "containerPort": 10683,
+                  "hostPort": 10683,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 10683,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "limits": {
+                  "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919": "1"
+                },
+                "requests": {
+                  "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919": "1"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-b2phs",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirstWithHostNet",
+          "enableServiceLinks": true,
+          "hostNetwork": true,
+          "nodeName": "node2",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "node2"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "runtimeClassName": "nvidia",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 2,
+          "tolerations": [
+            {
+              "operator": "Exists"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-b2phs",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:13Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:11Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:16Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:16Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:11Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://209893d1a871d038c2da27f45322e31828dbf81d4ea04f13a79ba87a4dcece1e",
+              "image": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+              "imageID": "localhost:10690/migrant-model-runtime@sha256:8f6b99e94594078f34246ce0b2d7632ce48a6b163508283e6aece1d8c32acfb6",
+              "lastState": {},
+              "name": "runtime",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-10-06T12:45:12Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-b2phs",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.12",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "203.0.113.12",
+          "podIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-10-06T12:45:11Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "kubectl.kubernetes.io/restartedAt": "2026-09-26T23:00:13+09:00",
+            "or-sim.io/rebuilt-images-at": "2026-07-13T03:57:19Z"
+          },
+          "creationTimestamp": "2026-09-30T10:14:21Z",
+          "generateName": "runtime-router-94c97d995-",
+          "labels": {
+            "app.kubernetes.io/name": "migrant-runtime-router",
+            "pod-template-hash": "94c97d995"
+          },
+          "name": "runtime-router-94c97d995-df7k7",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "runtime-router-94c97d995",
+              "uid": "bc6437c7-6ec2-480a-a0b1-1abcdddef117"
+            }
+          ],
+          "resourceVersion": "63732532",
+          "uid": "7e4fd915-21f7-43b0-b926-1e634a8c16f8"
+        },
+        "spec": {
+          "containers": [
+            {
+              "args": [
+                "--addr=:10680"
+              ],
+              "env": [
+                {
+                  "name": "NAMESPACE",
+                  "value": "or-sim-exp"
+                },
+                {
+                  "name": "VISION_PIPELINE_DEPTH",
+                  "value": "2"
+                }
+              ],
+              "image": "localhost:10690/migrant-runtime-router:early-20260930",
+              "imagePullPolicy": "Always",
+              "name": "router",
+              "ports": [
+                {
+                  "containerPort": 10680,
+                  "hostPort": 10680,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-brt45",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirstWithHostNet",
+          "enableServiceLinks": true,
+          "hostNetwork": true,
+          "nodeName": "or-sim-control-plane",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "or-sim-control-plane"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "migrant-go-control-plane",
+          "serviceAccountName": "migrant-go-control-plane",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-brt45",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-30T10:14:22Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-30T10:14:21Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-09-30T10:14:21Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://02365ba053f9e008c823a7947a7cbfa761fe49b4fc8a7c1daa51eed2c9c7162c",
+              "image": "localhost:10690/migrant-runtime-router:early-20260930",
+              "imageID": "localhost:10690/migrant-runtime-router@sha256:6783b37c0ea0912569b73ab88fc38f1ee7d2bb813933441ce2cfb51809e3bd5a",
+              "lastState": {},
+              "name": "router",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-09-30T10:14:22Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-brt45",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.13",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.13"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "203.0.113.13",
+          "podIPs": [
+            {
+              "ip": "203.0.113.13"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-09-30T10:14:21Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "cni.projectcalico.org/containerID": "e589acb70fdfdfa690ef5fd36317c505d2cdb7cf0b31ba2c30a807bd8d38e847",
+            "cni.projectcalico.org/podIP": "10.42.0.182/32",
+            "cni.projectcalico.org/podIPs": "10.42.0.182/32",
+            "kubectl.kubernetes.io/restartedAt": "2026-09-28T18:13:51+09:00",
+            "or-sim.io/rebuilt-images-at": "2026-07-13T03:57:19Z"
+          },
+          "creationTimestamp": "2026-10-06T11:25:40Z",
+          "generateName": "transition-executor-c949bffb5-",
+          "labels": {
+            "app.kubernetes.io/component": "transition-executor",
+            "app.kubernetes.io/name": "migrant-go-control-plane",
+            "pod-template-hash": "c949bffb5"
+          },
+          "name": "transition-executor-c949bffb5-m42dm",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "transition-executor-c949bffb5",
+              "uid": "dba1e6b7-f638-4c44-ade8-5a8f885d2a49"
+            }
+          ],
+          "resourceVersion": "63732521",
+          "uid": "ff5aab52-fb0f-412b-9728-0487a712d0dd"
+        },
+        "spec": {
+          "containers": [
+            {
+              "command": [
+                "/transition-executor"
+              ],
+              "env": [
+                {
+                  "name": "NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "ROUTER_URL",
+                  "value": "http://runtime-router:8080"
+                },
+                {
+                  "name": "MODEL_RUNTIME_IMAGE",
+                  "value": "localhost:10690/migrant-model-runtime:go"
+                },
+                {
+                  "name": "VISION_MODEL_RUNTIME_IMAGE",
+                  "value": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930"
+                },
+                {
+                  "name": "VISION_RUNTIME_MODE",
+                  "value": "torchvision"
+                },
+                {
+                  "name": "LLM_MODEL_RUNTIME_IMAGE",
+                  "value": "localhost:10690/migrant-model-runtime:llm-transformers-profile2-20260714"
+                },
+                {
+                  "name": "LLM_RUNTIME_MODE",
+                  "value": "transformers"
+                },
+                {
+                  "name": "MODEL_RUNTIME_HF_HOME",
+                  "value": "/opt/hf-cache"
+                },
+                {
+                  "name": "MODEL_RUNTIME_HF_HUB_CACHE",
+                  "value": "/opt/hf-cache/hub"
+                },
+                {
+                  "name": "MODEL_RUNTIME_HF_CACHE_HOST_PATH",
+                  "value": "/var/lib/or-sim/hf-cache"
+                },
+                {
+                  "name": "HF_TOKEN_SECRET_NAME",
+                  "value": "hf-token"
+                },
+                {
+                  "name": "RUNTIME_INIT_IMAGE",
+                  "value": "busybox:1.36"
+                },
+                {
+                  "name": "RUNTIME_READY_TIMEOUT_SECONDS",
+                  "value": "600"
+                },
+                {
+                  "name": "GPT2_MODEL_RUNTIME_IMAGE",
+                  "value": "localhost:10690/migrant-model-runtime:gpt2-medium-fast3-20260930"
+                },
+                {
+                  "name": "GPT2_MODEL_ID",
+                  "value": "/opt/models/gpt2-medium"
+                },
+                {
+                  "name": "LLAMA_MODEL_RUNTIME_IMAGE",
+                  "value": "localhost:10690/migrant-model-runtime:llama32-3b-fast3-20260930"
+                },
+                {
+                  "name": "LLAMA_MODEL_ID",
+                  "value": "/opt/models/llama32-3b"
+                },
+                {
+                  "name": "RUNTIME_TERMINATION_GRACE_SECONDS",
+                  "value": "2"
+                }
+              ],
+              "image": "localhost:10690/migrant-control-plane:visioncpu-20261006",
+              "imagePullPolicy": "Always",
+              "name": "controller",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 8080,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-mmdm5",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "or-sim-control-plane",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "or-sim-control-plane"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "migrant-go-control-plane",
+          "serviceAccountName": "migrant-go-control-plane",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-mmdm5",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T11:25:42Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T11:25:40Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:04:35Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T11:25:40Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://bfb9e801d87f2bb45b2addab6f2fa2d5e809053d7da845abe8c1dd8d44ca6a5c",
+              "image": "localhost:10690/migrant-control-plane:visioncpu-20261006",
+              "imageID": "localhost:10690/migrant-control-plane@sha256:3c6149e4a2d3af91515cc6ef41526a8aff8253140a57afa69ec933d39036e95c",
+              "lastState": {},
+              "name": "controller",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-10-06T11:25:41Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-mmdm5",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.13",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.13"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "10.42.0.182",
+          "podIPs": [
+            {
+              "ip": "10.42.0.182"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-10-06T11:25:40Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+            "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+            "migrant.io/capacity": "505.895",
+            "migrant.io/device-resource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "migrant.io/expected-mig-uuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "migrant.io/long-term-identity": "logical-slot",
+            "migrant.io/route-weight": "505.895",
+            "migrant.io/slot-resource": "or-sim.io/node2-gpu0-s4-8-3g"
+          },
+          "creationTimestamp": "2026-10-06T12:45:11Z",
+          "generateName": "vgg16-image-node2-gpu0-s4-7-3g-runtime-6c8d88d664-",
+          "labels": {
+            "app.kubernetes.io/name": "migrant-model-runtime",
+            "migrant.io/gpu": "node2-gpu0",
+            "migrant.io/model": "vgg16_image",
+            "migrant.io/output-tokens": "0",
+            "migrant.io/profile": "3g",
+            "migrant.io/prompt-len": "0",
+            "migrant.io/request-class": "x",
+            "migrant.io/runtime-id": "vgg16-image-node2-gpu0-s4-7-3g",
+            "migrant.io/runtime-model": "vgg16",
+            "pod-template-hash": "6c8d88d664"
+          },
+          "name": "vgg16-image-node2-gpu0-s4-7-3g-runtime-6c8d88d664-x5gbl",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "vgg16-image-node2-gpu0-s4-7-3g-runtime-6c8d88d664",
+              "uid": "24521e80-b076-49b4-a99c-1cccd77c9cbb"
+            }
+          ],
+          "resourceVersion": "63787613",
+          "uid": "398ee3a1-1ef1-426a-b515-86bfcd7e7ecf"
+        },
+        "spec": {
+          "containers": [
+            {
+              "args": [
+                "--addr=:10686"
+              ],
+              "env": [
+                {
+                  "name": "MODEL_NAME",
+                  "value": "vgg16"
+                },
+                {
+                  "name": "OR_SIM_WORKLOAD",
+                  "value": "vgg16_image"
+                },
+                {
+                  "name": "OR_SIM_REQUEST_CLASS"
+                },
+                {
+                  "name": "PROMPT_LEN",
+                  "value": "0"
+                },
+                {
+                  "name": "OUTPUT_TOKENS",
+                  "value": "0"
+                },
+                {
+                  "name": "RUNTIME_MODE",
+                  "value": "torchvision"
+                },
+                {
+                  "name": "TORCHVISION_WEIGHTS",
+                  "value": "default"
+                },
+                {
+                  "name": "TORCH_HOME",
+                  "value": "/opt/torch-cache"
+                },
+                {
+                  "name": "XDG_CACHE_HOME",
+                  "value": "/opt/cache"
+                },
+                {
+                  "name": "OR_SIM_RUNTIME_ID",
+                  "value": "vgg16-image-node2-gpu0-s4-7-3g"
+                },
+                {
+                  "name": "BATCH_SIZE",
+                  "value": "4"
+                },
+                {
+                  "name": "OR_SIM_GPU",
+                  "value": "node2-gpu0"
+                },
+                {
+                  "name": "OR_SIM_PROFILE",
+                  "value": "3g"
+                },
+                {
+                  "name": "OR_SIM_SLOT_RESOURCE",
+                  "value": "or-sim.io/node2-gpu0-s4-8-3g"
+                },
+                {
+                  "name": "OR_SIM_DEVICE_RESOURCE",
+                  "value": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+                },
+                {
+                  "name": "OR_SIM_EXPECTED_MIG_UUID",
+                  "value": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+                },
+                {
+                  "name": "OR_SIM_CPU_SET",
+                  "value": "10"
+                },
+                {
+                  "name": "OR_SIM_CPU_EXCLUDE",
+                  "value": "1,33"
+                },
+                {
+                  "name": "OR_SIM_FRONTEND_CPU_SET",
+                  "value": "18,50,20,52"
+                }
+              ],
+              "image": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "runtime",
+              "ports": [
+                {
+                  "containerPort": 10686,
+                  "hostPort": 10686,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 10686,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "limits": {
+                  "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5": "1"
+                },
+                "requests": {
+                  "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5": "1"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-tgdxk",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirstWithHostNet",
+          "enableServiceLinks": true,
+          "hostNetwork": true,
+          "nodeName": "node2",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "node2"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "runtimeClassName": "nvidia",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 2,
+          "tolerations": [
+            {
+              "operator": "Exists"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-tgdxk",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:13Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:12Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:17Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:17Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:45:12Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://0145d823cafb13c5e3c3b2e6b1418388de12ab23db291789ff9d2c60ea50b599",
+              "image": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+              "imageID": "localhost:10690/migrant-model-runtime@sha256:8f6b99e94594078f34246ce0b2d7632ce48a6b163508283e6aece1d8c32acfb6",
+              "lastState": {},
+              "name": "runtime",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-10-06T12:45:12Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-tgdxk",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.12",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "203.0.113.12",
+          "podIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-10-06T12:45:12Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "migrant.io/binding-layer": "kubelet-device-plugin-allocate",
+            "migrant.io/binding-mechanism": "per-mig-uuid-resource",
+            "migrant.io/capacity": "77.565",
+            "migrant.io/device-resource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "migrant.io/expected-mig-uuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "migrant.io/long-term-identity": "logical-slot",
+            "migrant.io/route-weight": "77.565",
+            "migrant.io/slot-resource": "or-sim.io/node2-gpu0-s0-2-2g"
+          },
+          "creationTimestamp": "2026-10-06T12:49:15Z",
+          "generateName": "vit-base-image-node2-gpu0-s0-2-2g-runtime-5fcb89d96c-",
+          "labels": {
+            "app.kubernetes.io/name": "migrant-model-runtime",
+            "migrant.io/gpu": "node2-gpu0",
+            "migrant.io/model": "vit_base_image",
+            "migrant.io/output-tokens": "0",
+            "migrant.io/profile": "2g",
+            "migrant.io/prompt-len": "0",
+            "migrant.io/request-class": "x",
+            "migrant.io/runtime-id": "vit-base-image-node2-gpu0-s0-2-2g",
+            "migrant.io/runtime-model": "vit_base",
+            "pod-template-hash": "5fcb89d96c"
+          },
+          "name": "vit-base-image-node2-gpu0-s0-2-2g-runtime-5fcb89d96c49mkb",
+          "namespace": "or-sim-exp",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "vit-base-image-node2-gpu0-s0-2-2g-runtime-5fcb89d96c",
+              "uid": "ef618717-85b3-44d0-a3ba-cddc118b6d48"
+            }
+          ],
+          "resourceVersion": "63789217",
+          "uid": "715bdd18-b166-4b39-b9b1-d7da967e2ec8"
+        },
+        "spec": {
+          "containers": [
+            {
+              "args": [
+                "--addr=:10681"
+              ],
+              "env": [
+                {
+                  "name": "MODEL_NAME",
+                  "value": "vit_base"
+                },
+                {
+                  "name": "OR_SIM_WORKLOAD",
+                  "value": "vit_base_image"
+                },
+                {
+                  "name": "OR_SIM_REQUEST_CLASS"
+                },
+                {
+                  "name": "PROMPT_LEN",
+                  "value": "0"
+                },
+                {
+                  "name": "OUTPUT_TOKENS",
+                  "value": "0"
+                },
+                {
+                  "name": "RUNTIME_MODE",
+                  "value": "torchvision"
+                },
+                {
+                  "name": "TORCHVISION_WEIGHTS",
+                  "value": "default"
+                },
+                {
+                  "name": "TORCH_HOME",
+                  "value": "/opt/torch-cache"
+                },
+                {
+                  "name": "XDG_CACHE_HOME",
+                  "value": "/opt/cache"
+                },
+                {
+                  "name": "OR_SIM_RUNTIME_ID",
+                  "value": "vit-base-image-node2-gpu0-s0-2-2g"
+                },
+                {
+                  "name": "BATCH_SIZE",
+                  "value": "1"
+                },
+                {
+                  "name": "OR_SIM_GPU",
+                  "value": "node2-gpu0"
+                },
+                {
+                  "name": "OR_SIM_PROFILE",
+                  "value": "2g"
+                },
+                {
+                  "name": "OR_SIM_SLOT_RESOURCE",
+                  "value": "or-sim.io/node2-gpu0-s0-2-2g"
+                },
+                {
+                  "name": "OR_SIM_DEVICE_RESOURCE",
+                  "value": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+                },
+                {
+                  "name": "OR_SIM_EXPECTED_MIG_UUID",
+                  "value": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+                },
+                {
+                  "name": "OR_SIM_CPU_SET",
+                  "value": "2"
+                },
+                {
+                  "name": "OR_SIM_CPU_EXCLUDE",
+                  "value": "1,33"
+                },
+                {
+                  "name": "OR_SIM_FRONTEND_CPU_SET",
+                  "value": "18,50,20,52"
+                }
+              ],
+              "image": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "runtime",
+              "ports": [
+                {
+                  "containerPort": 10681,
+                  "hostPort": 10681,
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 10681,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "limits": {
+                  "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba": "1"
+                },
+                "requests": {
+                  "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba": "1"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-46dn9",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirstWithHostNet",
+          "enableServiceLinks": true,
+          "hostNetwork": true,
+          "nodeName": "node2",
+          "nodeSelector": {
+            "kubernetes.io/hostname": "node2"
+          },
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "runtimeClassName": "nvidia",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 2,
+          "tolerations": [
+            {
+              "operator": "Exists"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-46dn9",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:49:16Z",
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:49:15Z",
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:49:21Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:49:21Z",
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-10-06T12:49:15Z",
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://7a30daa73754d10cb9b8c3efba27380295515827835b0beebf40bbd064e6e5cc",
+              "image": "localhost:10690/migrant-model-runtime:torchvision-fast3-20260930",
+              "imageID": "localhost:10690/migrant-model-runtime@sha256:8f6b99e94594078f34246ce0b2d7632ce48a6b163508283e6aece1d8c32acfb6",
+              "lastState": {},
+              "name": "runtime",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-10-06T12:49:16Z"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-46dn9",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "203.0.113.12",
+          "hostIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "phase": "Running",
+          "podIP": "203.0.113.12",
+          "podIPs": [
+            {
+              "ip": "203.0.113.12"
+            }
+          ],
+          "qosClass": "BestEffort",
+          "startTime": "2026-10-06T12:49:15Z"
+        }
+      }
+    ],
+    "kind": "List",
+    "metadata": {
+      "resourceVersion": ""
+    }
+  },
+  "registry": {
+    "apiVersion": "mig.or-sim.io/v1alpha1",
+    "kind": "PhysicalGpuRegistry",
+    "metadata": {
+      "creationTimestamp": "2026-07-09T20:36:19Z",
+      "generation": 2,
+      "labels": {
+        "app.kubernetes.io/name": "migrant-go"
+      },
+      "name": "default",
+      "namespace": "or-sim-exp",
+      "resourceVersion": "63789424",
+      "uid": "7b7f6249-da54-4ff3-ab32-55ac9f6c3e58"
+    },
+    "spec": {
+      "policy": {
+        "source": "cluster-state-manager"
+      }
+    },
+    "status": {
+      "activeQueue": [
+        "node2-gpu0"
+      ],
+      "availableQueue": [
+        "node1-gpu0",
+        "node1-gpu1"
+      ],
+      "bindings": {
+        "node1-gpu0": {
+          "activeLogicalGpuId": null,
+          "availabilityReason": "empty",
+          "cleanliness": "empty",
+          "deviceIndex": 0,
+          "gpuIndex": 0,
+          "gpuUUID": "GPU-565d962e-2b15-aaad-cbe0-97c5c4b447ac",
+          "gpuUuid": "GPU-565d962e-2b15-aaad-cbe0-97c5c4b447ac",
+          "logicalBinding": {},
+          "logicalMigSlots": [],
+          "migCapable": true,
+          "migConfig": "",
+          "migConfigState": "",
+          "migDevices": [],
+          "node": "node1",
+          "nodeName": "node1",
+          "pendingLogicalGpuId": null,
+          "physicalGpuId": "node1-gpu0",
+          "product": "NVIDIA A100-PCIE-40GB",
+          "repairPaused": false,
+          "requiredAction": "",
+          "runtimeBindings": [],
+          "state": "available"
+        },
+        "node1-gpu1": {
+          "activeLogicalGpuId": null,
+          "availabilityReason": "empty",
+          "cleanliness": "empty",
+          "deviceIndex": 1,
+          "gpuIndex": 1,
+          "gpuUUID": "GPU-2f76cbca-88aa-4e8e-2fde-65765797dbbb",
+          "gpuUuid": "GPU-2f76cbca-88aa-4e8e-2fde-65765797dbbb",
+          "logicalBinding": {},
+          "logicalMigSlots": [],
+          "migCapable": true,
+          "migConfig": "",
+          "migConfigState": "",
+          "migDevices": [],
+          "node": "node1",
+          "nodeName": "node1",
+          "pendingLogicalGpuId": null,
+          "physicalGpuId": "node1-gpu1",
+          "product": "NVIDIA A100-PCIE-40GB",
+          "repairPaused": false,
+          "requiredAction": "",
+          "runtimeBindings": [],
+          "state": "available"
+        },
+        "node2-gpu0": {
+          "activeLogicalGpuId": "1",
+          "availabilityReason": "logical_binding_active",
+          "canonicalLogicalGpuId": 0,
+          "cleanliness": "active",
+          "deviceIndex": 0,
+          "gpuIndex": 0,
+          "gpuUUID": "GPU-03ca4983-f693-39d2-d7e0-25090fe07b2f",
+          "gpuUuid": "GPU-03ca4983-f693-39d2-d7e0-25090fe07b2f",
+          "logicalBinding": {
+            "activeLogicalGpuId": "1",
+            "lastActionType": "finalize_logical_bindings",
+            "lastPlanName": "plan-live-v2-20261006t124428605054z-r06",
+            "logicalGpuId": "1",
+            "physicalGpuId": "node2-gpu0",
+            "state": "active",
+            "updatedAt": "2026-10-06T12:49:32.369433821Z"
+          },
+          "logicalBindingSource": "ledger",
+          "logicalGpuId": 0,
+          "logicalMigSlots": [
+            {
+              "end": 2,
+              "profile": "2g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 0,
+              "uuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+            },
+            {
+              "end": 3,
+              "profile": "1g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 2,
+              "uuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919"
+            },
+            {
+              "end": 4,
+              "profile": "1g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 3,
+              "uuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c"
+            },
+            {
+              "end": 8,
+              "profile": "3g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 4,
+              "uuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+            }
+          ],
+          "migCapable": true,
+          "migConfig": "",
+          "migConfigState": "",
+          "migDevices": [
+            {
+              "end": 2,
+              "profile": "2g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 0,
+              "uuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+            },
+            {
+              "end": 3,
+              "profile": "1g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 2,
+              "uuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919"
+            },
+            {
+              "end": 4,
+              "profile": "1g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 3,
+              "uuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c"
+            },
+            {
+              "end": 8,
+              "profile": "3g",
+              "source": "fast-mig-node1gent-provisional",
+              "start": 4,
+              "uuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+            }
+          ],
+          "node": "node2",
+          "nodeName": "node2",
+          "pendingLogicalGpuId": null,
+          "physicalGpuId": "node2-gpu0",
+          "previousLogicalGpuId": "1",
+          "product": "NVIDIA A100-PCIE-40GB",
+          "repairPaused": false,
+          "requiredAction": "",
+          "runtimeBindings": [
+            {
+              "batchObservationSource": "runtime-metrics",
+              "batchSize": 1,
+              "configuredBatchSize": 1,
+              "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+              "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+              "model": "gpt2_p64_o64",
+              "outputTokens": 0,
+              "phase": "Running",
+              "pod": "gpt2-p64-o64-node2-gpu0-s3-4-1g-runtime-99c7878f7-fph5j",
+              "promptLen": 0,
+              "requestClass": "x",
+              "route": {
+                "acceptingNew": true,
+                "active": true,
+                "arrivalRate": 0.1167,
+                "avgLatencyMs": 795.143,
+                "batchSize": 1,
+                "capacity": 1.213,
+                "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "draining": false,
+                "endpoint": "http://203.0.113.12:10685",
+                "endpointAvgLatencyMs": 795.143,
+                "endpointInflight": 0,
+                "endpointRequests": 7,
+                "errorRate": 0,
+                "errors": 0,
+                "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "gpu": "node2-gpu0",
+                "inflight": 0,
+                "profile": "1g",
+                "queued": 0,
+                "requests": 7,
+                "runtime.batchSize": 1,
+                "runtime.errors": 0,
+                "runtime.migUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "runtime.requests": 7,
+                "runtime.slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+                "runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+                "runtimeMetricsAvailable": true,
+                "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+                "weight": 1.213
+              },
+              "runtimeModel": "gpt2",
+              "slotResource": "or-sim.io/node2-gpu0-s3-4-1g"
+            },
+            {
+              "batchObservationSource": "runtime-metrics",
+              "batchSize": 1,
+              "configuredBatchSize": 1,
+              "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+              "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+              "model": "resnet50_image",
+              "outputTokens": 0,
+              "phase": "Running",
+              "pod": "resnet50-image-node2-gpu0-s2-3-1g-runtime-6dfbd7d999gdp8v",
+              "promptLen": 0,
+              "requestClass": "x",
+              "route": {
+                "acceptingNew": true,
+                "active": true,
+                "arrivalRate": 68.7,
+                "avgLatencyMs": 7.644,
+                "batchSize": 1,
+                "capacity": 161.66,
+                "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "draining": false,
+                "endpoint": "http://203.0.113.12:10683",
+                "endpointAvgLatencyMs": 7.644,
+                "endpointInflight": 2,
+                "endpointRequests": 46424,
+                "errorRate": 0,
+                "errors": 0,
+                "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "gpu": "node2-gpu0",
+                "inflight": 2,
+                "profile": "1g",
+                "queued": 0,
+                "requests": 46424,
+                "runtime.avgLatencyMs": 5.522864891301054,
+                "runtime.batchSize": 1,
+                "runtime.errors": 0,
+                "runtime.migUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "runtime.requests": 17739,
+                "runtime.slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+                "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+                "runtimeMetricsAvailable": true,
+                "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+                "weight": 161.66
+              },
+              "runtimeModel": "resnet50",
+              "slotResource": "or-sim.io/node2-gpu0-s2-3-1g"
+            },
+            {
+              "batchObservationSource": "runtime-metrics",
+              "batchSize": 4,
+              "configuredBatchSize": 4,
+              "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+              "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+              "model": "vgg16_image",
+              "outputTokens": 0,
+              "phase": "Running",
+              "pod": "vgg16-image-node2-gpu0-s4-7-3g-runtime-6c8d88d664-x5gbl",
+              "promptLen": 0,
+              "requestClass": "x",
+              "route": {
+                "acceptingNew": true,
+                "active": true,
+                "arrivalRate": 459.1333,
+                "avgLatencyMs": 8.13,
+                "batchSize": 4,
+                "capacity": 505.895,
+                "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "draining": false,
+                "endpoint": "http://203.0.113.12:10686",
+                "endpointAvgLatencyMs": 8.13,
+                "endpointInflight": 6,
+                "endpointRequests": 125850,
+                "errorRate": 0,
+                "errors": 0,
+                "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "gpu": "node2-gpu0",
+                "inflight": 6,
+                "profile": "3g",
+                "queued": 0,
+                "requests": 125850,
+                "runtime.avgLatencyMs": 5.481638335273048,
+                "runtime.batchSize": 4,
+                "runtime.errors": 0,
+                "runtime.migUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "runtime.requests": 39777,
+                "runtime.slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+                "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+                "runtimeMetricsAvailable": true,
+                "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+                "weight": 505.895
+              },
+              "runtimeModel": "vgg16",
+              "slotResource": "or-sim.io/node2-gpu0-s4-8-3g"
+            },
+            {
+              "batchObservationSource": "runtime-metrics",
+              "batchSize": 1,
+              "configuredBatchSize": 1,
+              "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+              "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+              "model": "vit_base_image",
+              "outputTokens": 0,
+              "phase": "Running",
+              "pod": "vit-base-image-node2-gpu0-s0-2-2g-runtime-5fcb89d96c49mkb",
+              "promptLen": 0,
+              "requestClass": "x",
+              "route": {
+                "acceptingNew": true,
+                "active": true,
+                "arrivalRate": 43.0833,
+                "avgLatencyMs": 18.926,
+                "batchSize": 1,
+                "capacity": 77.565,
+                "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "draining": false,
+                "endpoint": "http://203.0.113.12:10681",
+                "endpointAvgLatencyMs": 18.926,
+                "endpointInflight": 1,
+                "endpointRequests": 2584,
+                "errorRate": 0,
+                "errors": 0,
+                "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "gpu": "node2-gpu0",
+                "inflight": 1,
+                "profile": "2g",
+                "queued": 0,
+                "requests": 2584,
+                "runtime.avgLatencyMs": 10.864518677068343,
+                "runtime.batchSize": 1,
+                "runtime.errors": 0,
+                "runtime.migUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "runtime.requests": 2568,
+                "runtime.slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+                "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+                "runtimeMetricsAvailable": true,
+                "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+                "weight": 77.565
+              },
+              "runtimeModel": "vit_base",
+              "slotResource": "or-sim.io/node2-gpu0-s0-2-2g"
+            }
+          ],
+          "state": "active"
+        }
+      },
+      "currentAllocation": {
+        "canonicalizedAt": "2026-10-06T12:50:01.023021837Z",
+        "format": "migrant.current-allocation/v1",
+        "freePhysicalGpuPool": [
+          "node1-gpu0",
+          "node1-gpu1"
+        ],
+        "gpus": {
+          "node2-gpu0": {
+            "activeLogicalGpuId": "1",
+            "availabilityReason": "logical_binding_active",
+            "canonicalLogicalGpuId": 0,
+            "cleanliness": "active",
+            "deviceIndex": 0,
+            "gpuIndex": 0,
+            "gpuUUID": "GPU-03ca4983-f693-39d2-d7e0-25090fe07b2f",
+            "gpuUuid": "GPU-03ca4983-f693-39d2-d7e0-25090fe07b2f",
+            "logicalBinding": {
+              "activeLogicalGpuId": "1",
+              "lastActionType": "finalize_logical_bindings",
+              "lastPlanName": "plan-live-v2-20261006t124428605054z-r06",
+              "logicalGpuId": "1",
+              "physicalGpuId": "node2-gpu0",
+              "state": "active",
+              "updatedAt": "2026-10-06T12:49:32.369433821Z"
+            },
+            "logicalBindingSource": "ledger",
+            "logicalGpuId": 0,
+            "logicalMigSlots": [
+              {
+                "end": 2,
+                "profile": "2g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 0,
+                "uuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+              },
+              {
+                "end": 3,
+                "profile": "1g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 2,
+                "uuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919"
+              },
+              {
+                "end": 4,
+                "profile": "1g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 3,
+                "uuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c"
+              },
+              {
+                "end": 8,
+                "profile": "3g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 4,
+                "uuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+              }
+            ],
+            "migCapable": true,
+            "migConfig": "",
+            "migConfigState": "",
+            "migDevices": [
+              {
+                "end": 2,
+                "profile": "2g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 0,
+                "uuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+              },
+              {
+                "end": 3,
+                "profile": "1g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 2,
+                "uuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919"
+              },
+              {
+                "end": 4,
+                "profile": "1g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 3,
+                "uuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c"
+              },
+              {
+                "end": 8,
+                "profile": "3g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 4,
+                "uuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+              }
+            ],
+            "node": "node2",
+            "nodeName": "node2",
+            "pendingLogicalGpuId": null,
+            "physicalGpuId": "node2-gpu0",
+            "previousLogicalGpuId": "1",
+            "product": "NVIDIA A100-PCIE-40GB",
+            "repairPaused": false,
+            "requiredAction": "",
+            "runtimeBindings": [
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 1,
+                "configuredBatchSize": 1,
+                "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "model": "gpt2_p64_o64",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "gpt2-p64-o64-node2-gpu0-s3-4-1g-runtime-99c7878f7-fph5j",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 0.1167,
+                  "avgLatencyMs": 795.143,
+                  "batchSize": 1,
+                  "capacity": 1.213,
+                  "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10685",
+                  "endpointAvgLatencyMs": 795.143,
+                  "endpointInflight": 0,
+                  "endpointRequests": 7,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                  "gpu": "node2-gpu0",
+                  "inflight": 0,
+                  "profile": "1g",
+                  "queued": 0,
+                  "requests": 7,
+                  "runtime.batchSize": 1,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                  "runtime.requests": 7,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+                  "runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+                  "weight": 1.213
+                },
+                "runtimeModel": "gpt2",
+                "slotResource": "or-sim.io/node2-gpu0-s3-4-1g"
+              },
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 1,
+                "configuredBatchSize": 1,
+                "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "model": "resnet50_image",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "resnet50-image-node2-gpu0-s2-3-1g-runtime-6dfbd7d999gdp8v",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 68.7,
+                  "avgLatencyMs": 7.644,
+                  "batchSize": 1,
+                  "capacity": 161.66,
+                  "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10683",
+                  "endpointAvgLatencyMs": 7.644,
+                  "endpointInflight": 2,
+                  "endpointRequests": 46424,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                  "gpu": "node2-gpu0",
+                  "inflight": 2,
+                  "profile": "1g",
+                  "queued": 0,
+                  "requests": 46424,
+                  "runtime.avgLatencyMs": 5.522864891301054,
+                  "runtime.batchSize": 1,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                  "runtime.requests": 17739,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+                  "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+                  "weight": 161.66
+                },
+                "runtimeModel": "resnet50",
+                "slotResource": "or-sim.io/node2-gpu0-s2-3-1g"
+              },
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 4,
+                "configuredBatchSize": 4,
+                "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "model": "vgg16_image",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "vgg16-image-node2-gpu0-s4-7-3g-runtime-6c8d88d664-x5gbl",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 459.1333,
+                  "avgLatencyMs": 8.13,
+                  "batchSize": 4,
+                  "capacity": 505.895,
+                  "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10686",
+                  "endpointAvgLatencyMs": 8.13,
+                  "endpointInflight": 6,
+                  "endpointRequests": 125850,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                  "gpu": "node2-gpu0",
+                  "inflight": 6,
+                  "profile": "3g",
+                  "queued": 0,
+                  "requests": 125850,
+                  "runtime.avgLatencyMs": 5.481638335273048,
+                  "runtime.batchSize": 4,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                  "runtime.requests": 39777,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+                  "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+                  "weight": 505.895
+                },
+                "runtimeModel": "vgg16",
+                "slotResource": "or-sim.io/node2-gpu0-s4-8-3g"
+              },
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 1,
+                "configuredBatchSize": 1,
+                "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "model": "vit_base_image",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "vit-base-image-node2-gpu0-s0-2-2g-runtime-5fcb89d96c49mkb",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 43.0833,
+                  "avgLatencyMs": 18.926,
+                  "batchSize": 1,
+                  "capacity": 77.565,
+                  "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10681",
+                  "endpointAvgLatencyMs": 18.926,
+                  "endpointInflight": 1,
+                  "endpointRequests": 2584,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                  "gpu": "node2-gpu0",
+                  "inflight": 1,
+                  "profile": "2g",
+                  "queued": 0,
+                  "requests": 2584,
+                  "runtime.avgLatencyMs": 10.864518677068343,
+                  "runtime.batchSize": 1,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                  "runtime.requests": 2568,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+                  "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+                  "weight": 77.565
+                },
+                "runtimeModel": "vit_base",
+                "slotResource": "or-sim.io/node2-gpu0-s0-2-2g"
+              }
+            ],
+            "state": "active"
+          }
+        },
+        "logicalGpuCount": 1,
+        "logicalGpus": [
+          {
+            "canonicalLogicalGpuId": 0,
+            "cleanliness": "active",
+            "gpuIndex": 0,
+            "layout": "1g+1g+2g+3g",
+            "logicalBindingSource": "ledger",
+            "logicalGpuId": 0,
+            "migDevices": [
+              {
+                "end": 2,
+                "profile": "2g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 0,
+                "uuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba"
+              },
+              {
+                "end": 3,
+                "profile": "1g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 2,
+                "uuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919"
+              },
+              {
+                "end": 4,
+                "profile": "1g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 3,
+                "uuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c"
+              },
+              {
+                "end": 8,
+                "profile": "3g",
+                "source": "fast-mig-node1gent-provisional",
+                "start": 4,
+                "uuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5"
+              }
+            ],
+            "node": "node2",
+            "physicalGpuId": "node2-gpu0",
+            "previousLogicalGpuId": "1",
+            "runtimeBindings": [
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 1,
+                "configuredBatchSize": 1,
+                "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                "model": "gpt2_p64_o64",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "gpt2-p64-o64-node2-gpu0-s3-4-1g-runtime-99c7878f7-fph5j",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 0.1167,
+                  "avgLatencyMs": 795.143,
+                  "batchSize": 1,
+                  "capacity": 1.213,
+                  "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10685",
+                  "endpointAvgLatencyMs": 795.143,
+                  "endpointInflight": 0,
+                  "endpointRequests": 7,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                  "gpu": "node2-gpu0",
+                  "inflight": 0,
+                  "profile": "1g",
+                  "queued": 0,
+                  "requests": 7,
+                  "runtime.batchSize": 1,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+                  "runtime.requests": 7,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+                  "runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+                  "weight": 1.213
+                },
+                "runtimeModel": "gpt2",
+                "slotResource": "or-sim.io/node2-gpu0-s3-4-1g"
+              },
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 1,
+                "configuredBatchSize": 1,
+                "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                "model": "resnet50_image",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "resnet50-image-node2-gpu0-s2-3-1g-runtime-6dfbd7d999gdp8v",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 68.7,
+                  "avgLatencyMs": 7.644,
+                  "batchSize": 1,
+                  "capacity": 161.66,
+                  "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10683",
+                  "endpointAvgLatencyMs": 7.644,
+                  "endpointInflight": 2,
+                  "endpointRequests": 46424,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                  "gpu": "node2-gpu0",
+                  "inflight": 2,
+                  "profile": "1g",
+                  "queued": 0,
+                  "requests": 46424,
+                  "runtime.avgLatencyMs": 5.522864891301054,
+                  "runtime.batchSize": 1,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+                  "runtime.requests": 17739,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+                  "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+                  "weight": 161.66
+                },
+                "runtimeModel": "resnet50",
+                "slotResource": "or-sim.io/node2-gpu0-s2-3-1g"
+              },
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 4,
+                "configuredBatchSize": 4,
+                "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                "model": "vgg16_image",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "vgg16-image-node2-gpu0-s4-7-3g-runtime-6c8d88d664-x5gbl",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 459.1333,
+                  "avgLatencyMs": 8.13,
+                  "batchSize": 4,
+                  "capacity": 505.895,
+                  "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10686",
+                  "endpointAvgLatencyMs": 8.13,
+                  "endpointInflight": 6,
+                  "endpointRequests": 125850,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                  "gpu": "node2-gpu0",
+                  "inflight": 6,
+                  "profile": "3g",
+                  "queued": 0,
+                  "requests": 125850,
+                  "runtime.avgLatencyMs": 5.481638335273048,
+                  "runtime.batchSize": 4,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+                  "runtime.requests": 39777,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+                  "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+                  "weight": 505.895
+                },
+                "runtimeModel": "vgg16",
+                "slotResource": "or-sim.io/node2-gpu0-s4-8-3g"
+              },
+              {
+                "batchObservationSource": "runtime-metrics",
+                "batchSize": 1,
+                "configuredBatchSize": 1,
+                "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                "model": "vit_base_image",
+                "outputTokens": 0,
+                "phase": "Running",
+                "pod": "vit-base-image-node2-gpu0-s0-2-2g-runtime-5fcb89d96c49mkb",
+                "promptLen": 0,
+                "requestClass": "x",
+                "route": {
+                  "acceptingNew": true,
+                  "active": true,
+                  "arrivalRate": 43.0833,
+                  "avgLatencyMs": 18.926,
+                  "batchSize": 1,
+                  "capacity": 77.565,
+                  "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                  "draining": false,
+                  "endpoint": "http://203.0.113.12:10681",
+                  "endpointAvgLatencyMs": 18.926,
+                  "endpointInflight": 1,
+                  "endpointRequests": 2584,
+                  "errorRate": 0,
+                  "errors": 0,
+                  "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                  "gpu": "node2-gpu0",
+                  "inflight": 1,
+                  "profile": "2g",
+                  "queued": 0,
+                  "requests": 2584,
+                  "runtime.avgLatencyMs": 10.864518677068343,
+                  "runtime.batchSize": 1,
+                  "runtime.errors": 0,
+                  "runtime.migUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+                  "runtime.requests": 2568,
+                  "runtime.slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+                  "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+                  "runtimeMetricsAvailable": true,
+                  "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+                  "weight": 77.565
+                },
+                "runtimeModel": "vit_base",
+                "slotResource": "or-sim.io/node2-gpu0-s0-2-2g"
+              }
+            ],
+            "state": "active"
+          }
+        ],
+        "metadata": {
+          "canonical_observed_physical_map": {},
+          "logical_id_map": {
+            "1": 0
+          },
+          "physical_id_map": {
+            "0": "node2-gpu0"
+          }
+        },
+        "source": "cluster-state-manager"
+      },
+      "health": {
+        "observedAt": "2026-10-06T12:50:01.023030784Z",
+        "queueCounts": {
+          "active": 1,
+          "available": 2,
+          "transitioning": 0
+        },
+        "reasons": [],
+        "repairRequired": false,
+        "requiredActions": [],
+        "stable": true
+      },
+      "logicalBindingLedger": {
+        "available": true,
+        "bindings": {
+          "node2-gpu0": {
+            "activeLogicalGpuId": "1",
+            "lastActionType": "finalize_logical_bindings",
+            "lastPlanName": "plan-live-v2-20261006t124428605054z-r06",
+            "logicalGpuId": "1",
+            "physicalGpuId": "node2-gpu0",
+            "state": "active",
+            "updatedAt": "2026-10-06T12:49:32.369433821Z"
+          }
+        },
+        "lastPlanName": "plan-live-v2-20261006t124428605054z-r06",
+        "updatedAt": "2026-10-06T12:49:32.369433821Z",
+        "version": "migrant.logical-binding-ledger/v1"
+      },
+      "observedAt": "2026-10-06T12:50:01.047420188Z",
+      "phase": "Observed",
+      "profileCalibrationOverlay": {
+        "available": true,
+        "generatedAt": "2026-10-06T12:50:00.251694033Z",
+        "observations": [
+          {
+            "arrivalRate": 0,
+            "avgLatencyMs": 0,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "errorRate": 0,
+            "errors": 2,
+            "inflight": 0,
+            "maxLatencyMs": 0,
+            "model": "gpt2_p512_o512",
+            "p95LatencyMs": 0,
+            "queued": 0,
+            "requests": 945,
+            "sampleCount": 945,
+            "windowErrors": 0,
+            "windowRequests": 0
+          },
+          {
+            "arrivalRate": 0,
+            "avgLatencyMs": 0,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "errorRate": 0,
+            "errors": 0,
+            "inflight": 0,
+            "maxLatencyMs": 0,
+            "model": "llama_p2048_o64",
+            "p95LatencyMs": 0,
+            "queued": 0,
+            "requests": 1397,
+            "sampleCount": 1397,
+            "windowErrors": 0,
+            "windowRequests": 0
+          },
+          {
+            "arrivalRate": 0.1167,
+            "avgLatencyMs": 795.143,
+            "batchSize": 1,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "driverBatchSize": 1,
+            "endpoint": "http://203.0.113.12:10685",
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "inflight": 0,
+            "maxLatencyMs": 837,
+            "model": "gpt2_p64_o64",
+            "p95LatencyMs": 837,
+            "profile": "1g",
+            "queued": 0,
+            "requests": 2305,
+            "runtime.batchSize": 1,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "runtime.lastRuntimeLatencyMs": 785.8579711914062,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "runtime.model": "gpt2",
+            "runtime.requests": 7,
+            "runtime.runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+            "runtime.runtimeLatencyMs": 793.4995465959821,
+            "runtime.runtimeMode": "transformers",
+            "runtime.runtimeThroughput": 1.2602401655928854,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+            "runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+            "runtimeMetricsAvailable": true,
+            "sampleCount": 2305,
+            "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+            "windowErrors": 0,
+            "windowRequests": 7
+          },
+          {
+            "arrivalRate": 459.3,
+            "avgLatencyMs": 8.13,
+            "batchSize": 4,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "driverBatchSize": 4,
+            "endpoint": "http://203.0.113.12:10686",
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "inflight": 20,
+            "maxLatencyMs": 126,
+            "model": "vgg16_image",
+            "p95LatencyMs": 13,
+            "profile": "3g",
+            "queued": 0,
+            "requests": 4991894,
+            "runtime.avgLatencyMs": 5.480577508516333,
+            "runtime.batchSize": 4,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "runtime.imageSize": 224,
+            "runtime.lastRuntimeLatencyMs": 6.611040115356445,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "runtime.model": "vgg16",
+            "runtime.requests": 39924,
+            "runtime.runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+            "runtime.runtimeLatencyMs": 5.429510409452671,
+            "runtime.runtimeMode": "torchvision",
+            "runtime.runtimeThroughput": 736.7146756061243,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+            "runtime.torchvisionModel": "vgg16",
+            "runtime.weightsMode": "default",
+            "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+            "runtimeMetricsAvailable": true,
+            "sampleCount": 4991894,
+            "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+            "windowErrors": 0,
+            "windowRequests": 27548
+          },
+          {
+            "arrivalRate": 74.2667,
+            "avgLatencyMs": 19.087,
+            "batchSize": 1,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "driverBatchSize": 1,
+            "endpoint": "http://203.0.113.12:10681",
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "inflight": 0,
+            "maxLatencyMs": 116,
+            "model": "vit_base_image",
+            "p95LatencyMs": 22,
+            "profile": "2g",
+            "queued": 0,
+            "requests": 1187016,
+            "runtime.avgLatencyMs": 10.864393884672763,
+            "runtime.batchSize": 1,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "runtime.imageSize": 224,
+            "runtime.lastRuntimeLatencyMs": 10.840543746948242,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "runtime.model": "vit_base",
+            "runtime.requests": 2585,
+            "runtime.runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+            "runtime.runtimeLatencyMs": 10.813181841719311,
+            "runtime.runtimeMode": "torchvision",
+            "runtime.runtimeThroughput": 92.47971731519486,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+            "runtime.torchvisionModel": "vit_b_16",
+            "runtime.weightsMode": "default",
+            "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+            "runtimeMetricsAvailable": true,
+            "sampleCount": 1187016,
+            "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+            "windowErrors": 0,
+            "windowRequests": 4459
+          },
+          {
+            "arrivalRate": 68.6833,
+            "avgLatencyMs": 7.649,
+            "batchSize": 1,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "driverBatchSize": 1,
+            "endpoint": "http://203.0.113.12:10683",
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "inflight": 0,
+            "maxLatencyMs": 111,
+            "model": "resnet50_image",
+            "p95LatencyMs": 11,
+            "profile": "1g",
+            "queued": 0,
+            "requests": 1524741,
+            "runtime.avgLatencyMs": 5.522642012023998,
+            "runtime.batchSize": 1,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "runtime.imageSize": 224,
+            "runtime.lastRuntimeLatencyMs": 5.580287933349609,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "runtime.model": "resnet50",
+            "runtime.requests": 17806,
+            "runtime.runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+            "runtime.runtimeLatencyMs": 5.468913196459602,
+            "runtime.runtimeMode": "torchvision",
+            "runtime.runtimeThroughput": 182.85168626325387,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+            "runtime.torchvisionModel": "resnet50",
+            "runtime.weightsMode": "default",
+            "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+            "runtimeMetricsAvailable": true,
+            "sampleCount": 1524741,
+            "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+            "windowErrors": 0,
+            "windowRequests": 4121
+          },
+          {
+            "arrivalRate": 0,
+            "avgLatencyMs": 0,
+            "confidence": "high",
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "errorRate": 0,
+            "errors": 6,
+            "inflight": 0,
+            "maxLatencyMs": 0,
+            "model": "llama_p1024_o128",
+            "p95LatencyMs": 0,
+            "queued": 0,
+            "requests": 2151,
+            "sampleCount": 2151,
+            "windowErrors": 0,
+            "windowRequests": 0
+          }
+        ]
+      },
+      "queueCounts": {
+        "active": 1,
+        "available": 2,
+        "transitioning": 0
+      },
+      "routingState": {
+        "available": true,
+        "generatedAt": "2026-10-06T12:50:00.230825156Z",
+        "routes": [
+          {
+            "acceptingNew": true,
+            "active": true,
+            "arrivalRate": 0.1167,
+            "avgLatencyMs": 795.143,
+            "batchSize": 1,
+            "capacity": 1.213,
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "draining": false,
+            "driverBatchSize": 1,
+            "endpoint": "http://203.0.113.12:10685",
+            "endpointAvgLatencyMs": 795.143,
+            "endpointInflight": 0,
+            "endpointQueued": 0,
+            "endpointRequests": 7,
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "gpu": "node2-gpu0",
+            "inflight": 0,
+            "maxLatencyMs": 837,
+            "model": "gpt2_p64_o64",
+            "modelArrivalRate": 0.1167,
+            "networkOverheadMs": 1.643,
+            "p95LatencyMs": 837,
+            "profile": "1g",
+            "queued": 0,
+            "requests": 7,
+            "runtime.batchSize": 1,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "runtime.lastRuntimeLatencyMs": 785.8579711914062,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+            "runtime.model": "gpt2",
+            "runtime.requests": 7,
+            "runtime.runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+            "runtime.runtimeLatencyMs": 793.4995465959821,
+            "runtime.runtimeMode": "transformers",
+            "runtime.runtimeThroughput": 1.2602401655928854,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+            "runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+            "runtimeMetricsAvailable": true,
+            "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+            "weight": 1.213,
+            "windowErrors": 0,
+            "windowRequests": 7
+          },
+          {
+            "acceptingNew": true,
+            "active": true,
+            "arrivalRate": 68.7,
+            "avgLatencyMs": 7.644,
+            "batchSize": 1,
+            "capacity": 161.66,
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "draining": false,
+            "driverBatchSize": 1,
+            "endpoint": "http://203.0.113.12:10683",
+            "endpointAvgLatencyMs": 7.644,
+            "endpointInflight": 2,
+            "endpointQueued": 0,
+            "endpointRequests": 46424,
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "gpu": "node2-gpu0",
+            "inflight": 2,
+            "maxLatencyMs": 111,
+            "model": "resnet50_image",
+            "modelArrivalRate": 68.7,
+            "networkOverheadMs": 2.175,
+            "p95LatencyMs": 11,
+            "profile": "1g",
+            "queued": 0,
+            "requests": 46424,
+            "runtime.avgLatencyMs": 5.522864891301054,
+            "runtime.batchSize": 1,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "runtime.imageSize": 224,
+            "runtime.lastRuntimeLatencyMs": 5.410592079162598,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+            "runtime.model": "resnet50",
+            "runtime.requests": 17739,
+            "runtime.runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+            "runtime.runtimeLatencyMs": 5.469127787121173,
+            "runtime.runtimeMode": "torchvision",
+            "runtime.runtimeThroughput": 182.84451176197103,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+            "runtime.torchvisionModel": "resnet50",
+            "runtime.weightsMode": "default",
+            "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+            "runtimeMetricsAvailable": true,
+            "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+            "weight": 161.66,
+            "windowErrors": 0,
+            "windowRequests": 4120
+          },
+          {
+            "acceptingNew": true,
+            "active": true,
+            "arrivalRate": 459.1333,
+            "avgLatencyMs": 8.13,
+            "batchSize": 4,
+            "capacity": 505.895,
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "draining": false,
+            "driverBatchSize": 4,
+            "endpoint": "http://203.0.113.12:10686",
+            "endpointAvgLatencyMs": 8.13,
+            "endpointInflight": 6,
+            "endpointQueued": 8,
+            "endpointRequests": 125850,
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "gpu": "node2-gpu0",
+            "inflight": 6,
+            "maxLatencyMs": 126,
+            "model": "vgg16_image",
+            "modelArrivalRate": 459.0167,
+            "networkOverheadMs": 2.699,
+            "p95LatencyMs": 13,
+            "profile": "3g",
+            "queued": 0,
+            "requests": 125850,
+            "runtime.avgLatencyMs": 5.481638335273048,
+            "runtime.batchSize": 4,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "runtime.imageSize": 224,
+            "runtime.lastRuntimeLatencyMs": 2.5974719524383545,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+            "runtime.model": "vgg16",
+            "runtime.requests": 39777,
+            "runtime.runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+            "runtime.runtimeLatencyMs": 5.430570243173773,
+            "runtime.runtimeMode": "torchvision",
+            "runtime.runtimeThroughput": 736.5708978772533,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+            "runtime.torchvisionModel": "vgg16",
+            "runtime.weightsMode": "default",
+            "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+            "runtimeMetricsAvailable": true,
+            "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+            "weight": 505.895,
+            "windowErrors": 0,
+            "windowRequests": 27550
+          },
+          {
+            "acceptingNew": true,
+            "active": true,
+            "arrivalRate": 43.0833,
+            "avgLatencyMs": 18.926,
+            "batchSize": 1,
+            "capacity": 77.565,
+            "demandRatePolicy": "fixed_input_not_observed",
+            "demandRateViolated": false,
+            "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "draining": false,
+            "driverBatchSize": 1,
+            "endpoint": "http://203.0.113.12:10681",
+            "endpointAvgLatencyMs": 18.926,
+            "endpointInflight": 1,
+            "endpointQueued": 0,
+            "endpointRequests": 2584,
+            "errorRate": 0,
+            "errors": 0,
+            "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "gpu": "node2-gpu0",
+            "inflight": 1,
+            "maxLatencyMs": 70,
+            "model": "vit_base_image",
+            "modelArrivalRate": 74.3,
+            "networkOverheadMs": 8.113,
+            "p95LatencyMs": 22,
+            "profile": "2g",
+            "queued": 0,
+            "requests": 2584,
+            "runtime.avgLatencyMs": 10.864518677068343,
+            "runtime.batchSize": 1,
+            "runtime.device": "cuda",
+            "runtime.deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "runtime.errors": 0,
+            "runtime.expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "runtime.imageSize": 224,
+            "runtime.lastRuntimeLatencyMs": 10.811936378479004,
+            "runtime.loadError": "",
+            "runtime.loaded": true,
+            "runtime.migUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+            "runtime.model": "vit_base",
+            "runtime.requests": 2568,
+            "runtime.runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+            "runtime.runtimeLatencyMs": 10.813297952075613,
+            "runtime.runtimeMode": "torchvision",
+            "runtime.runtimeThroughput": 92.47872429225443,
+            "runtime.slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+            "runtime.torchvisionModel": "vit_b_16",
+            "runtime.weightsMode": "default",
+            "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+            "runtimeMetricsAvailable": true,
+            "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+            "weight": 77.565,
+            "windowErrors": 0,
+            "windowRequests": 2584
+          }
+        ]
+      },
+      "transitioningQueue": []
+    }
+  },
+  "routes": {
+    "generatedAt": "2026-10-06T12:50:02.558915579Z",
+    "routes": [
+      {
+        "acceptingNew": true,
+        "active": true,
+        "arrivalRate": 0.1167,
+        "avgLatencyMs": 795.143,
+        "batchSize": 1,
+        "capacity": 1.213,
+        "demandRatePolicy": "fixed_input_not_observed",
+        "demandRateViolated": false,
+        "deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+        "draining": false,
+        "driverBatchSize": 1,
+        "endpoint": "http://203.0.113.12:10685",
+        "endpointAvgLatencyMs": 795.143,
+        "endpointInflight": 0,
+        "endpointQueued": 0,
+        "endpointRequests": 7,
+        "errorRate": 0,
+        "errors": 0,
+        "expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+        "gpu": "node2-gpu0",
+        "inflight": 0,
+        "maxLatencyMs": 837,
+        "model": "gpt2_p64_o64",
+        "modelArrivalRate": 0.1167,
+        "networkOverheadMs": 1.643,
+        "p95LatencyMs": 837,
+        "profile": "1g",
+        "queued": 0,
+        "requests": 7,
+        "runtime.batchSize": 1,
+        "runtime.device": "cuda",
+        "runtime.deviceResource": "or-sim.io/mig-31653621-65d2-5f95-a860-42eba0aa9d2c",
+        "runtime.errors": 0,
+        "runtime.expectedMigUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+        "runtime.lastRuntimeLatencyMs": 785.8579711914062,
+        "runtime.loadError": "",
+        "runtime.loaded": true,
+        "runtime.migUuid": "MIG-31653621-65d2-5f95-a860-42eba0aa9d2c",
+        "runtime.model": "gpt2",
+        "runtime.requests": 7,
+        "runtime.runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+        "runtime.runtimeLatencyMs": 793.4995465959821,
+        "runtime.runtimeMode": "transformers",
+        "runtime.runtimeThroughput": 1.2602401655928854,
+        "runtime.slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+        "runtimeId": "gpt2-p64-o64-node2-gpu0-s3-4-1g",
+        "runtimeMetricsAvailable": true,
+        "slotResource": "or-sim.io/node2-gpu0-s3-4-1g",
+        "weight": 1.213,
+        "windowErrors": 0,
+        "windowRequests": 7
+      },
+      {
+        "acceptingNew": true,
+        "active": true,
+        "arrivalRate": 68.3,
+        "avgLatencyMs": 7.607,
+        "batchSize": 1,
+        "capacity": 161.66,
+        "demandRatePolicy": "fixed_input_not_observed",
+        "demandRateViolated": false,
+        "deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+        "draining": false,
+        "driverBatchSize": 1,
+        "endpoint": "http://203.0.113.12:10683",
+        "endpointAvgLatencyMs": 7.607,
+        "endpointInflight": 1,
+        "endpointQueued": 0,
+        "endpointRequests": 46575,
+        "errorRate": 0,
+        "errors": 0,
+        "expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+        "gpu": "node2-gpu0",
+        "inflight": 1,
+        "maxLatencyMs": 74,
+        "model": "resnet50_image",
+        "modelArrivalRate": 68.3,
+        "networkOverheadMs": 2.139,
+        "p95LatencyMs": 11,
+        "profile": "1g",
+        "queued": 0,
+        "requests": 46575,
+        "runtime.avgLatencyMs": 5.522200496739132,
+        "runtime.batchSize": 1,
+        "runtime.device": "cuda",
+        "runtime.deviceResource": "or-sim.io/mig-58a8b50f-805e-526a-ae08-f89fb6843919",
+        "runtime.errors": 0,
+        "runtime.expectedMigUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+        "runtime.imageSize": 224,
+        "runtime.lastRuntimeLatencyMs": 5.395296096801758,
+        "runtime.loadError": "",
+        "runtime.loaded": true,
+        "runtime.migUuid": "MIG-58a8b50f-805e-526a-ae08-f89fb6843919",
+        "runtime.model": "resnet50",
+        "runtime.requests": 17941,
+        "runtime.runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+        "runtime.runtimeLatencyMs": 5.4684823628725345,
+        "runtime.runtimeMode": "torchvision",
+        "runtime.runtimeThroughput": 182.8660922067436,
+        "runtime.slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+        "runtime.torchvisionModel": "resnet50",
+        "runtime.weightsMode": "default",
+        "runtimeId": "resnet50-image-node2-gpu0-s2-3-1g",
+        "runtimeMetricsAvailable": true,
+        "slotResource": "or-sim.io/node2-gpu0-s2-3-1g",
+        "weight": 161.66,
+        "windowErrors": 0,
+        "windowRequests": 4097
+      },
+      {
+        "acceptingNew": true,
+        "active": true,
+        "arrivalRate": 458.95,
+        "avgLatencyMs": 8.064,
+        "batchSize": 4,
+        "capacity": 505.895,
+        "demandRatePolicy": "fixed_input_not_observed",
+        "demandRateViolated": false,
+        "deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+        "draining": false,
+        "driverBatchSize": 4,
+        "endpoint": "http://203.0.113.12:10686",
+        "endpointAvgLatencyMs": 8.064,
+        "endpointInflight": 3,
+        "endpointQueued": 1,
+        "endpointRequests": 126929,
+        "errorRate": 0,
+        "errors": 0,
+        "expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+        "gpu": "node2-gpu0",
+        "inflight": 3,
+        "maxLatencyMs": 82,
+        "model": "vgg16_image",
+        "modelArrivalRate": 458.95,
+        "networkOverheadMs": 2.636,
+        "p95LatencyMs": 13,
+        "profile": "3g",
+        "queued": 0,
+        "requests": 126929,
+        "runtime.avgLatencyMs": 5.47954296314859,
+        "runtime.batchSize": 4,
+        "runtime.device": "cuda",
+        "runtime.deviceResource": "or-sim.io/mig-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+        "runtime.errors": 0,
+        "runtime.expectedMigUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+        "runtime.imageSize": 224,
+        "runtime.lastRuntimeLatencyMs": 6.573408126831055,
+        "runtime.loadError": "",
+        "runtime.loaded": true,
+        "runtime.migUuid": "MIG-7d094e15-b1b4-59a8-b3ee-80dcdea24aa5",
+        "runtime.model": "vgg16",
+        "runtime.requests": 40244,
+        "runtime.runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+        "runtime.runtimeLatencyMs": 5.428486216152393,
+        "runtime.runtimeMode": "torchvision",
+        "runtime.runtimeThroughput": 736.8536716733387,
+        "runtime.slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+        "runtime.torchvisionModel": "vgg16",
+        "runtime.weightsMode": "default",
+        "runtimeId": "vgg16-image-node2-gpu0-s4-7-3g",
+        "runtimeMetricsAvailable": true,
+        "slotResource": "or-sim.io/node2-gpu0-s4-8-3g",
+        "weight": 505.895,
+        "windowErrors": 0,
+        "windowRequests": 27538
+      },
+      {
+        "acceptingNew": true,
+        "active": true,
+        "arrivalRate": 46.1333,
+        "avgLatencyMs": 18.932,
+        "batchSize": 1,
+        "capacity": 77.565,
+        "demandRatePolicy": "fixed_input_not_observed",
+        "demandRateViolated": false,
+        "deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+        "draining": false,
+        "driverBatchSize": 1,
+        "endpoint": "http://203.0.113.12:10681",
+        "endpointAvgLatencyMs": 18.932,
+        "endpointInflight": 2,
+        "endpointQueued": 6,
+        "endpointRequests": 2766,
+        "errorRate": 0,
+        "errors": 0,
+        "expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+        "gpu": "node2-gpu0",
+        "inflight": 2,
+        "maxLatencyMs": 70,
+        "model": "vit_base_image",
+        "modelArrivalRate": 74.6167,
+        "networkOverheadMs": 8.12,
+        "p95LatencyMs": 22,
+        "profile": "2g",
+        "queued": 0,
+        "requests": 2766,
+        "runtime.avgLatencyMs": 10.863639640559615,
+        "runtime.batchSize": 1,
+        "runtime.device": "cuda",
+        "runtime.deviceResource": "or-sim.io/mig-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+        "runtime.errors": 0,
+        "runtime.expectedMigUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+        "runtime.imageSize": 224,
+        "runtime.lastRuntimeLatencyMs": 10.846912384033203,
+        "runtime.loadError": "",
+        "runtime.loaded": true,
+        "runtime.migUuid": "MIG-7076f62a-e0b2-533b-99af-74c7b443d5ba",
+        "runtime.model": "vit_base",
+        "runtime.requests": 2724,
+        "runtime.runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+        "runtime.runtimeLatencyMs": 10.812460481682889,
+        "runtime.runtimeMode": "torchvision",
+        "runtime.runtimeThroughput": 92.48588715714376,
+        "runtime.slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+        "runtime.torchvisionModel": "vit_b_16",
+        "runtime.weightsMode": "default",
+        "runtimeId": "vit-base-image-node2-gpu0-s0-2-2g",
+        "runtimeMetricsAvailable": true,
+        "slotResource": "or-sim.io/node2-gpu0-s0-2-2g",
+        "weight": 77.565,
+        "windowErrors": 0,
+        "windowRequests": 2766
+      }
+    ]
+  }
+}

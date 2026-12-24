@@ -1,0 +1,17 @@
+[
+  {
+    "action": "a0019_apply_batch_SLOT-gpu76-6-7-1g",
+    "workload": "vit_base_image",
+    "minimum_prefix_capacity": 361.28000000000003,
+    "required": 367.8018575851393,
+    "witness_prefix": [
+      "a0000_patch_batch_config_SLOT-gpu76-6-7-1g",
+      "a0001_patch_batch_config_SLOT-gpu102-0-4-4g",
+      "a0002_apply_batch_SLOT-gpu102-0-4-4g",
+      "a0005_patch_batch_config_SLOT-gpu102-4-7-3g",
+      "a0006_apply_batch_SLOT-gpu102-4-7-3g",
+      "a0009_deactivate_instance_route_PARTIAL-RECONF-gpu66",
+      "a0019_apply_batch_SLOT-gpu76-6-7-1g"
+    ]
+  }
+]

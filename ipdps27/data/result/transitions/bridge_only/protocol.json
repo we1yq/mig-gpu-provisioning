@@ -1,0 +1,11 @@
+{
+  "trace_inputs": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace/30min/run/targets",
+  "rounds": "R2-R48",
+  "methods": {
+    "SliceWise": "greedy",
+    "Bridge-only": "bridge_only"
+  },
+  "cap": "N=max(source, target) through N+4",
+  "safe_success": "plan found, peak <= cap, 0 unguarded",
+  "planner_sha256": "715f40ad86bd1c2e41ae5cb7d54e0ff6f5bf5217ef3daff832cae68f4860f8e2"
+}

@@ -1,0 +1,84 @@
+{
+  "input_scope": "saved Stage3 plans and factorial results, R2-R48 only",
+  "rounds": 47,
+  "methods": [
+    "SW",
+    "Bridge-only",
+    "Bridge-only-Reuse",
+    "SW-Reuse"
+  ],
+  "chain_ontology": "primitive action DAG nodes; unit vertex weight",
+  "summaries": {
+    "SW": {
+      "headroom": {
+        "mean": 0.0425531914893617,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "drain_count_mean": 15.893617021276595,
+      "longest_chain_actions_mean": 12.74468085106383,
+      "longest_chain_actions_max": 54
+    },
+    "Bridge-only": {
+      "headroom": {
+        "mean": 0.3617021276595745,
+        "median": 0.0,
+        "max": 2.0
+      },
+      "drain_count_mean": 21.127659574468087,
+      "longest_chain_actions_mean": 32.57446808510638,
+      "longest_chain_actions_max": 270
+    },
+    "Bridge-only-Reuse": {
+      "headroom": {
+        "mean": 2.4893617021276597,
+        "median": 1.0,
+        "max": 22.0
+      },
+      "drain_count_mean": 21.127659574468087,
+      "longest_chain_actions_mean": 10.574468085106384,
+      "longest_chain_actions_max": 15
+    },
+    "SW-Reuse": {
+      "headroom_mean": 0.14893617021276595,
+      "headroom_max": 2.0
+    }
+  },
+  "bridge_reuse_vs_no_reuse_chain_comparison": {
+    "reuse_plan_longer_than_no_reuse": 29,
+    "equal": 18,
+    "reuse_plan_shorter_than_no_reuse": 0
+  },
+  "physical_lifecycle_reuse_edges": {
+    "rounds": 47,
+    "rounds_with_physical_release_acquire_edges": 29,
+    "total_physical_release_acquire_edges": 100,
+    "rounds_with_any_longest_path_containing_such_edge": 29,
+    "rounds_with_unmatched_reuse_reference": 0
+  },
+  "topology_only_edge_deletion": {
+    "rounds": 47,
+    "cases_chain_shortened": 29,
+    "cases_unchanged": 18,
+    "cases_with_edges_but_unchanged": 0,
+    "total_edges_removed": 100,
+    "total_removed_edges_with_retained_alternate_path": 0,
+    "total_removed_edges_on_some_original_longest_path": 99,
+    "after_deletion_equal_to_no_reuse": 47,
+    "after_deletion_longer_than_no_reuse": 0,
+    "after_deletion_shorter_than_no_reuse": 0,
+    "max_chain_drop": 258,
+    "total_unmatched_reuse_references": 0
+  },
+  "unit_dp_checks": {
+    "equal_longest_paths": true,
+    "vertex_vs_edge_offset": true,
+    "cycle_rejected": true,
+    "dangling_dependency_rejected": true
+  },
+  "sources": {
+    "SW": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace_refresh/audit/30min/plans",
+    "other_plans": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace_refresh/factorial/plans",
+    "results_csv": "/Users/weiyiqin/Downloads/OR_sim_planner/eval/paper_rerun/newest_v3_L1_relaxed_20260930f/results/trace_refresh/factorial/results.csv"
+  }
+}

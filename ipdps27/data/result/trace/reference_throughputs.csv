@@ -1,0 +1,8 @@
+workload,profile,batch,mu,group
+resnet50_image,1g,32,367.246262,vision
+vgg16_image,1g,16,229.827218,vision
+vit_base_image,1g,16,62.720206,vision
+gpt2_p64_o64,1g,1,1.094971,language
+gpt2_p512_o512,1g,1,0.178364,language
+llama_p1024_o128,2g,1,0.256006,language
+llama_p2048_o64,3g,1,0.592625,language

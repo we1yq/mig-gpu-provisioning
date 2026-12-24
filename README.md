@@ -32,30 +32,61 @@ It rebuilds these files in place from the supplied samples.
 ## Deploy on Kubernetes
 
 The Go control plane in [`k8s-extension-go/`](k8s-extension-go/) runs the
-planner against a real cluster; [how the components fit together](k8s-extension-go/docs/components.md)
-describes each piece. Manifests are under `k8s-extension-go/manifests/`,
-applied in this order:
+planner against a real cluster with MIG-capable GPU nodes; [how the
+components fit together](k8s-extension-go/docs/components.md) describes each
+piece. Every Deployment pulls from an in-cluster registry at
+`localhost:10690`, so images have to be built into it first.
 
-1. `manifests/build/local-registry.yaml` — an in-cluster image registry;
-   the Deployments below pull from it (`localhost:10690/...`). Build each
-   component's image into that registry with the matching template in
-   `manifests/build/` (kaniko jobs for `migrant-control-plane`,
-   `migrant-node-agent`, `migrant-planner-engine`, `migrant-runtime-router`,
-   and the model-runtime images).
-2. `manifests/base/namespace.yaml`, `manifests/crds/core-crds.yaml` — the
-   `or-sim` namespace and the `ArrivalSnapshot`/`MigActionPlan`/
-   `PhysicalGpuRegistry` CRDs every other manifest depends on.
-3. `manifests/control-plane/` — RBAC, then `cluster-state-manager`,
-   `epoch-controller`, `planner-controller`, `transition-executor`.
-4. `manifests/node/node-agents.yaml` — the per-GPU-node agent (MIG
-   reconfiguration, runtime Deployments).
-5. `manifests/deployments/` — `planner-engine` (the Gurobi solver) and
-   `runtime-router` (request routing and demand metrics).
-6. `manifests/experiments/` — example `ArrivalSnapshot` CRs to drive a run.
+```bash
+cd k8s-extension-go
+kubectl apply -f manifests/base/namespace.yaml
+kubectl apply -f manifests/crds/core-crds.yaml
+kubectl apply -f manifests/build/local-registry.yaml   # the localhost:10690 registry
+```
 
-This sequence reflects what each manifest depends on, not a tested
-one-command install; see [open items](docs/artifact/OPEN_ITEMS.md) for what
-hasn't been smoke-tested on a fresh cluster.
+Build each component's image. `tools/create-build-context-configmap.sh`
+packs this whole directory into a ConfigMap that the kaniko Jobs below read
+as their Docker build context:
+
+```bash
+tools/create-build-context-configmap.sh /tmp/build-context.yaml
+kubectl apply -f /tmp/build-context.yaml
+```
+
+Each `manifests/build/kaniko-*-template.yaml` is a template: replace the
+literal `NODE` placeholder with the hostname of a node in your cluster (the
+templates run `hostNetwork: true` so kaniko can reach the registry) and
+`kubectl apply -f -` the result, once per component
+(`kaniko-control-plane-build-template.yaml`,
+`kaniko-node-agent-build-template.yaml`,
+`kaniko-planner-engine-build-template.yaml`,
+`kaniko-runtime-router-build-template.yaml`, and the model-runtime
+templates). For example:
+
+```bash
+sed 's/NODE/<your-node-hostname>/g' manifests/build/kaniko-planner-engine-build-template.yaml \
+  | kubectl apply -f -
+```
+
+Then bring up the rest, which only need `kubectl apply -f`:
+
+```bash
+kubectl apply -f manifests/control-plane/        # RBAC + cluster-state-manager,
+                                                   # epoch-controller, planner-controller,
+                                                   # transition-executor
+kubectl apply -f manifests/node/node-agents.yaml  # per-GPU-node agent
+kubectl apply -f manifests/deployments/           # planner-engine, runtime-router
+```
+
+`manifests/experiments/` has example `ArrivalSnapshot` CRs
+(`kubectl apply -f manifests/experiments/<file>.yaml`) to drive a run once
+everything above is `Ready`.
+
+**Known gap:** nothing in these manifests mounts a Gurobi license into
+`planner-engine` — there's no `Secret`/volume for it anywhere in
+`manifests/`. Until that's wired up, `planner-engine` will come up and pass
+its `/healthz` probe but any request that actually calls Gurobi will fail
+for lack of a license. See [open items](docs/artifact/OPEN_ITEMS.md).
 
 ## Reproduce the paper
 

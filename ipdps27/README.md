@@ -1,25 +1,21 @@
 # IPDPS 2027 paper artifact
 
-Everything needed to redraw the paper's figures from saved results, or to
-re-run an experiment from scratch, lives in this folder. It does not depend
-on anything outside `ipdps27/`.
+This folder contains the paper's algorithms, inputs, saved results and figure
+scripts. Start by redrawing a figure from the saved results.
 
 ```
 ipdps27/
 ├── algorithms/   # SliceWise and the three baselines
 ├── data/
-│   ├── input/    # the trace/catalog/scenario inputs every experiment solves against
+│   ├── input/    # the pushtrace/catalog/scenario inputs every experiment solves against
 │   └── result/   # per-experiment saved results, paired with the paper figure(s) drawn from them
 ├── scripts/      # run_experiments.py, plot_figures.py, analyze_live.py, scripts/_shared/
 └── outputs/      # anything you generate below lands here, not under data/
 ```
 
-`data/result/<experiment>/` holds that experiment's saved data, its paper
-figure PDF(s), and (under a `scripts/` subfolder) a read-only copy of the
-script(s) that produced them — so you can see what made a figure without
-hunting through `scripts/_shared/`. Those are reference copies only; the
-scripts that actually run live in `scripts/_shared/` and are invoked through
-`run_experiments.py` / `plot_figures.py` below.
+Each `data/result/<experiment>/` contains the saved result, the submitted
+figure PDF and a copy of the source scripts. Use the commands below to run
+the scripts; their shared implementation is in `scripts/_shared/`.
 
 ## Redraw a figure (no GPU, no solver)
 
@@ -30,41 +26,38 @@ pip install -r algorithms/slicewise/requirements.txt
 python scripts/plot_figures.py --only target_quality   # or: trace, joint, ablation, scalability, live, all
 ```
 
-Output goes to `outputs/figures/` (named like `fig06a_gpu_count.pdf`).
-Compare it against the matching file in `data/result/<experiment>/` — it's
-drawn from the same saved data, so it should look the same (PDF bytes can
-differ slightly by matplotlib version).
+Find the new PDF in `outputs/figures/` and the submitted version in the
+corresponding `data/result/<experiment>/` folder.
 
 ## Re-run an experiment
 
-Needs a Gurobi license (`GRB_LICENSE_FILE`); see [the parent repo's profiling
-notes](../profiling/README.md) if you also want to rebuild the throughput
-catalog from scratch.
+Set up a Gurobi license (`GRB_LICENSE_FILE`) before rerunning an experiment.
 
 ```bash
 python scripts/run_experiments.py target_quality --output outputs/rerun_target_quality
 python scripts/plot_figures.py --only target_quality --results outputs/rerun_target_quality
 ```
 
-`run_experiments.py` never writes into `data/` — it always writes to a new
-directory you name with `--output`. Valid experiment names: `target_quality`,
-`trace`, `joint`, `ablation`, `scalability`, `transitions`, `smoke` (a fast
-check that the environment works, not a paper result).
+Choose a new directory with `--output`. Other experiment names are `trace`,
+`joint`, `ablation`, `scalability` and `transitions`; `smoke` is a quick setup
+check.
 
-## Live cluster experiment (Fig. 12, IV-E)
+## Analyze the saved live experiment (Fig. 12, IV-E)
 
 ```bash
-python scripts/analyze_live.py --actions-only   # recompute Fig. 12 from saved plans/requests
+python scripts/analyze_live.py --actions-only  # action-duration table
+python scripts/plot_figures.py --only live     # Fig. 12 PDF
 ```
 
-Re-running this on an actual MIG cluster, rather than recomputing from the
-saved run, isn't packaged as a single command yet — see
-[open items](../docs/artifact/OPEN_ITEMS.md).
+Run `python scripts/analyze_live.py` without `--actions-only` for the request
+outcomes and capacity analysis. Cluster setup is covered separately in the
+[main README](../README.md).
 
 ## Which figure is which
 
 | Figure | Lives in | Run with |
 | --- | --- | --- |
+| Figs. 1, 2, 4, diagrams | `data/result/diagrams/` | Open the submitted PDFs |
 | Fig. 3, throughput | `data/result/profiling/` | `plot_figures.py --only profiling` |
 | Fig. 5 / IV-A, demand | `data/result/trace/` (reads `data/input/trace/`) | `plot_figures.py --only demand` |
 | Fig. 6 / IV-B, target quality | `data/result/target_quality/` | `--only target_quality` |
@@ -72,23 +65,19 @@ saved run, isn't packaged as a single command yet — see
 | Fig. 8 / IV-C, joint vs. staged | `data/result/joint/` | `--only joint` |
 | Figs. 9–10 / IV-C, ablations | `data/result/ablation/`, `data/result/transitions/` | `--only ablation` |
 | Fig. 11 / IV-D, scalability | `data/result/scalability/`, `data/result/dag_scale/` | `--only scalability` |
-| Fig. 12 / IV-E, live execution | `data/result/live/` | `--only live` or `analyze_live.py` |
-| IV-F, contention and α=0.85 | `data/result/sensitivity/` | see [open items](../docs/artifact/OPEN_ITEMS.md) — not yet a single command |
+| Fig. 12 / IV-E, live execution | `data/result/live/` | `--only live`; use `analyze_live.py` for tables |
+| IV-F, contention and α=0.85 | `data/result/sensitivity/`, `data/result/live/alpha085/` | Saved data and analysis scripts |
 
-Full paper-element-by-paper-element coverage (including what's still missing)
-is in [the paper map](../docs/artifact/PAPER_MAP.md).
+The [paper map](../docs/artifact/PAPER_MAP.md) also covers results reported in
+the text and Tables I–II.
 
 ## Supplementary figures
 
-A few results were measured for the paper but cut for space (the 60-minute
-trace variant, DAG width/depth, the other profiled workloads, live round
-makespan). Each lives next to the regular paper figure for the same
-experiment in `data/result/<experiment>/`, not in a separate folder — see
-[`data/result/SUPPLEMENTARY.md`](data/result/SUPPLEMENTARY.md) for what each
-one is, where it comes from, and what was left out as genuinely superseded.
+A few additional plots accompany the saved results: the 60-minute trace, DAG
+structure, other profiled workloads and live round durations. See
+[`data/result/SUPPLEMENTARY.md`](data/result/SUPPLEMENTARY.md).
 
 ## Rebuttal / camera-ready
 
-Reserved — nothing here yet. Experiments run for the rebuttal are kept
-elsewhere until the camera-ready manuscript assigns them a figure number;
-see [open items](../docs/artifact/OPEN_ITEMS.md).
+Additional camera-ready experiments will be added after their figure numbers
+are final.

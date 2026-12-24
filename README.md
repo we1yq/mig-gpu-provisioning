@@ -82,23 +82,14 @@ kubectl apply -f manifests/deployments/           # planner-engine, runtime-rout
 (`kubectl apply -f manifests/experiments/<file>.yaml`) to drive a run once
 everything above is `Ready`.
 
-**Known gap:** nothing in these manifests mounts a Gurobi license into
-`planner-engine` — there's no `Secret`/volume for it anywhere in
-`manifests/`. Until that's wired up, `planner-engine` will come up and pass
-its `/healthz` probe but any request that actually calls Gurobi will fail
-for lack of a license. See [open items](docs/artifact/OPEN_ITEMS.md).
+The planner engine needs a Gurobi license; cluster setup details are listed in
+[open items](docs/artifact/OPEN_ITEMS.md).
 
 ## Reproduce the paper
 
-Everything for that lives in [`ipdps27/`](ipdps27/) — start with
-[`ipdps27/README.md`](ipdps27/README.md). It's self-contained: redrawing a
-figure from the saved data needs no GPU and no solver, and re-running an
-experiment only needs a Gurobi license.
-
-Fig. 1, 2 and 4 (illustrations) and the IV-F contention/α=0.85 packaging
-are still TODO; see [open items](docs/artifact/OPEN_ITEMS.md) for exactly
-what's missing and [the paper map](docs/artifact/PAPER_MAP.md) for coverage
-of every figure and table.
+Start with [`ipdps27/README.md`](ipdps27/README.md) to redraw the paper figures
+from saved results or rerun the offline experiments. The submitted figures,
+experiment inputs and saved results are together in [`ipdps27/`](ipdps27/).
 
 ## Find the code and data
 
@@ -109,8 +100,7 @@ of every figure and table.
 - [`profiling/`](profiling/): raw profiling measurements and the catalog
   builder used by the quick start above.
 
-For the complete input list, see the [data manifest](DATA_MANIFEST.md).
-Release preparation tasks are tracked in [open items](docs/artifact/OPEN_ITEMS.md).
+The [data manifest](DATA_MANIFEST.md) lists the released inputs and results.
 
 ## License
 

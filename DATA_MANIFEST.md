@@ -13,8 +13,6 @@ released experiments.
   calculation report.
 - `k8s-extension-go/experiments/three-gpu-live/catalog.csv`:
   final live-experiment catalog.
-- `catalog_mu093.csv`: the explicitly documented 0.93 capacity
-  sensitivity variant.
 - `selected_demand.csv`: final twelve-round demand input for the three-GPU
   experiment.
 - `ipdps27/data/input/trace/{30min,60min}/`: final window-peak demand
@@ -39,13 +37,14 @@ See [the paper map](docs/artifact/PAPER_MAP.md) for Figures 1–12, Tables I–I
 and experiments reported in prose. This manifest lists the inputs/measurements
 currently packaged; it does not certify complete reproduction of every paper
 result. The α=0.85 correction and its live-run data are packaged under
-`ipdps27/data/result/live/alpha085/` and used by `ipdps27/scripts/analyze_live.py`;
-the `catalog_mu093.csv` below is the older, superseded 0.93 variant, kept
-only for provenance. Contention traces (IV-F) are not yet packaged as a
+`ipdps27/data/result/live/alpha085/` and used by `ipdps27/scripts/analyze_live.py`.
+An earlier, superseded 0.93 capacity-sensitivity variant (`catalog_mu093.csv`)
+is not included here, since it is not mentioned anywhere in the submitted
+paper. Contention traces (IV-F) are not yet packaged as a
 runnable experiment — see [open items](docs/artifact/OPEN_ITEMS.md).
 
-The standalone names `catalog_mu093.csv` and `selected_demand.csv`
-above are relative to `k8s-extension-go/experiments/three-gpu-live/`.
+The standalone name `selected_demand.csv`
+above is relative to `k8s-extension-go/experiments/three-gpu-live/`.
 
 Original inputs, selected raw measurements and exact figure source data must
 remain available even when intermediate plots or exploratory results are

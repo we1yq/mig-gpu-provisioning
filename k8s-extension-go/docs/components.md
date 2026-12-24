@@ -274,9 +274,10 @@ effective throughput mu = min(original profile mu, observed mu)
 effective latency       = max(original profile latency, observed latency)
 ```
 
-This means runtime data can make a profile less optimistic, but it cannot improve
-or overwrite the original offline profile. The planner trace records whether any
-correction was available and how many profile options were affected.
+So runtime data only moves a profile in the conservative direction: `mu` can
+decrease and `latency` can increase from the original offline values, never the
+reverse. The planner trace records whether a correction was available and how
+many profile options it affected.
 
 ## Execution Timing And Verification
 

@@ -29,6 +29,34 @@ script also updates the seven YAML catalogs used by the planner and writes
 `profiling/catalog_report.csv` with the per-GPU measurements.
 It rebuilds these files in place from the supplied samples.
 
+## Deploy on Kubernetes
+
+The Go control plane in [`k8s-extension-go/`](k8s-extension-go/) runs the
+planner against a real cluster; [how the components fit together](k8s-extension-go/docs/components.md)
+describes each piece. Manifests are under `k8s-extension-go/manifests/`,
+applied in this order:
+
+1. `manifests/build/local-registry.yaml` — an in-cluster image registry;
+   the Deployments below pull from it (`localhost:10690/...`). Build each
+   component's image into that registry with the matching template in
+   `manifests/build/` (kaniko jobs for `migrant-control-plane`,
+   `migrant-node-agent`, `migrant-planner-engine`, `migrant-runtime-router`,
+   and the model-runtime images).
+2. `manifests/base/namespace.yaml`, `manifests/crds/core-crds.yaml` — the
+   `or-sim` namespace and the `ArrivalSnapshot`/`MigActionPlan`/
+   `PhysicalGpuRegistry` CRDs every other manifest depends on.
+3. `manifests/control-plane/` — RBAC, then `cluster-state-manager`,
+   `epoch-controller`, `planner-controller`, `transition-executor`.
+4. `manifests/node/node-agents.yaml` — the per-GPU-node agent (MIG
+   reconfiguration, runtime Deployments).
+5. `manifests/deployments/` — `planner-engine` (the Gurobi solver) and
+   `runtime-router` (request routing and demand metrics).
+6. `manifests/experiments/` — example `ArrivalSnapshot` CRs to drive a run.
+
+This sequence reflects what each manifest depends on, not a tested
+one-command install; see [open items](docs/artifact/OPEN_ITEMS.md) for what
+hasn't been smoke-tested on a fresh cluster.
+
 ## Reproduce the paper
 
 Everything for that lives in [`ipdps27/`](ipdps27/) — start with
